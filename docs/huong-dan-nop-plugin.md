@@ -1,34 +1,34 @@
 # Hướng dẫn nộp plugin `nqdev` lên Claude Plugin Directory
 
-> Cập nhật: 2026-12-01 · Áp dụng cho plugin `nqdev` v2.8.0\
+> Cập nhật: 2026-12-02 · Áp dụng cho plugin `nqdev` v2.8.1\
 > Nguồn: tài liệu chính thức của Anthropic (liệt kê ở cuối bài). Quy định có thể thay đổi, hãy đối chiếu lại trước khi nộp.
 
 ## 1. Tổng quan
 
-Có **hai con đường** phát hành plugin. Chúng khác nhau hoàn toàn.
+Có **2 con đường** phát hành plugin. Khác nhau ở nguồn cài, người duyệt và cách cập nhật.
 
 | | Con đường A: Directory chính thức | Con đường B: Marketplace riêng |
 |---|---|---|
 | Là gì | Plugin được liệt kê trên https://claude.com/marketplace/plugins | Repo GitHub của bạn tự đóng vai marketplace |
 | Cần form nộp | Có, qua developer portal | Không |
 | Duyệt | Quét tự động và người duyệt bản đầu tiên | Không ai duyệt |
-| Người dùng cài bằng | Duyệt trong `/plugin`, plugin hiện dạng `nqdev@synced` | `/plugin marketplace add nqdev-storage/claude-plugin-nqdev#dist` |
+| Người dùng cài bằng | Duyệt trong `/plugin`, plugin hiện dạng `nqdev@synced` | `/plugin marketplace add https://github.com/nqdev-storage/claude-plugin-nqdev.git` |
 | Yêu cầu | Tài khoản Claude trả phí | Chỉ cần repo public hoặc quyền truy cập repo |
 
 > `claude-plugins-official` (marketplace do Anthropic quản lý) **không nhận submission qua portal**. Đừng nộp vào đó.
 
-Repo này đã sẵn sàng cho **cả hai** đường: có `plugin.json` và `marketplace.json`.
+Repo này đã sẵn sàng cho **cả 2** đường: có `plugin.json` và `marketplace.json`.
 
 ## 2. Con đường B: dùng ngay, không cần duyệt
 
 Sau khi push repo lên GitHub, người dùng cài như sau:
 
 ```bash
-claude plugin marketplace add nqdev-storage/claude-plugin-nqdev#dist
+claude plugin marketplace add https://github.com/nqdev-storage/claude-plugin-nqdev.git
 claude plugin install nqdev@nqdev-marketplace
 ```
 
-Trong phiên Claude Code có thể dùng dạng `/plugin marketplace add ...` và `/plugin install ...`.
+Trong phiên Claude Code có thể dùng `/plugin marketplace add …` và `/plugin install …`.
 
 Khi có bản mới, tăng `version` trong `plugin.json`, đẩy tag `vX.Y.Z` (workflow `publish-dist.yml` cập nhật branch `dist`), rồi người dùng cập nhật plugin.
 
@@ -52,12 +52,12 @@ Khi có bản mới, tăng `version` trong `plugin.json`, đẩy tag `vX.Y.Z` (w
 - [ ] **Icon**: PNG hoặc JPEG vuông, 512–2048 px mỗi cạnh, dưới 2 MB (không nhận SVG, WebP).
   - Hiện có [nqdev/.claude-plugin/icon.png](https://github.com/nqdev-storage/claude-plugin-nqdev/blob/dist/nqdev/.claude-plugin/icon.png) 1024×1024.
   - **Icon chỉ được ghi nhận một lần** ở lần nộp đầu, sửa sau không đổi icon trên listing.
-- [ ] **Bốn URL cho Directory** (chỉ đặt trong `plugin.json`, không đặt trong marketplace entry, và đều phải là `https://`):
+- [ ] **4 URL cho Directory** (chỉ đặt trong `plugin.json`, không đặt trong marketplace entry, và đều phải là `https://`):
   - `documentationUrl`: trang tài liệu
   - `supportUrl`: nơi người dùng xin hỗ trợ (ví dụ trang Issues của repo)
   - `privacyPolicyUrl`: chính sách quyền riêng tư
   - `termsOfServiceUrl`: điều khoản sử dụng
-  - Đã khai báo trong `plugin.json` với domain `https://blogs.nhquydev.net/` (xem bảng bên dưới). **Bốn trang này cần có nội dung thật và truy cập công khai trước khi nộp.**
+  - Đã khai báo trong `plugin.json` với domain `https://blogs.nhquydev.net/` (xem bảng trong mục 3.2). **4 trang này cần có nội dung thật và truy cập công khai trước khi nộp.**
 
     | Field | URL | Nội dung cần viết |
     |---|---|---|
@@ -91,9 +91,9 @@ Vào https://claude.ai/directory/manage (cần đăng nhập). Trang hướng d�
 2. **Source:**
    - *Repository*: `nqdev-storage/claude-plugin-nqdev` (bắt buộc)
    - *Plugin path*: `nqdev` (thư mục chứa `.claude-plugin/plugin.json` của plugin)
-   - *Branch or tag*: nhập `dist`. Repo public chỉ có branch `dist` và `gh-pages`, không có `main`, nên để trống (nhánh mặc định) hay nhập `main` đều không đúng
+   - *Branch or tag*: nhập `dist`. Repo public chỉ có branch `dist` và `gh-pages`, không có `main`. Vì vậy để trống (nhánh mặc định) hay nhập `main` đều không đúng
    - Bấm **Validate** và sửa hết lỗi nếu có.
-3. **Listing details:** chỉ đọc. Nội dung lấy từ `nqdev/.claude-plugin/plugin.json` và `nqdev/README.md`. Muốn đổi thì sửa hai file này rồi validate lại.
+3. **Listing details:** chỉ đọc. Nội dung lấy từ `nqdev/.claude-plugin/plugin.json` và `nqdev/README.md`. Muốn đổi thì sửa 2 file này rồi validate lại.
 4. **Data handling**, bạn trả lời các câu hỏi về dữ liệu:
    - Plugin có đọc hoặc lưu dữ liệu cá nhân không?
    - Có gửi dữ liệu tới dịch vụ khác ngoài các connector đã khai báo không?
@@ -103,7 +103,7 @@ Vào https://claude.ai/directory/manage (cần đăng nhập). Trang hướng d�
    Gợi ý cho `nqdev`: plugin chỉ gồm skill và slash command dạng văn bản, không có server hay hook.
 
    Tuy vậy các slash command Jira và Google Sheet gọi dịch vụ ngoài theo cấu hình của người dùng. Hãy trả lời trung thực theo đúng điều này.
-5. **Compliance:** nhập email liên hệ và tick đủ **bốn** mục xác nhận.
+5. **Compliance:** nhập email liên hệ và tick đủ **4** mục xác nhận.
 6. **Review and submit:**
    - *Auto-publish passing versions*: bật nếu muốn bản đạt kiểm tra tự động lên luôn.
    - *How new versions reach the directory*: **GitHub push webhook** (mặc định) hoặc **Scheduled check only**.
@@ -111,7 +111,7 @@ Vào https://claude.ai/directory/manage (cần đăng nhập). Trang hướng d�
 
 ### 3.5. Giới hạn cần nhớ
 - Tối đa **10 submission trong 24 giờ** cho mỗi tổ chức.
-- Mỗi cặp repo + thư mục chỉ có **một** submission. Nếu tổ chức khác đã nộp, bạn sẽ bị chặn trùng.
+- Mỗi cặp repo + thư mục chỉ có **1** submission. Nếu tổ chức khác đã nộp, bạn sẽ bị chặn trùng.
 
 ## 4. Sau khi nộp
 

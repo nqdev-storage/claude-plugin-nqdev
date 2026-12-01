@@ -1,6 +1,6 @@
 # Giới thiệu các skill của plugin `nqdev` và `vhs`
 
-> Cập nhật: 2026-12-01 · Plugin `nqdev` v2.8.0 (15 skill) · Plugin `vhs` v1.0.0 (2 skill)\
+> Cập nhật: 2026-12-02 · Plugin `nqdev` v2.8.1 (15 skill) · Plugin `vhs` v1.0.0 (2 skill)\
 > Dành cho người dùng mới cài plugin và muốn biết **nên dùng skill nào, vào lúc nào, nhận lại thứ gì**. Cách cài: [Hướng dẫn cài đặt và sử dụng](huong-dan-cai-dat-va-su-dung.md).
 
 ## 1. Cách đọc trang này
@@ -58,9 +58,9 @@ Chuỗi điển hình cho một tính năng mới: BRD → estimate → thiết 
 
 - **Dùng khi:** có ý tưởng, ghi chú họp hoặc yêu cầu khách hàng cần thành BRD; cập nhật một BRD đã có.
 - **Không dùng khi:** muốn dựng yêu cầu ngược từ source code (dùng `nqdev-business-flow-extractor`), hoặc cần ước lượng (dùng `nqdev-requirement-estimator`).
-- **Gọi:** `/nqdev:nqdev-brd-prd-writer`, hoặc nói "viết BRD cho module billing từ ghi chú họp này".
-- **Vào:** tên module và nguồn nghiệp vụ.
-- **Ra:** file `docs/brd/<module>.md` theo khuôn của repo, có mã `BR-/AC-/UC-<MODULE>-<số>`. PRD ở `docs/prd/` chỉ viết khi bạn yêu cầu rõ.
+- **Gọi:** `/nqdev:nqdev-brd-prd-writer`, hoặc nói "viết BRD cho module billing từ ghi chú họp này". Thêm cờ `--erd` khi cần tài liệu kiến trúc database.
+- **Vào:** tên module và nguồn nghiệp vụ. Với `--erd`: BRD của module đã có sẵn trong `docs/brd/`.
+- **Ra:** file `docs/brd/<module>.md` theo khuôn của repo, có mã `BR-/AC-/UC-<MODULE>-<số>`. PRD ở `docs/prd/` chỉ viết khi bạn yêu cầu rõ. Với `--erd`: thêm `docs/brd/<module>.erd.md` (thực thể, cột, quan hệ, index, sơ đồ Mermaid), mỗi thành phần trỏ về BR và BRD không bị sửa.
 - **Lưu ý:**
   - Mỗi module một file. Mã đã phát hành không đổi và không dùng lại.
   - Tài liệu riêng: [README](../nqdev/skills/nqdev-brd-prd-writer/README.md), [EXAMPLES](../nqdev/skills/nqdev-brd-prd-writer/EXAMPLES.md).
@@ -71,7 +71,7 @@ Chuỗi điển hình cho một tính năng mới: BRD → estimate → thiết 
 - **Không dùng khi:** cần viết hay sửa BRD/PRD (dùng `nqdev-brd-prd-writer`), cần plan thực thi hoặc code.
 - **Gọi:** `/nqdev:nqdev-requirement-estimator <file spec/BRD hoặc mô tả yêu cầu>`
 - **Vào:** mô tả, spec, hoặc BRD/PRD.
-- **Ra:** giả định, bảng module (khoảng giờ theo ba cột AI | DEV review | Tổng), phase MVP, tổng, rủi ro, tối đa 5 câu hỏi cần làm rõ, phần loại trừ. Kết quả trả trong chat.
+- **Ra:** giả định, bảng module (khoảng giờ theo 3 cột AI | DEV review | Tổng), phase MVP, tổng, rủi ro, tối đa 5 câu hỏi cần làm rõ, phần loại trừ. Kết quả trả trong chat.
 - **Lưu ý:**
   - Mô hình là AI làm, DEV review.
   - Nguồn mơ hồ vẫn estimate với khoảng rộng kèm giả định, không chờ trả lời.
@@ -123,7 +123,7 @@ Chuỗi điển hình cho một tính năng mới: BRD → estimate → thiết 
 - **Gọi:** `/nqdev:nqdev-task-flow <feature|bugfix|init|release> [mô tả] [--from=<bước>] [--no-push]`
 - **Khi chỉ nói yêu cầu:** skill tự nạp nhưng **hỏi trước** bạn muốn chạy workflow hay làm trực tiếp.
 - **Vào:** yêu cầu, thông báo lỗi, hoặc khoảng phát hành, tuỳ chế độ.
-- **Ra:** báo cáo tiến độ từng lượt. Chế độ `feature` đi qua: BRD → estimate → thiết kế UI (tuỳ chọn) → plan → code → test → review → MR → chốt. Ba chế độ còn lại là `bugfix`, `init`, `release`.
+- **Ra:** báo cáo tiến độ từng lượt. Chế độ `feature` đi qua: BRD → estimate → thiết kế UI (tuỳ chọn) → plan → code → test → review → MR → chốt. 3 chế độ còn lại là `bugfix`, `init`, `release`.
 - **Lưu ý:**
   - Mỗi lượt chạy **đúng một bước rồi dừng chờ duyệt**.
   - Plan phải `status: approved` mới tới bước code.
@@ -198,7 +198,7 @@ Chuỗi điển hình cho một tính năng mới: BRD → estimate → thiết 
 - **Vào:** diff hoặc danh sách file.
 - **Ra:** kết luận (`Đạt` / `Đạt sau khi sửa mức Chặn` / `Chưa đạt`), bảng vấn đề theo mức Chặn, Cao, Trung bình, Gợi ý, đối chiếu AC nếu có BRD, tối đa 5 câu hỏi cho tác giả.
 - **Lưu ý:**
-  - Soát bốn trục: đúng đắn, bảo mật, hiệu năng, quy tắc và yêu cầu.
+  - Soát 4 trục: đúng đắn, bảo mật, hiệu năng, quy tắc và yêu cầu.
   - Chỉ đọc. Mỗi vấn đề có `file:line` làm bằng chứng.
   - Không chạy test hay ứng dụng.
   - Tài liệu riêng: [README](../nqdev/skills/nqdev-code-review/README.md).
@@ -232,7 +232,7 @@ Chuỗi điển hình cho một tính năng mới: BRD → estimate → thiết 
 - **Dùng khi:** "soạn release note", "chuẩn bị checklist deploy", "bản này có gì thay đổi".
 - **Không dùng khi:** viết mô tả MR (dùng `nqdev-merge-request-writer`) hoặc nhật ký công việc (dùng `nqdev-write-plan`).
 - **Gọi:** `/nqdev:nqdev-release-note-writer [--from=<mốc>] [--to=<mốc>] [--version=<số>] [--audience=internal|customer] [--no-checklist]`
-- **Vào:** commit, `plans/`, mã BR giữa hai mốc.
+- **Vào:** commit, `plans/`, mã BR giữa 2 mốc.
 - **Ra:** release note chia nhóm (phá tương thích, tính năng mới, cải tiến, sửa lỗi, bảo mật…) và checklist deploy gồm trước deploy, deploy, kiểm tra sau deploy, rollback.
 - **Lưu ý:**
   - Chỉ đọc. Không tag, push hay deploy. Không tự tăng số phiên bản.
@@ -262,7 +262,7 @@ Plugin `vhs` (ViHAT) cài độc lập với `nqdev`, tên skill giữ nguyên b
 - **Dùng khi:** muốn hỏi "prompt này ok chưa", cần refine hoặc tối ưu một prompt thô.
 - **Gọi:** `/vhs:trietnm-prompt-tuner <prompt thô>`
 - **Vào:** prompt thô.
-- **Ra:** ba phần:
+- **Ra:** 3 phần:
   - Lĩnh vực nhận diện được: `code`, `analyze`, `debug`, `review`, `architecture`, `data`, `devops`, `test`, `docs`, `general`.
   - Danh sách điểm thiếu của prompt gốc.
   - Prompt đã viết lại theo mẫu của lĩnh vực, với context lấy từ workspace.

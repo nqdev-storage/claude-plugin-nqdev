@@ -6,7 +6,7 @@
 > **Cập nhật:** YYYY-MM-DD · **Trạng thái:** Nháp | Chờ duyệt | Đã duyệt (người duyệt, ngày)
 > **Nguồn:** <file chốt nghiệp vụ (dòng …), ghi chú họp (ngày), tài liệu hệ cũ (đường dẫn), quyết định đã chốt>
 
-<!-- Xoá các chú thích <!-- … --> khi viết xong. Mục không áp dụng: giữ tiêu đề, ghi "Không áp dụng" + lý do. -->
+<!-- Xoá mọi chú thích khi viết xong. Mục không áp dụng: giữ tiêu đề, ghi "Không áp dụng" + lý do. -->
 
 ## 1. Phạm vi
 

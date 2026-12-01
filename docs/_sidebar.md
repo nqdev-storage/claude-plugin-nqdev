@@ -13,4 +13,4 @@
 - Dành cho maintainer
 
   - [Hướng dẫn nộp plugin](/docs/huong-dan-nop-plugin.md)
-  - [Thông tin submit plugin](/docs/submit-plugin-directory.md)
+  - [Thông tin nộp plugin](/docs/submit-plugin-directory.md)

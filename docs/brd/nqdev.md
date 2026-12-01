@@ -1,6 +1,6 @@
-# BRD — NQDEV: Plugin Claude Code `nqdev` (skill, command, workflow, marketplace)
+# BRD — NQDEV: Plugin Claude Code `nqdev` (skill, slash command, workflow, marketplace)
 
-> **Dành cho:** owner plugin, người duyệt nghiệp vụ trước khi phát hành hoặc nộp Claude Plugin Directory, dev viết thêm skill/command cho plugin.
+> **Dành cho:** owner plugin, người duyệt nghiệp vụ trước khi phát hành hoặc nộp Claude Plugin Directory, dev viết thêm skill/slash command cho plugin.
 > **Đọc để:** biết plugin `nqdev` phải làm gì cho người dùng, thế nào là đúng, và phần nào còn ngoài phạm vi.
 > **Nên đọc trước:** [nqdev/README.md](../../nqdev/README.md), [Hướng dẫn cài đặt và sử dụng](../huong-dan-cai-dat-va-su-dung.md), [Hướng dẫn nộp plugin](../huong-dan-nop-plugin.md).
 > **Cập nhật:** 2026-11-20 · **Trạng thái:** Nháp
@@ -18,11 +18,11 @@
 
 | Thuật ngữ | Nghĩa trong hệ mới |
 |---|---|
-| Plugin | Gói `nqdev` chứa skill và command, cài một lần dùng mọi dự án. |
+| Plugin | Gói `nqdev` chứa skill và slash command, cài một lần dùng mọi dự án. |
 | Marketplace | Danh sách plugin để Claude Code tải về. Repo này vừa là plugin vừa là marketplace `nqdev-marketplace`. |
 | Skill | Bộ hướng dẫn cho agent, nằm ở `nqdev/skills/<tên>/SKILL.md`. Chạy được khi tự kích hoạt hoặc khi gọi rõ. |
 | Slash command | Lệnh dạng `/nqdev:<tên>`, chỉ chạy trên Claude Code. |
-| Tên đầy đủ | Dạng `/nqdev:<tên>` để gọi skill hoặc command của plugin. |
+| Tên đầy đủ | Dạng `/nqdev:<tên>` để gọi skill hoặc slash command của plugin. |
 | Tự kích hoạt | Agent tự nạp skill khi yêu cầu của người dùng khớp `description` của skill. |
 | Chỉ gọi rõ | Skill không tự kích hoạt; người dùng phải gõ tên. Dùng cho skill sửa code hoặc canvas. |
 | Workflow | Chuỗi bước dựng sẵn do `nqdev-task-flow` điều phối. |
@@ -35,27 +35,27 @@
 
 | Tác nhân | Là ai | Làm gì với module này |
 |---|---|---|
-| Người dùng (dev) | Dev dùng Claude Code trong repo của mình | Cài plugin, gọi skill/command, chạy workflow, duyệt từng bước, tự gõ lệnh sửa code và commit. |
+| Người dùng (dev) | Dev dùng Claude Code trong repo của mình | Cài plugin, gọi skill/slash command, chạy workflow, duyệt từng bước, tự gõ lệnh sửa code và commit. |
 | Thành viên nhóm | Dev cùng dự án với người dùng | Cài plugin theo scope `project` mà người dùng đã commit. |
-| Owner plugin | Người giữ repo plugin | Thêm/sửa skill và command, tăng `version`, phát hành, nộp Directory. |
-| Claude Code | Môi trường chạy chính | Tải marketplace, nạp skill/command, chặn tự gọi skill "chỉ gọi rõ". |
-| Codex CLI, Gemini CLI | Môi trường chạy phụ | Đọc skill được copy thủ công; không đọc command, không đọc marketplace. |
-| Jira Cloud | Hệ thống ngoài | Nhận truy vấn và cập nhật từ các command Jira, theo thông tin xác thực của người dùng. |
-| Google Drive connector (claude.ai) | Hệ thống ngoài | Cho `tracker-gs-sync` đọc Google Sheet được share cho tài khoản người dùng. |
+| Owner plugin | Người giữ repo plugin | Thêm/sửa skill và slash command, tăng `version`, phát hành, nộp Directory. |
+| Claude Code | Môi trường chạy chính | Tải marketplace, nạp skill/slash command, chặn tự gọi skill "chỉ gọi rõ". |
+| Codex CLI, Gemini CLI | Môi trường chạy phụ | Đọc skill được copy thủ công; không đọc slash command, không đọc marketplace. |
+| Jira Cloud | Hệ thống ngoài | Nhận truy vấn và cập nhật từ các slash command Jira, theo thông tin xác thực của người dùng. |
+| Google Drive connector (Claude.ai) | Hệ thống ngoài | Cho `tracker-gs-sync` đọc Google Sheet được share cho tài khoản người dùng. |
 | Người duyệt Claude Plugin Directory | Anthropic | Quét tự động và duyệt listing lần đầu khi plugin được nộp. |
 
 ## 4. Yêu cầu nghiệp vụ
 
 | Mã | Yêu cầu | Nguồn | Giai đoạn | Ghi chú |
 |---|---|---|---|---|
-| BR-NQDEV-001 | Người dùng cài được plugin bằng hai bước: thêm marketplace từ repo Git, rồi cài `nqdev@nqdev-marketplace`. | README, HDCĐ | v1.1.0 | |
-| BR-NQDEV-002 | Lệnh thêm marketplace nhận bốn dạng nguồn: GitHub `owner/repo`, link `https://`, SSH, thư mục local. | HDCĐ | v1.1.0 | Hành vi của Claude Code, plugin chỉ cần đúng cấu trúc marketplace. |
+| BR-NQDEV-001 | Người dùng cài được plugin bằng 2 bước: thêm marketplace từ repo Git, rồi cài `nqdev@nqdev-marketplace`. | README, HDCĐ | v1.1.0 | |
+| BR-NQDEV-002 | Lệnh thêm marketplace nhận 4 dạng nguồn: GitHub `owner/repo`, link `https://`, SSH, thư mục local. | HDCĐ | v1.1.0 | Hành vi của Claude Code, plugin chỉ cần đúng cấu trúc marketplace. |
 | BR-NQDEV-003 | Người dùng chọn được scope cài `user`, `project` hoặc `local`. | HDCĐ | v1.1.0 | |
 | BR-NQDEV-004 | Mỗi lần phát hành bản mới, `version` trong `plugin.json` phải tăng. | HDCĐ, HDNP | v1.1.0 | Người dùng chỉ nhận bản mới khi `version` tăng. |
 | BR-NQDEV-005 | Plugin cung cấp 11 skill, mỗi skill gắn với một giai đoạn của flow coding hoặc vai trò điều phối. | README | v1.1.0 | |
 | BR-NQDEV-006 | Plugin cung cấp 7 slash command cho quản lý plan, git, Jira và Google Sheet. | README | v1.1.0 | |
-| BR-NQDEV-007 | Mọi skill và command gọi được bằng tên đầy đủ `/nqdev:<tên>`. | HDCĐ, README | v1.1.0 | Gọi tên ngắn chưa được tài liệu Claude Code xác nhận (HDCĐ). |
-| BR-NQDEV-008 | Ba skill sửa code hoặc canvas (`nqdev-feature-implementer`, `nqdev-bug-fixer`, `nqdev-design-to-artifact`) chỉ chạy khi người dùng gọi rõ. | README, HDCĐ | v1.1.0 | Xem Câu hỏi mở #3 về `nqdev-init-agents`. |
+| BR-NQDEV-007 | Mọi skill và slash command gọi được bằng tên đầy đủ `/nqdev:<tên>`. | HDCĐ, README | v1.1.0 | Gọi tên ngắn chưa được tài liệu Claude Code xác nhận (HDCĐ). |
+| BR-NQDEV-008 | 3 skill sửa code hoặc canvas (`nqdev-feature-implementer`, `nqdev-bug-fixer`, `nqdev-design-to-artifact`) chỉ chạy khi người dùng gọi rõ. | README, HDCĐ | v1.1.0 | Xem Câu hỏi mở #3 về `nqdev-init-agents`. |
 | BR-NQDEV-009 | `nqdev-task-flow` cung cấp 4 workflow: `feature`, `bugfix`, `init`, `release`, với thứ tự bước như bảng ở README. | README, HDCĐ | v1.1.0 | |
 | BR-NQDEV-010 | Mỗi lượt, workflow chạy đúng một bước rồi dừng chờ người dùng duyệt, kể cả khi test pass hay review không có vấn đề. | README, HDCĐ | v1.1.0 | |
 | BR-NQDEV-011 | Workflow chỉ sang bước code khi file plan có `status: approved`. | README, HDCĐ | v1.1.0 | |
@@ -64,17 +64,17 @@
 | BR-NQDEV-014 | Người dùng quay lại workflow ở một bước cụ thể bằng `--from=<bước>`; không truyền `--from` thì workflow dò `docs/brd/`, `plans/`, `git status` để đề xuất bước bắt đầu. | README | v1.1.0 | |
 | BR-NQDEV-015 | Các skill nối với nhau qua dữ liệu trong repo đích: `docs/brd/<module>.md` với mã `BR-`/`AC-`/`UC-`, `plans/<stt>-<YYYY-MM-DD>-<slug>.md`, `.claude/rules/code-rules.md` và `CLAUDE.md`. | README | v1.1.0 | Xem Câu hỏi mở #5. |
 | BR-NQDEV-016 | `nqdev-init-agents` không ghi đè file đã có trong repo đích. | README | v1.1.0 | |
-| BR-NQDEV-017 | Command có thể commit và push (`sync-git-ship`, `sync-status`) có cờ `--no-push` để người dùng kiểm tra trước khi đẩy code. | README, HDCĐ | v1.1.0 | |
+| BR-NQDEV-017 | Slash command có thể commit và push (`sync-git-ship`, `sync-status`) có cờ `--no-push` để người dùng kiểm tra trước khi đẩy code. | README, HDCĐ | v1.1.0 | |
 | BR-NQDEV-018 | `sync-git-ship` chặn commit khi phát hiện secret trong thay đổi. | README | v1.1.0 | Cách phát hiện: Câu hỏi mở #8. |
-| BR-NQDEV-019 | Command Jira dừng và báo đúng tên biến thiếu khi thiếu `JIRA_BASE_URL`, `JIRA_EMAIL` hoặc `JIRA_API_TOKEN`. | HDCĐ | v1.1.0 | |
-| BR-NQDEV-020 | Command ghi lên Jira luôn hỏi người dùng trước khi ghi. | README | v1.1.0 | Áp dụng cho `sync-jira-status`, `tracker-jira-nqdev`. |
+| BR-NQDEV-019 | Slash command Jira dừng và báo đúng tên biến thiếu khi thiếu `JIRA_BASE_URL`, `JIRA_EMAIL` hoặc `JIRA_API_TOKEN`. | HDCĐ | v1.1.0 | |
+| BR-NQDEV-020 | Slash command ghi lên Jira luôn hỏi người dùng trước khi ghi. | README | v1.1.0 | Áp dụng cho `sync-jira-status`, `tracker-jira-nqdev`. |
 | BR-NQDEV-021 | Plugin không chứa sẵn thông tin đăng nhập, token hay domain riêng nào. | README, HDCĐ, HDNP | v1.1.0 | |
-| BR-NQDEV-022 | `tracker-gs-sync` đọc Google Sheet qua connector Google Drive của claude.ai, chỉ với sheet đã được share cho tài khoản Google đó. | README | v1.1.0 | |
-| BR-NQDEV-023 | Skill dùng được trên Codex CLI và Gemini CLI bằng cách copy thư mục skill; slash command không hỗ trợ trên hai CLI này. | README, HDCĐ | v1.1.0 | |
+| BR-NQDEV-022 | `tracker-gs-sync` đọc Google Sheet qua connector Google Drive của Claude.ai, chỉ với sheet đã được share cho tài khoản Google đó. | README | v1.1.0 | |
+| BR-NQDEV-023 | Skill dùng được trên Codex CLI và Gemini CLI bằng cách copy thư mục skill; slash command không hỗ trợ trên 2 CLI này. | README, HDCĐ | v1.1.0 | |
 | BR-NQDEV-024 | Trên Codex CLI, skill "chỉ gọi rõ" kèm `agents/openai.yaml` đặt `allow_implicit_invocation: false`. | README | v1.1.0 | Xem Câu hỏi mở #4. |
 | BR-NQDEV-025 | Tài liệu plugin xem được dạng web bằng Docsify khi phục vụ root repo. | README gốc | v1.1.0 | |
 | BR-NQDEV-026 | `plugin.json` khai báo đủ trường Directory yêu cầu: `name`, `version`, `description`, `author`, `homepage`, `repository`, `license`, icon, và 4 URL `https://` (`documentationUrl`, `supportUrl`, `privacyPolicyUrl`, `termsOfServiceUrl`). | HDNP | Nộp Directory | |
-| BR-NQDEV-027 | Bốn trang URL của Directory có nội dung thật và truy cập công khai trước khi nộp. | HDNP | Nộp Directory | Câu hỏi mở #2. |
+| BR-NQDEV-027 | 4 trang URL của Directory có nội dung thật và truy cập công khai trước khi nộp. | HDNP | Nộp Directory | Câu hỏi mở #2. |
 | BR-NQDEV-028 | Tên plugin giữ cố định là `nqdev`; muốn đổi nhãn hiển thị thì sửa `displayName`. | HDNP | Nộp Directory | Directory không cho đổi tên sau khi publish. |
 
 ## 5. Luồng sử dụng
@@ -92,7 +92,7 @@
 
 - **Tác nhân:** Người dùng (dev), Claude Code.
 - **Điều kiện trước:** Plugin đã cài.
-- **Luồng chính:** 1. Người dùng nói "tạo tính năng …" hoặc gõ `/nqdev:nqdev-task-flow feature <mô tả>`. 2. Nếu tự kích hoạt, workflow hỏi chạy workflow hay làm trực tiếp. 3. Workflow viết BRD rồi dừng chờ duyệt. 4. Sau khi duyệt, workflow ước lượng rồi dừng. 5. Workflow viết plan `status: todo` rồi dừng. 6. Người dùng duyệt, plan thành `status: approved`. 7. Workflow đưa lệnh `/nqdev:nqdev-feature-implementer plans/....md`, người dùng tự gõ. 8. Người dùng gõ `/nqdev:nqdev-task-flow feature --from=test`. Workflow chạy test, review, soạn mô tả MR, dừng sau mỗi bước. 9. Workflow đưa lệnh `/nqdev:sync-status --no-push` để người dùng tự chốt commit.
+- **Luồng chính:** 1. Người dùng nói "tạo tính năng …" hoặc gõ `/nqdev:nqdev-task-flow feature <mô tả>`. 2. Nếu tự kích hoạt, workflow hỏi chạy workflow hay làm trực tiếp. 3. Workflow viết BRD rồi dừng chờ duyệt. 4. Sau khi duyệt, workflow ước lượng rồi dừng. 5. Workflow viết plan `status: todo` rồi dừng. 6. Người dùng duyệt, plan thành `status: approved`. 7. Workflow đưa lệnh `/nqdev:nqdev-feature-implementer plans/<tên plan>.md`, người dùng tự gõ. 8. Người dùng gõ `/nqdev:nqdev-task-flow feature --from=test`. Workflow chạy test, review, soạn mô tả MR, dừng sau mỗi bước. 9. Workflow đưa lệnh `/nqdev:sync-status --no-push` để người dùng tự chốt commit.
 - **Ngoại lệ:** Người dùng chọn "Làm lại" ở bước plan: workflow sửa plan và hỏi lại, không sang bước code. Người dùng chọn làm trực tiếp ở bước 2: workflow không chạy. Không truyền `--from` khi quay lại: workflow dò `docs/brd/`, `plans/`, `git status` rồi đề xuất bước.
 - **Kết quả:** Có BRD, plan `approved`, code do người dùng tự cho phép sửa, mô tả MR; chưa có commit nào nếu người dùng chưa gõ lệnh commit.
 - **Thoả BR:** BR-NQDEV-009, BR-NQDEV-010, BR-NQDEV-011, BR-NQDEV-012, BR-NQDEV-013, BR-NQDEV-014, BR-NQDEV-015
@@ -101,8 +101,8 @@
 
 - **Tác nhân:** Người dùng (dev), Jira Cloud.
 - **Điều kiện trước:** Đã đặt `JIRA_BASE_URL`, `JIRA_EMAIL`, `JIRA_API_TOKEN` trước khi mở Claude Code (HDCĐ).
-- **Luồng chính:** 1. Người dùng gõ `/nqdev:sync-status --no-push`. 2. Command cập nhật plan. 3. Command hỏi trước rồi mới ghi trạng thái hoặc comment lên Jira. 4. Command kiểm tra thay đổi, chặn nếu có secret, rồi commit. 5. Không push vì có `--no-push`.
-- **Ngoại lệ:** Thiếu biến Jira: command dừng và báo tên biến thiếu. Phát hiện secret: không commit. Người dùng từ chối ghi Jira: không ghi.
+- **Luồng chính:** 1. Người dùng gõ `/nqdev:sync-status --no-push`. 2. Slash command cập nhật plan. 3. Slash command hỏi trước rồi mới ghi trạng thái hoặc comment lên Jira. 4. Slash command kiểm tra thay đổi, chặn nếu có secret, rồi commit. 5. Không push vì có `--no-push`.
+- **Ngoại lệ:** Thiếu biến Jira: slash command dừng và báo tên biến thiếu. Phát hiện secret: không commit. Người dùng từ chối ghi Jira: không ghi.
 - **Kết quả:** Plan và Jira khớp việc đã làm, có commit cục bộ, chưa push.
 - **Thoả BR:** BR-NQDEV-017, BR-NQDEV-018, BR-NQDEV-019, BR-NQDEV-020, BR-NQDEV-021
 
@@ -120,7 +120,7 @@
 - **Tác nhân:** Người dùng (dev), Codex CLI hoặc Gemini CLI.
 - **Điều kiện trước:** Đã clone repo plugin.
 - **Luồng chính:** 1. Người dùng copy `nqdev/skills/*` vào `~/.agents/skills/` (Codex) hoặc `~/.gemini/skills/` (Gemini). 2. Mở lại CLI. 3. Gọi skill bằng `$<tên-skill>` (Codex), hoặc kiểm tra bằng `/skills list` (Gemini).
-- **Ngoại lệ:** Người dùng thử gọi slash command: không chạy, vì command chỉ dành cho Claude Code. Skill không hiện: đường dẫn thư mục khác theo phiên bản CLI (HDCĐ).
+- **Ngoại lệ:** Người dùng thử gọi slash command: không chạy, vì slash command chỉ dành cho Claude Code. Skill không hiện: đường dẫn thư mục khác theo phiên bản CLI (HDCĐ).
 - **Kết quả:** Skill chạy trên CLI đích; skill "chỉ gọi rõ" không tự kích hoạt trên Codex.
 - **Thoả BR:** BR-NQDEV-023, BR-NQDEV-024
 
@@ -152,13 +152,13 @@
 
 | Mã | Cho (Given) | Khi (When) | Thì (Then) | Thoả BR |
 |---|---|---|---|---|
-| AC-NQDEV-001 | Máy có Claude Code và Git, chưa cài `nqdev` | Chạy `claude plugin marketplace add nqdev-storage/claude-plugin-nqdev#dist` rồi `claude plugin install nqdev@nqdev-marketplace` | `claude plugin list` có dòng `nqdev`, cả hai lệnh kết thúc không lỗi | BR-NQDEV-001 |
+| AC-NQDEV-001 | Máy có Claude Code và Git, chưa cài `nqdev` | Chạy `claude plugin marketplace add nqdev-storage/claude-plugin-nqdev#dist` rồi `claude plugin install nqdev@nqdev-marketplace` | `claude plugin list` có dòng `nqdev`, cả 2 lệnh kết thúc không lỗi | BR-NQDEV-001 |
 | AC-NQDEV-002 | Một bản clone local của repo | Chạy `claude plugin marketplace add ./` trong thư mục clone | Marketplace `nqdev-marketplace` được thêm, không báo `Invalid marketplace source format` | BR-NQDEV-002 |
 | AC-NQDEV-003 | Một repo dự án chưa có `.claude/settings.json` | Chạy `claude plugin install nqdev@nqdev-marketplace --scope project` | `.claude/settings.json` của dự án có khai báo bật plugin `nqdev` | BR-NQDEV-003 |
-| AC-NQDEV-004 | Một commit phát hành có sửa skill hoặc command | Soát `nqdev/.claude-plugin/plugin.json` trước khi phát hành | `version` lớn hơn `version` của bản phát hành trước theo SemVer | BR-NQDEV-004 |
+| AC-NQDEV-004 | Một commit phát hành có sửa skill hoặc slash command | Soát `nqdev/.claude-plugin/plugin.json` trước khi phát hành | `version` lớn hơn `version` của bản phát hành trước theo SemVer | BR-NQDEV-004 |
 | AC-NQDEV-005 | Plugin v1.1.0 đã cài | Mở `/plugin`, tab Installed, xem chi tiết `nqdev` | Đếm được đúng 11 skill, khớp bảng ở README | BR-NQDEV-005 |
-| AC-NQDEV-006 | Plugin v1.1.0 đã cài | Gõ `/nqdev:` trong phiên Claude Code | Gợi ý có đủ 7 command trong bảng ở README | BR-NQDEV-006 |
-| AC-NQDEV-007 | Plugin đã cài | Gõ `/nqdev:nqdev-code-review` và `/nqdev:sync-status --no-push` | Cả hai được nạp và chạy, không báo không tìm thấy lệnh | BR-NQDEV-007 |
+| AC-NQDEV-006 | Plugin v1.1.0 đã cài | Gõ `/nqdev:` trong phiên Claude Code | Gợi ý có đủ 7 slash command trong bảng ở README | BR-NQDEV-006 |
+| AC-NQDEV-007 | Plugin đã cài | Gõ `/nqdev:nqdev-code-review` và `/nqdev:sync-status --no-push` | Cả 2 được nạp và chạy, không báo không tìm thấy lệnh | BR-NQDEV-007 |
 | AC-NQDEV-008 | Plugin đã cài, chưa gõ tên skill nào | Người dùng viết "sửa lỗi NullReferenceException ở hàm X" | `nqdev-bug-fixer` không được nạp tự động; chỉ chạy khi gõ `/nqdev:nqdev-bug-fixer` | BR-NQDEV-008 |
 | AC-NQDEV-009 | Plugin đã cài | Gõ lần lượt `/nqdev:nqdev-task-flow feature …`, `bugfix …`, `init`, `release` | Mỗi lệnh khởi động đúng workflow; bước đầu tiên lần lượt là BRD, sửa bug, rule cho AI, review | BR-NQDEV-009 |
 | AC-NQDEV-010 | Workflow `feature` đang chạy, bước BRD vừa xong | Lượt hiện tại kết thúc | Workflow dừng và hỏi duyệt; bước estimate chưa chạy | BR-NQDEV-010 |
@@ -169,11 +169,11 @@
 | AC-NQDEV-015 | Repo đích có `docs/brd/<module>.md` chứa `BR-<MODULE>-001` | Chạy `nqdev-merge-request-writer` cho một thay đổi thoả yêu cầu đó | Mô tả MR có mã `BR-<MODULE>-001` | BR-NQDEV-015 |
 | AC-NQDEV-016 | Repo đích đã có `CLAUDE.md` | Chạy `/nqdev:nqdev-init-agents` | Nội dung `CLAUDE.md` giữ nguyên từng byte (so bằng `git diff`) | BR-NQDEV-016 |
 | AC-NQDEV-017 | Repo đích có thay đổi chưa commit, có remote | Chạy `/nqdev:sync-git-ship --no-push` | Có commit cục bộ mới; nhánh trên remote không đổi | BR-NQDEV-017 |
-| AC-NQDEV-018 | Thay đổi chưa commit có một file chứa token mẫu `[cần xác nhận: mẫu secret dùng để kiểm thử]` | Chạy `/nqdev:sync-git-ship --no-push` | Không có commit mới; command báo file chứa secret | BR-NQDEV-018 |
-| AC-NQDEV-019 | Không đặt `JIRA_API_TOKEN`, hai biến còn lại có | Chạy `/nqdev:tracker-jira-nqdev menu` | Command dừng, thông báo có chuỗi `JIRA_API_TOKEN`; không gọi Jira | BR-NQDEV-019 |
+| AC-NQDEV-018 | Thay đổi chưa commit có một file chứa token mẫu `[cần xác nhận: mẫu secret dùng để kiểm thử]` | Chạy `/nqdev:sync-git-ship --no-push` | Không có commit mới; slash command báo file chứa secret | BR-NQDEV-018 |
+| AC-NQDEV-019 | Không đặt `JIRA_API_TOKEN`, 2 biến còn lại có | Chạy `/nqdev:tracker-jira-nqdev menu` | Slash command dừng, thông báo có chuỗi `JIRA_API_TOKEN`; không gọi Jira | BR-NQDEV-019 |
 | AC-NQDEV-020 | Đủ biến Jira, có một task cần chuyển trạng thái | Chạy `/nqdev:sync-jira-status` và trả lời "không" ở câu hỏi xác nhận | Trạng thái và comment của task trên Jira không đổi | BR-NQDEV-020 |
 | AC-NQDEV-021 | Mã nguồn plugin ở bản phát hành | Quét `nqdev/skills/` và `nqdev/commands/` tìm token, mật khẩu, domain Atlassian thật, đường dẫn máy cá nhân | 0 kết quả | BR-NQDEV-021 |
-| AC-NQDEV-022 | Connector Google Drive đã bật, có một sheet **chưa** share cho tài khoản đó | Chạy `/nqdev:tracker-gs-sync` với link sheet đó | Command báo không đọc được sheet; không tạo dữ liệu issue nào | BR-NQDEV-022 |
+| AC-NQDEV-022 | Connector Google Drive đã bật, có một sheet **chưa** share cho tài khoản đó | Chạy `/nqdev:tracker-gs-sync` với link sheet đó | Slash command báo không đọc được sheet; không tạo dữ liệu issue nào | BR-NQDEV-022 |
 | AC-NQDEV-023 | Đã copy `nqdev/skills/*` vào `~/.agents/skills/` | Gọi `$nqdev-code-review` trên Codex CLI | Skill chạy; gọi `/nqdev:sync-status` trên Codex CLI không chạy | BR-NQDEV-023 |
 | AC-NQDEV-024 | Đã copy `nqdev/skills/*` vào thư mục skill của Codex | Kiểm tra `nqdev-feature-implementer/agents/openai.yaml` | File tồn tại và có `allow_implicit_invocation: false` | BR-NQDEV-024 |
 | AC-NQDEV-025 | Static server phục vụ root repo | Mở `/docs/` trên trình duyệt | Trang chủ hiện nội dung README.md; menu có 3 mục như `docs/_sidebar.md` | BR-NQDEV-025 |
@@ -188,7 +188,7 @@
 | Thông tin xác thực Jira | Base URL, email, API token | Có (email); token là secret | Do người dùng giữ trong biến môi trường; plugin không lưu | Nguồn: HDCĐ. |
 | Plan | Tiêu đề, `status` (`todo`, `approved`, …), các bước, trạng thái từng bước | Không | Theo repo đích | Nằm trong `plans/` của repo đích. |
 | Tài liệu yêu cầu (BRD) | Module, mã BR/AC/UC, nguồn, trạng thái duyệt | Tuỳ nội dung người dùng đưa vào | Theo repo đích | Nằm trong `docs/brd/` của repo đích. |
-| Ánh xạ sprint → link Google Sheet | Tên sprint, link sheet | Không | `[cần xác nhận: nơi lưu và thời hạn]` | Mô tả command `tracker-gs-sync` nói có lưu ánh xạ để dùng lại; README không nêu nơi lưu. |
+| Ánh xạ sprint → link Google Sheet | Tên sprint, link sheet | Không | `[cần xác nhận: nơi lưu và thời hạn]` | Mô tả slash command `tracker-gs-sync` nói có lưu ánh xạ để dùng lại; README không nêu nơi lưu. |
 | Thông tin listing Directory | Tên, mô tả, icon, 4 URL, email liên hệ | Có (email liên hệ ở bước Compliance) | Theo Anthropic | Nguồn: HDNP. |
 
 ## 9. Tích hợp với module khác
@@ -197,16 +197,16 @@
 |---|---|---|---|---|
 | Cung cấp | Claude Code | `nqdev/.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` (`source: "./nqdev"`) | Claude Code tải và nạp plugin | Đã có |
 | Cung cấp | Codex CLI | `nqdev/skills/<tên>/agents/openai.yaml` | Đặt cách gọi skill trên Codex | Đã có |
-| Cung cấp | Claude Plugin Directory | Các trường trong `plugin.json` và `README.md` (listing chỉ đọc từ hai file này, HDNP) | Hiện plugin trên Directory | Cần thêm: 4 trang URL chưa có nội dung |
+| Cung cấp | Claude Plugin Directory | Các trường trong `plugin.json` và `README.md` (listing chỉ đọc từ 2 file này, HDNP) | Hiện plugin trên Directory | Cần thêm: 4 trang URL chưa có nội dung |
 | Dùng | Jira Cloud | REST API, xác thực bằng email và API token | Truy vấn và cập nhật issue | Đã có |
-| Dùng | Google Drive connector (claude.ai) | Connector của claude.ai | Đọc Google Sheet tracker | Đã có |
+| Dùng | Google Drive connector (Claude.ai) | Connector của Claude.ai | Đọc Google Sheet tracker | Đã có |
 | Dùng | Git remote của repo đích | `git commit`, `git push` | Chốt và đẩy thay đổi | Đã có |
 | Phát sự kiện | | | | Không áp dụng: plugin không có hook hay hàng đợi sự kiện |
 | Nghe sự kiện | | | | Không áp dụng: plugin không có hook (README) |
 
 ## 10. Đối chiếu hệ cũ
 
-Plugin không thay thế một hệ thống khác. Phần dưới đây đối chiếu với các bản trước của chính plugin, theo các quyết định đã ghi trong lịch sử thay đổi.
+Plugin không thay thế một hệ thống khác. Mục này đối chiếu với các bản trước của chính plugin, theo các quyết định đã ghi trong lịch sử thay đổi.
 
 | Hành vi của hệ cũ | Nguồn | Hệ mới | Căn cứ |
 |---|---|---|---|
@@ -223,11 +223,11 @@ Plugin không thay thế một hệ thống khác. Phần dưới đây đối c
 |---|---|---|
 | Sản lượng / độ trễ | Không áp dụng: plugin là văn bản hướng dẫn chạy trong Claude Code, không có server. | README |
 | Tiền | Không áp dụng: plugin không xử lý thanh toán. | |
-| Thông báo / gửi tin | Comment và chuyển trạng thái trên Jira chỉ diễn ra sau khi người dùng xác nhận (BR-NQDEV-020). Chống ghi trùng khi chạy lại command: `[cần xác nhận]`. | README |
-| Bảo mật / PII | Không nhúng secret, token, domain riêng hay đường dẫn máy cá nhân vào skill/command. Quét lại trước mỗi lần nộp. Token Jira chỉ đọc từ biến môi trường. | README, HDNP |
+| Thông báo / gửi tin | Comment và chuyển trạng thái trên Jira chỉ diễn ra sau khi người dùng xác nhận (BR-NQDEV-020). Chống ghi trùng khi chạy lại slash command: `[cần xác nhận]`. | README |
+| Bảo mật / PII | Không nhúng secret, token, domain riêng hay đường dẫn máy cá nhân vào skill/slash command. Quét lại trước mỗi lần nộp. Token Jira chỉ đọc từ biến môi trường. | README, HDNP |
 | Kiểm soát của người dùng | Sửa code, commit, push luôn do người dùng tự gõ lệnh. Workflow dừng sau mọi bước. | README, HDCĐ |
 | Tương thích | Claude Code (CLI và extension IDE) đầy đủ; Codex CLI và Gemini CLI chỉ skill; Claude Desktop chưa hỗ trợ riêng. | HDCĐ |
-| Khai báo dữ liệu với Directory | Trả lời Data handling đúng sự thật: plugin không có server hay hook, nhưng command Jira và Google Sheet gọi dịch vụ ngoài theo cấu hình người dùng. | HDNP |
+| Khai báo dữ liệu với Directory | Trả lời Data handling đúng sự thật: plugin không có server hay hook, nhưng slash command Jira và Google Sheet gọi dịch vụ ngoài theo cấu hình người dùng. | HDNP |
 | Ngôn ngữ tài liệu | Tiếng Việt, giữ nguyên thuật ngữ kỹ thuật. | README, HDNP |
 
 ## 12. Câu hỏi mở
@@ -235,7 +235,7 @@ Plugin không thay thế một hệ thống khác. Phần dưới đây đối c
 | # | Câu hỏi | Hỏi ai | Chặn BR nào |
 |---|---|---|---|
 | 1 | Có nộp Directory chính thức không, và mốc nào? | Owner plugin | BR-NQDEV-026, BR-NQDEV-027, BR-NQDEV-028 |
-| 2 | Bốn trang trên `blogs.nhquydev.net` đã có nội dung và truy cập công khai chưa? | Owner plugin | BR-NQDEV-027 |
+| 2 | 4 trang trên `blogs.nhquydev.net` đã có nội dung và truy cập công khai chưa? | Owner plugin | BR-NQDEV-027 |
 | 3 | `nqdev-init-agents` tạo file trong repo đích nhưng vẫn tự kích hoạt được, không có `openai.yaml`. Có xếp nó vào nhóm "chỉ gọi rõ" như BR-NQDEV-008 không? | Owner plugin | BR-NQDEV-008, BR-NQDEV-024 |
 | 4 | README nói 4 skill có `openai.yaml` (gồm `design-to-artifact`, `nqdev-task-flow`), còn HDCĐ chỉ nêu 2 skill. Danh sách nào đúng để làm AC? | Owner plugin | BR-NQDEV-024 |
 | 5 | `code-rules.md` do `nqdev-init-agents` sinh ra gợi ý dùng `/nqdev-write-plan`, nhưng skill này không có trong plugin (README). Plan trong repo đích lấy khuôn từ đâu? | Owner plugin | BR-NQDEV-015 |

@@ -6,7 +6,7 @@ Thư mục này chứa BRD của plugin `nqdev`, **mỗi module một file**. BR
 
 | Module | File | Owner | Trạng thái | Cập nhật |
 |---|---|---|---|---|
-| `NQDEV`: plugin `nqdev` (skill, command, workflow, marketplace) | [nqdev.md](nqdev.md) | Nguyễn Quý | Nháp | 2026-11-18 |
+| `NQDEV`: plugin `nqdev` (skill, slash command, workflow, marketplace) | [nqdev.md](nqdev.md) | Nguyễn Quý | Nháp | 2026-11-18 |
 
 Thêm module mới, đổi trạng thái hay ngày cập nhật của file BRD nào thì cập nhật dòng tương ứng trong bảng này.
 
@@ -14,7 +14,7 @@ Thêm module mới, đổi trạng thái hay ngày cập nhật của file BRD n
 
 1. Copy [_TEMPLATE.md](_TEMPLATE.md) thành `<module>.md`. Tên file viết thường, dạng kebab-case.
 2. Hoặc gọi skill: `/nqdev:nqdev-brd-prd-writer`. Skill tự đọc file này và khuôn.
-3. Thêm một dòng vào bảng "Danh sách module" ở trên.
+3. Thêm một dòng vào bảng "Danh sách module".
 
 ## Quy ước
 
@@ -56,7 +56,7 @@ Thêm module mới, đổi trạng thái hay ngày cập nhật của file BRD n
 Nháp → Chờ duyệt → Đã duyệt (người duyệt, ngày)
 ```
 
-- Trạng thái ghi ở dòng đầu file BRD và ở bảng trên. Hai chỗ phải khớp nhau.
+- Trạng thái ghi ở dòng đầu file BRD và ở bảng trên. 2 chỗ phải khớp nhau.
 - Mọi thay đổi sau khi duyệt đều ghi một dòng vào mục "Lịch sử thay đổi" của file. Thay đổi làm thêm, bỏ hay đổi nghĩa một BR thì đưa về "Chờ duyệt".
 
 ## Lưu ý

@@ -1,13 +1,12 @@
-# Thông tin submit plugin `nqdev` lên Claude Plugin Directory
+# Thông tin nộp plugin `nqdev` lên Claude Plugin Directory
 
-> Soạn: 2026-11-20, cập nhật phiên bản: 2026-12-01 · Plugin `nqdev` v2.8.0 · Form: <https://claude.ai/directory/manage/new/plugin>\
-> Các trường dưới đây đoán theo form tại thời điểm soạn (trang cần đăng nhập, chưa xem trực tiếp), cần đối chiếu form thật.
->
+> Cập nhật: 2026-12-02 · Plugin `nqdev` v2.8.1 · Form: <https://claude.ai/directory/manage/new/plugin>\
+> Các trường trong file này suy ra từ mô tả form tại thời điểm soạn (trang cần đăng nhập, chưa xem trực tiếp), cần đối chiếu form thật.\
 > Các bước, điều kiện và cách xử lý sau khi nộp: [Hướng dẫn nộp plugin](huong-dan-nop-plugin.md).
 
 Theo [hướng dẫn nộp plugin](huong-dan-nop-plugin.md) (mục 3.4), phần **Listing details** của portal là chỉ đọc, lấy từ `nqdev/.claude-plugin/plugin.json` và `nqdev/README.md`.
 
-Muốn đổi nội dung listing thì sửa hai file đó rồi validate lại. Mục 2 bên dưới dùng để đối chiếu, không phải gõ tay.
+Muốn đổi nội dung listing thì sửa 2 file đó rồi validate lại. Dùng mục 2 để đối chiếu, không phải gõ tay.
 
 ## 1. Source
 
@@ -24,7 +23,7 @@ Muốn đổi nội dung listing thì sửa hai file đó rồi validate lại. 
 |---|---|
 | Name | `nqdev` (không đổi được sau khi publish) |
 | Display name | NQDev Toolkit |
-| Version | 2.8.0 |
+| Version | 2.8.1 |
 | Author | Nguyễn Quý |
 | License | Apache-2.0 |
 | Repository / Homepage | https://github.com/nqdev-storage/claude-plugin-nqdev |
@@ -71,14 +70,14 @@ Muốn đổi nội dung listing thì sửa hai file đó rồi validate lại. 
 > - **Thiết kế và setup:** thiết kế màn hình UI ở local, tạo `CLAUDE.md` và rule cho AI agent trong repo.
 > - **Code và test:** code tính năng, sửa bug, sinh test case từ tiêu chí nghiệm thu, viết unit/integration test.
 > - **Review và phát hành:** review code, soạn commit message và mô tả MR/PR, release note kèm checklist deploy, trích xuất luồng nghiệp vụ từ code.
-> - **Command đồng bộ:** cập nhật trạng thái plan, tracker Jira và Google Sheet, commit/push git; tất cả chỉ chạy khi người dùng gọi.
+> - **Slash command đồng bộ:** cập nhật trạng thái plan, tracker Jira và Google Sheet, commit/push git; tất cả chỉ chạy khi người dùng gọi.
 >
 > Skill viết bằng tiếng Việt, dùng được cả trên Codex CLI và Gemini CLI; slash command chỉ chạy trên Claude Code.
 
 ### Lệnh cài đặt
 
 ```bash
-claude plugin marketplace add nqdev-storage/claude-plugin-nqdev#dist
+claude plugin marketplace add https://github.com/nqdev-storage/claude-plugin-nqdev.git
 claude plugin install nqdev@nqdev-marketplace
 ```
 
@@ -103,17 +102,17 @@ Plugin chỉ gồm skill và slash command dạng Markdown: không có MCP serve
 **Plugin có đọc hoặc lưu dữ liệu cá nhân không? / Does the plugin read or store personal data?**
 
 - EN: No data is collected by the plugin author. The Jira and Google Sheet commands read issue data (which may include assignee names) from services the user configures, only when the user runs them. Nothing is stored outside the user's own repository and services.
-- VI: Tác giả plugin không thu thập dữ liệu nào. Command Jira và Google Sheet đọc dữ liệu issue (có thể gồm tên người được giao việc) từ dịch vụ do người dùng cấu hình, chỉ khi người dùng chạy. Không lưu dữ liệu ra ngoài repo và dịch vụ của chính người dùng.
+- VI: Tác giả plugin không thu thập dữ liệu nào. Slash command Jira và Google Sheet đọc dữ liệu issue (có thể gồm tên người được giao việc) từ dịch vụ do người dùng cấu hình, chỉ khi người dùng chạy. Không lưu dữ liệu ra ngoài repo và dịch vụ của chính người dùng.
 
 **Có gửi dữ liệu tới dịch vụ khác ngoài connector đã khai báo không? / Is data sent to services other than declared connectors?**
 
 - EN: Yes, only on explicit user commands: Jira REST API at the user's `JIRA_BASE_URL`, the user's Google Sheet, and the user's git remote. No other endpoints, no telemetry.
-- VI: Có, chỉ khi người dùng gọi command: Jira REST API tại `JIRA_BASE_URL` của người dùng, Google Sheet của người dùng và git remote của repo. Không có endpoint nào khác, không có telemetry.
+- VI: Có, chỉ khi người dùng gọi slash command: Jira REST API tại `JIRA_BASE_URL` của người dùng, Google Sheet của người dùng và git remote của repo. Không có endpoint nào khác, không có telemetry.
 
 **Giữ dữ liệu bao lâu? / Data retention?**
 
 - EN: The plugin keeps no data. Files it writes (`docs/brd/`, `plans/`, test files, etc.) live in the user's repository under the user's control.
-- VI: Plugin không giữ dữ liệu. File được ghi ra (`docs/brd/`, `plans/`, file test...) nằm trong repo của người dùng, người dùng toàn quyền quản lý.
+- VI: Plugin không giữ dữ liệu. File được ghi ra (`docs/brd/`, `plans/`, file test…) nằm trong repo của người dùng, người dùng toàn quyền quản lý.
 
 **Có dành cho người dưới 18 tuổi không? / Directed at users under 18?**
 
@@ -124,7 +123,7 @@ Plugin chỉ gồm skill và slash command dạng Markdown: không có MCP serve
 | Trường | Giá trị |
 |---|---|
 | Contact email | [cần xác nhận: email liên hệ công khai, không dùng email cá nhân nếu không muốn lộ] |
-| Bốn mục xác nhận | Đọc kỹ Anthropic Software Directory Terms và Software Directory Policy trước khi tick |
+| 4 mục xác nhận | Đọc kỹ Anthropic Software Directory Terms và Software Directory Policy trước khi tick |
 
 ## 5. Review and submit
 
@@ -133,7 +132,7 @@ Plugin chỉ gồm skill và slash command dạng Markdown: không có MCP serve
 | Auto-publish passing versions | [cần xác nhận: bật nếu muốn bản qua kiểm tra tự động lên luôn] |
 | How new versions reach the directory | GitHub push webhook: workflow `publish-dist.yml` push branch `dist` mỗi lần đẩy tag `v*`, nên mỗi lần phát hành sẽ tự được nhận |
 
-## 6. Checklist trước khi submit
+## 6. Checklist trước khi nộp
 
 Kiểm tra ngày 2026-11-20. Đây là ảnh chụp tại thời điểm đó, chưa kiểm lại: các dòng về HTTP 404, version trên `dist` và tag ở repo public có thể đã đổi, cần kiểm lại trước khi nộp.
 
@@ -141,7 +140,7 @@ Kiểm tra ngày 2026-11-20. Đây là ảnh chụp tại thời điểm đó, c
 - [x] Icon PNG vuông 1024×1024, 185 KB (yêu cầu 512–2048 px, dưới 2 MB)
 - [x] Branch `dist` ở repo public có `nqdev/.claude-plugin/plugin.json` version 2.5.0, đủ 4 URL
 - [ ] ❌ 4 URL Directory đều trả **HTTP 404**: documentation, support, privacy-policy, terms-of-service trên `blogs.nhquydev.net`. Phải publish đủ 4 trang trước khi nộp
-- [ ] `plugin.json` đã lên `2.6.0` (lớn hơn tag `v2.5.1` đang có ở repo public); cần đẩy tag `v2.6.0` để `dist` có bản mới trước khi nộp
+- [ ] `plugin.json` hiện là `2.8.1` (lúc chụp là `2.6.0`, lớn hơn tag `v2.5.1` đang có ở repo public); cần đẩy tag `v2.8.1` để `dist` có bản mới trước khi nộp. Chưa kiểm lại tag và `dist` ở repo public
 - [ ] `description` trong `plugin.json` chỉ có tiếng Việt. Quyết định có thêm tiếng Anh không (xem mục 2)
 - [ ] Email liên hệ (mục 4)
 - [ ] Đối chiếu các trường trong file này với form thật trên portal

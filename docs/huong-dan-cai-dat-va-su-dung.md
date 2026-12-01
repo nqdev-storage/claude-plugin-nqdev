@@ -1,17 +1,17 @@
 # Hướng dẫn cài đặt và sử dụng plugin `nqdev` từ Git repo
 
-> Cập nhật: 2026-12-01 · Plugin `nqdev` v2.8.0\
+> Cập nhật: 2026-12-02 · Plugin `nqdev` v2.8.1\
 > Repo: <https://github.com/nqdev-storage/claude-plugin-nqdev>\
 > Áp dụng cho **Claude Code** (CLI và extension IDE). Skill cũng dùng được trên Codex CLI và Gemini CLI, xem mục 9. Plugin này chưa hỗ trợ riêng cho Claude Desktop.
 
 ## 1. Cách hoạt động
 
-Repo này là một **marketplace** (xem [.claude-plugin/marketplace.json](https://github.com/nqdev-storage/claude-plugin-nqdev/blob/dist/.claude-plugin/marketplace.json)); plugin `nqdev` nằm trong thư mục [nqdev/](../nqdev/README.md). Vì vậy việc cài gồm **hai bước**:
+Repo này là một **marketplace** (xem [.claude-plugin/marketplace.json](https://github.com/nqdev-storage/claude-plugin-nqdev/blob/dist/.claude-plugin/marketplace.json)); plugin `nqdev` nằm trong thư mục [nqdev/](../nqdev/README.md). Vì vậy việc cài gồm **2 bước**:
 
 1. **Thêm marketplace** từ repo Git: Claude Code clone repo về máy và đọc danh sách plugin.
 2. **Cài plugin** `nqdev` từ marketplace đó.
 
-Hai tên cần phân biệt:
+2 tên cần phân biệt:
 
 | Tên | Giá trị | Dùng ở đâu |
 |---|---|---|
@@ -33,8 +33,8 @@ Cú pháp cài luôn là `nqdev@nqdev-marketplace`. Tên marketplace lấy từ 
 Chạy trong terminal (CLI):
 
 ```bash
-# Bước 1: thêm marketplace từ repo GitHub
-claude plugin marketplace add nqdev-storage/claude-plugin-nqdev#dist
+# Bước 1: thêm marketplace từ repo GitHub (link https đầy đủ, lấy nhánh mặc định là dist)
+claude plugin marketplace add https://github.com/nqdev-storage/claude-plugin-nqdev.git
 
 # Bước 2: cài plugin
 claude plugin install nqdev@nqdev-marketplace
@@ -43,21 +43,21 @@ claude plugin install nqdev@nqdev-marketplace
 Hoặc gõ trực tiếp trong phiên Claude Code:
 
 ```
-/plugin marketplace add nqdev-storage/claude-plugin-nqdev#dist
+/plugin marketplace add https://github.com/nqdev-storage/claude-plugin-nqdev.git
 /plugin install nqdev@nqdev-marketplace
 ```
 
 Sau khi cài, chạy `/reload-plugins` để áp dụng ngay trong phiên đang mở (hoặc khởi động lại Claude Code).
 
-> **Branch `dist` của repo này chứa gì?** Chỉ các file cần cài: `.claude-plugin/`, `nqdev/`, `vhs/`, `README.md`, `LICENSE` (không có `plans/`, `docs/`, `.claude/`, `CLAUDE.md`).
+> **Branch `dist` (nhánh mặc định của repo này) chứa gì?** Chỉ các file cần cài: `.claude-plugin/`, `nqdev/`, `vhs/`, `README.md`, `LICENSE` (không có `plans/`, `docs/`, `.claude/`, `CLAUDE.md`).
 >
 > CI (`publish-dist.yml`) cập nhật nó từ repo phát triển mỗi khi có tag phát hành `vX.Y.Z`. Cùng tag đó có ở repo này, nên dùng được với `#vX.Y.Z`.
 >
-> Đã cài theo lệnh cũ (không có `#dist`, hoặc `#main`): chạy `claude plugin marketplace remove nqdev-marketplace` rồi add lại bằng lệnh ở Bước 1. Plugin đã cài vẫn giữ tên `<plugin>@nqdev-marketplace`.
+> Đã thêm marketplace theo lệnh cũ (ví dụ có `#main`) hoặc không chắc nó đang trỏ vào branch nào: chạy `claude plugin marketplace remove nqdev-marketplace` rồi add lại bằng lệnh ở Bước 1. Plugin đã cài vẫn giữ tên `<plugin>@nqdev-marketplace`.
 
 ### 3.2. Các dạng nguồn Git khác
 
-Lệnh `marketplace add` nhận nhiều dạng nguồn:
+Mục 3.1 dùng link https đầy đủ. Lệnh `marketplace add` còn nhận các dạng nguồn khác, ví dụ dạng rút gọn `nqdev-storage/claude-plugin-nqdev` cho cùng kết quả:
 
 | Nguồn | Ví dụ |
 |---|---|
@@ -82,7 +82,7 @@ Repo `nqdev-storage/claude-plugin-nqdev` phát hành plugin qua branch `dist` (s
 
 Cần bản chưa phát hành thì dùng repo phát triển, nếu bạn có quyền truy cập: `nqdev-storage/claude-plugin-nqdev-develop#main`. Cách này tải cả repo, gồm `plans/`, `docs/`, `.claude/`.
 
-> Không dùng cờ `--ref`: tài liệu của Claude Code không mô tả cờ này. Hãy dùng dạng `#<ref>` ở trên.
+> Không dùng cờ `--ref`: tài liệu của Claude Code không mô tả cờ này. Hãy dùng dạng `#<ref>` ở mục 3.3.
 
 ### 3.4. Cài từ bản clone local (phù hợp khi phát triển hoặc thử nghiệm)
 
@@ -98,13 +98,13 @@ Với marketplace local, sau khi sửa file chỉ cần chạy `/reload-plugins`
 
 ### 3.5. Thêm và cài trong một bước
 
-Bản Claude Code mới có cờ `--marketplace` để gộp hai bước:
+Bản Claude Code mới có cờ `--marketplace` để gộp 2 bước:
 
 ```bash
-claude plugin install nqdev --marketplace nqdev-storage/claude-plugin-nqdev#dist
+claude plugin install nqdev --marketplace nqdev-storage/claude-plugin-nqdev
 ```
 
-Cờ này cần Claude Code đủ mới (CLI từ v2.1.292, trong phiên từ v2.1.275). Nếu lệnh báo lỗi, dùng cách hai bước ở mục 3.1.
+Cờ này cần Claude Code đủ mới (CLI từ v2.1.292, trong phiên từ v2.1.275). Nếu lệnh báo lỗi, dùng cách 2 bước ở mục 3.1.
 
 ### 3.6. Chọn phạm vi cài (scope)
 
@@ -141,11 +141,11 @@ Skill và slash command của plugin có **tên đầy đủ** dạng `/<plugin>
 /nqdev:nqdev-code-review
 ```
 
-Tài liệu chỉ ghi rõ dạng có tiền tố plugin. Việc gõ tên ngắn (không có `nqdev:`) có chạy hay không chưa được tài liệu xác nhận, nên hãy dùng dạng đầy đủ để chắc chắn.
+Tài liệu chỉ ghi rõ dạng có tiền tố plugin. Tài liệu Claude Code chưa xác nhận tên ngắn (không có `nqdev:`) có chạy hay không, nên hãy dùng dạng đầy đủ để chắc chắn.
 
 Skill còn **tự kích hoạt** khi yêu cầu của bạn khớp phần `description` của skill. Nhiều khi chỉ cần mô tả công việc bằng lời, ví dụ: "estimate tài liệu này mất bao lâu", "review giúp đoạn này".
 
-Bốn skill `nqdev-feature-implementer`, `nqdev-bug-fixer`, `nqdev-unit-test-generator`, `nqdev-design-to-artifact` **không tự kích hoạt** vì có sửa code, thêm file test hoặc ghi canvas. Phải gọi rõ bằng tên.
+4 skill `nqdev-feature-implementer`, `nqdev-bug-fixer`, `nqdev-unit-test-generator`, `nqdev-design-to-artifact` **không tự kích hoạt** vì có sửa code, thêm file test hoặc ghi canvas. Phải gọi rõ bằng tên.
 
 `nqdev-task-flow` tự kích hoạt khi bạn yêu cầu tính năng mới, sửa bug, chuẩn bị release hay khởi tạo dự án. Ví dụ, chỉ cần gõ "tạo tính năng xuất Excel". Skill luôn hỏi trước bạn muốn chạy workflow hay làm trực tiếp.
 
@@ -166,7 +166,7 @@ Ví dụ một vòng `feature`:
 
 1. `/nqdev:nqdev-task-flow feature thêm xuất Excel danh sách khách hàng`: workflow viết BRD rồi dừng, hỏi bạn duyệt. Duyệt xong mới chạy estimate, rồi lại dừng hỏi chốt scope.
 2. Workflow viết plan (`status: todo`) rồi dừng. Bạn đọc plan: chọn **Duyệt** thì plan đổi thành `status: approved`; chọn **Làm lại** kèm góp ý thì workflow sửa plan và hỏi lại.
-3. Chỉ khi plan đã `approved`, workflow mới đưa lệnh `/nqdev:nqdev-feature-implementer plans/....md`. Bạn gõ lệnh đó.
+3. Chỉ khi plan đã `approved`, workflow mới đưa lệnh `/nqdev:nqdev-feature-implementer plans/<tên plan>.md`. Bạn gõ lệnh đó.
 4. Code xong, gõ `/nqdev:nqdev-task-flow feature --from=test`. Workflow cho bạn xem lại phần code đã đổi, rồi chạy test, review, soạn mô tả MR; mỗi bước đều dừng chờ duyệt.
 5. Cuối cùng workflow đưa lệnh `/nqdev:sync-status --no-push` để bạn tự chốt commit.
 
@@ -176,13 +176,13 @@ Ngoại lệ là **plan lớn**: từ 10 bước, hoặc ước lượng từ 40
 
 - Tối đa 3 bước một lô, giao cho các agent khai báo trong `.claude/assign-tasks/<tên plan>.jsonl`.
 - Workflow dừng chờ bạn duyệt sau mỗi lô.
-- Cần tool có subagent (như Claude Code). Không có thì workflow bàn giao từng bước như trên.
+- Cần tool có subagent (như Claude Code). Không có thì workflow bàn giao từng bước, không chạy theo lô.
 
-### 4.3. Skills (15)
+### 4.3. Skill (15)
 
 | Skill | Dùng khi bạn muốn | Ví dụ yêu cầu |
 |---|---|---|
-| `nqdev-brd-prd-writer` | Viết BRD theo module vào `docs/brd/` | "Viết BRD cho module đặt hàng từ ghi chú họp này" |
+| `nqdev-brd-prd-writer` | Viết BRD theo module vào `docs/brd/`; thêm `--erd` để sinh tài liệu kiến trúc database từ BRD đã có | "Viết BRD cho module đặt hàng từ ghi chú họp này" |
 | `nqdev-requirement-estimator` | Ước lượng theo giờ (AI làm, DEV review), chia module, rủi ro | "Estimate tài liệu yêu cầu này mất bao lâu?" |
 | `nqdev-design-to-artifact` | Thiết kế màn hình UI, dựng prototype bấm thử được | `/nqdev:nqdev-design-to-artifact màn hình đăng nhập` |
 | `nqdev-init-agents` | Khởi tạo CLAUDE.md, `.claudeignore`, rules cho dự án | "Init agents cho repo này" |
@@ -198,7 +198,7 @@ Ngoại lệ là **plan lớn**: từ 10 bước, hoặc ước lượng từ 40
 | `nqdev-business-flow-extractor` | Trích xuất luồng nghiệp vụ từ code | "Trích xuất luồng nghiệp vụ thanh toán" |
 | `nqdev-task-flow` | Chạy một workflow dựng sẵn (mục 4.2) | `/nqdev:nqdev-task-flow bugfix <thông báo lỗi>` |
 
-### 4.4. Slash commands (7)
+### 4.4. Slash command (7)
 
 | Slash command | Công dụng | Ví dụ |
 |---|---|---|
@@ -216,7 +216,7 @@ Mỗi slash command có `argument-hint` riêng. Gõ slash command để xem gợ
 
 ### 4.5. Cấu hình bắt buộc cho các slash command Jira
 
-Ba slash command `tracker-jira-nqdev`, `sync-jira-status`, `sync-status` cần ba biến môi trường. Plugin **không** chứa sẵn thông tin đăng nhập hay domain nào.
+3 slash command `tracker-jira-nqdev`, `sync-jira-status`, `sync-status` cần 3 biến môi trường. Plugin **không** chứa sẵn thông tin đăng nhập hay domain nào.
 
 | Biến | Ý nghĩa |
 |---|---|
@@ -318,7 +318,7 @@ git ls-remote https://github.com/nqdev-storage/claude-plugin-nqdev.git
 Chạy một lần trong thư mục dự án, rồi commit file `.claude/settings.json` được tạo ra:
 
 ```bash
-claude plugin marketplace add nqdev-storage/claude-plugin-nqdev#dist --scope project
+claude plugin marketplace add https://github.com/nqdev-storage/claude-plugin-nqdev.git --scope project
 claude plugin install nqdev@nqdev-marketplace --scope project
 ```
 
@@ -344,9 +344,9 @@ Chạy lại `/reload-plugins` sau mỗi lần sửa cấu hình. Nếu tải v�
 
 ## 9. Dùng skill trên Codex CLI và Gemini CLI
 
-Hai CLI này không đọc được marketplace của Claude Code, nên cần copy thư mục skill vào nơi mỗi CLI tìm skill. **Chỉ skill dùng được.**
+2 CLI này không đọc được marketplace của Claude Code, nên cần copy thư mục skill vào nơi mỗi CLI tìm skill. **Chỉ skill dùng được.**
 
-7 slash command trong `nqdev/commands/` là định dạng riêng của Claude Code, không chạy trên hai CLI này.
+7 slash command trong `nqdev/commands/` là định dạng riêng của Claude Code, không chạy trên 2 CLI này.
 
 Bước chung: clone repo.
 
@@ -370,9 +370,9 @@ cp -r /path/to/claude-plugin-nqdev/nqdev/skills/* .agents/skills/
 
 Gọi skill bằng `$<tên-skill>`, ví dụ `$nqdev-code-review`.
 
-Bốn skill `nqdev-feature-implementer`, `nqdev-bug-fixer`, `nqdev-unit-test-generator` và `nqdev-design-to-artifact` có `agents/openai.yaml` đặt `allow_implicit_invocation: false`.
+4 skill `nqdev-feature-implementer`, `nqdev-bug-fixer`, `nqdev-unit-test-generator` và `nqdev-design-to-artifact` có `agents/openai.yaml` đặt `allow_implicit_invocation: false`.
 
-Vì vậy Codex chỉ chạy bốn skill này khi bạn gọi rõ.
+Vì vậy Codex chỉ chạy 4 skill này khi bạn gọi rõ.
 
 ### 9.2. Gemini CLI
 
@@ -393,7 +393,7 @@ Mở lại Gemini CLI, chạy `/skills list` để kiểm tra.
 - Đường dẫn thư mục skill có thể khác giữa các phiên bản CLI. Nếu skill không hiện ra, kiểm tra tài liệu của phiên bản bạn đang dùng.
 - Khi repo có bản mới, `git pull` rồi copy lại. Copy không tự cập nhật như marketplace của Claude Code.
 - Trên Windows (PowerShell), thay `~` bằng `$HOME` và dùng `Copy-Item -Recurse`.
-- `nqdev-design-to-artifact` trên hai CLI này chỉ dựng file ở local, không publish lên Artifact.
+- `nqdev-design-to-artifact` trên 2 CLI này chỉ dựng file ở local, không publish lên Artifact.
 
 ## 10. Tài liệu liên quan
 
