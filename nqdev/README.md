@@ -2,7 +2,7 @@
 
 Bộ **skills** và **slash commands** của nqdev (QuyIT Platform) dành cho Claude Code, đóng gói thành một plugin để cài một lần dùng mọi nơi. Các skill xếp theo các giai đoạn của flow coding, từ thu thập yêu cầu tới deploy.
 
-Phiên bản plugin: **2.8.0** (2026-12-01) · 15 skill (gồm skill điều phối `nqdev-task-flow` với 4 workflow dựng sẵn) · 7 slash command.
+Phiên bản plugin: **2.8.1** (2026-12-02) · 15 skill (gồm skill điều phối `nqdev-task-flow` với 4 workflow dựng sẵn) · 7 slash command.
 
 ## Bắt đầu nhanh: workflow dựng sẵn
 
@@ -31,7 +31,7 @@ Không truyền `--from` thì workflow tự dò repo (`docs/brd/`, `plans/`, `gi
 
 ```bash
 # Thêm marketplace từ GitHub (branch phát hành dist, chỉ chứa file cần cài)
-claude plugin marketplace add nqdev-storage/claude-plugin-nqdev#dist
+claude plugin marketplace add https://github.com/nqdev-storage/claude-plugin-nqdev.git
 # hoặc từ bản clone local khi phát triển: claude plugin marketplace add ./
 
 # Cài plugin
@@ -182,6 +182,7 @@ Cấu trúc của cả repo (marketplace, `docs/`, CI) xem ở [README của rep
 
 | Ngày | Thay đổi |
 |---|---|
+| 2026-12-02 | Plugin v2.8.1: không đổi skill hay slash command. Thống nhất văn phong tài liệu trong `docs/`, thêm `docs/_style-guide.md` làm nguồn sự thật; "command" → "slash command" trong câu văn, số đếm dùng chữ số Ả Rập, trỏ mục bằng số thay "ở trên"/"bên dưới". |
 | 2026-12-01 | Plugin v2.8.0: thêm skill `nqdev-brd-acceptance-review` (1.0.0), nghiệm thu code đã giao cho người khác làm so với BRD/PRD theo bộ tiêu chí "Review dự án theo BRD v3.0": traceability BR/AC, R01–R17, Red-flag Probes P1–P8 kiểm tĩnh, severity và SLA; ghi báo cáo `docs/brd-review/<YYYY-MM-DD>-<module>.md`, có chế độ re-review, tách riêng việc cần người kiểm (Entry Criteria, UAT, sign-off...). `nqdev-code-review` 1.0.2, description trỏ sang skill mới cho việc nghiệm thu theo BRD/PRD, thêm CHANGELOG. `nqdev-brd-prd-writer` 2.2.0, thêm cờ `--erd`: sinh tài liệu kiến trúc database `docs/brd/<module>.erd.md` (thực thể, cột, quan hệ, index, sơ đồ Mermaid) từ BRD đã có, mỗi thành phần trỏ về BR, không sửa BRD; khuôn `references/erd-template.md`. |
 | 2026-11-26 | Plugin v2.7.1: `nqdev-init-agents` 1.8.2, sửa khối `.gitignore` của `draft/`: `draft/*` ignore luôn thư mục `draft/docs/` nên `!draft/docs/.gitkeep` không có tác dụng; khối mới thêm `!draft/docs/` và `draft/docs/*` trước dòng `!draft/docs/.gitkeep`. Repo đích đã có khối `draft/*` cũ thì skill thay cả khối, không chèn thêm từng dòng; kiểm tra bằng file thử chưa track. |
 | 2026-11-26 | Plugin v2.7.0: `nqdev-write-plan` 1.10.0, quy đổi giờ sang MD (1 MD = 8h, bước 0.125 MD, trường `estimated_md` / `time_spent_md` và hàng Tổng); bảng Tiến độ luôn có dòng `0` "Phân tích và lập plan" (mốc ghi từ đầu phiên) và dòng cuối "Bàn giao: commit, push, MR, tracker"; quy tắc mốc suy ra, không chồng mốc, phần chênh với worklog Jira ghi ở hàng Tổng; `estimated_hours` tính end-to-end. `nqdev-task-flow` 1.8.0, chạy theo lô không bốc bước 0 và bước bàn giao, ghi mốc cho 2 bước này. `nqdev-init-agents` 1.8.1 và `nqdev-brd-prd-writer` 2.1.4, làm rõ ranh giới `docs/Business-Document.md` (cấp dự án) với BRD từng module. Plan cũ không bắt buộc sửa. |

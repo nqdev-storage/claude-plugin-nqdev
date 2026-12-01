@@ -1,5 +1,8 @@
 # nqdev-brd-prd-writer
 
+- **Phiên bản:** 2.2.0 · **Tác giả:** QuyIT Platform · **License:** MIT
+- **Hỗ trợ:** Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
+
 ## Overview
 Skill giúp AI viết **BRD theo từng module** vào `docs/brd/<module>.md`, tuân thủ khuôn và quy ước của repo (`docs/brd/README.md`, `docs/brd/_TEMPLATE.md`). PRD là tuỳ chọn, chỉ viết khi được yêu cầu.
 
