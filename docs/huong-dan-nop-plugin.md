@@ -1,6 +1,6 @@
 # Hướng dẫn nộp plugin `nqdev` lên Claude Plugin Directory
 
-> Cập nhật: 2026-11-27 · Áp dụng cho plugin `nqdev` v2.7.1\
+> Cập nhật: 2026-12-01 · Áp dụng cho plugin `nqdev` v2.8.0\
 > Nguồn: tài liệu chính thức của Anthropic (liệt kê ở cuối bài). Quy định có thể thay đổi, hãy đối chiếu lại trước khi nộp.
 
 ## 1. Tổng quan

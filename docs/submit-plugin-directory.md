@@ -1,6 +1,6 @@
 # Thông tin submit plugin `nqdev` lên Claude Plugin Directory
 
-> Soạn: 2026-11-20, cập nhật phiên bản: 2026-11-27 · Plugin `nqdev` v2.7.1 · Form: <https://claude.ai/directory/manage/new/plugin>\
+> Soạn: 2026-11-20, cập nhật phiên bản: 2026-12-01 · Plugin `nqdev` v2.8.0 · Form: <https://claude.ai/directory/manage/new/plugin>\
 > Các trường dưới đây đoán theo form tại thời điểm soạn (trang cần đăng nhập, chưa xem trực tiếp), cần đối chiếu form thật.
 >
 > Các bước, điều kiện và cách xử lý sau khi nộp: [Hướng dẫn nộp plugin](huong-dan-nop-plugin.md).
@@ -24,7 +24,7 @@ Muốn đổi nội dung listing thì sửa hai file đó rồi validate lại. 
 |---|---|
 | Name | `nqdev` (không đổi được sau khi publish) |
 | Display name | NQDev Toolkit |
-| Version | 2.7.1 |
+| Version | 2.8.0 |
 | Author | Nguyễn Quý |
 | License | Apache-2.0 |
 | Repository / Homepage | https://github.com/nqdev-storage/claude-plugin-nqdev |
@@ -51,20 +51,20 @@ Muốn đổi nội dung listing thì sửa hai file đó rồi validate lại. 
 
 **EN:**
 
-> NQDev Toolkit packages 14 skills and 7 slash commands that follow a coding flow from requirements to release.
+> NQDev Toolkit packages 15 skills and 7 slash commands that follow a coding flow from requirements to release.
 >
 > - **Built-in workflows** (`/nqdev:nqdev-task-flow feature | bugfix | init | release`): each run does one step and stops for your approval. A plan must be marked `approved` before coding starts. For code edits and commits the workflow hands you the exact command to run instead of running it itself.
 > - **Requirements and planning:** BRD writer with BR/AC/UC traceability, hour-based estimation, execution plans in `plans/`.
 > - **Design and setup:** local UI screen design, `CLAUDE.md` and AI agent rules for a repository.
 > - **Code and test:** feature implementer, bug fixer, test cases from acceptance criteria, unit/integration test generator.
-> - **Review and release:** code review, commit and MR/PR description writer, release notes with deploy checklist, business-flow extraction from code.
+> - **Review and release:** code review, acceptance review of delivered code against the BRD/PRD, commit and MR/PR description writer, release notes with deploy checklist, business-flow extraction from code.
 > - **Sync commands:** update plan status, Jira and Google Sheet trackers, and git commit/push, all triggered only by the user.
 >
 > Skills are written in Vietnamese and also work on Codex CLI and Gemini CLI; slash commands are Claude Code only.
 
 **VI:**
 
-> NQDev Toolkit gồm 14 skill và 7 slash command theo flow coding, từ thu thập yêu cầu tới phát hành.
+> NQDev Toolkit gồm 15 skill và 7 slash command theo flow coding, từ thu thập yêu cầu tới phát hành.
 >
 > - **Workflow dựng sẵn** (`/nqdev:nqdev-task-flow feature | bugfix | init | release`): mỗi lượt chạy một bước rồi dừng chờ bạn duyệt. Plan phải được đánh dấu `approved` mới tới bước code. Ở bước sửa code và commit, workflow đưa đúng lệnh để bạn tự gõ thay vì tự chạy.
 > - **Yêu cầu và kế hoạch:** viết BRD có mã truy vết BR/AC/UC, ước lượng theo giờ, execution plan trong `plans/`.
@@ -84,7 +84,7 @@ claude plugin install nqdev@nqdev-marketplace
 
 ### Danh sách skill và slash command
 
-Skill (14): `nqdev-brd-prd-writer`, `nqdev-requirement-estimator`, `nqdev-design-to-artifact`, `nqdev-init-agents`, `nqdev-write-plan`, `nqdev-feature-implementer`, `nqdev-bug-fixer`, `nqdev-test-case-writer`, `nqdev-unit-test-generator`, `nqdev-code-review`, `nqdev-merge-request-writer`, `nqdev-release-note-writer`, `nqdev-business-flow-extractor`, `nqdev-task-flow`.
+Skill (15): `nqdev-brd-prd-writer`, `nqdev-requirement-estimator`, `nqdev-design-to-artifact`, `nqdev-init-agents`, `nqdev-write-plan`, `nqdev-feature-implementer`, `nqdev-bug-fixer`, `nqdev-test-case-writer`, `nqdev-unit-test-generator`, `nqdev-code-review`, `nqdev-brd-acceptance-review`, `nqdev-merge-request-writer`, `nqdev-release-note-writer`, `nqdev-business-flow-extractor`, `nqdev-task-flow`.
 
 Slash command (7): `nqdev-cmd-plans-cleanup`, `sync-git-ship`, `sync-jira-status`, `sync-plan-status`, `sync-status`, `tracker-gs-sync`, `tracker-jira-nqdev`.
 

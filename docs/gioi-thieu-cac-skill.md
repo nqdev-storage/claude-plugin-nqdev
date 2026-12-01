@@ -1,6 +1,6 @@
 # Giới thiệu các skill của plugin `nqdev` và `vhs`
 
-> Cập nhật: 2026-11-27 · Plugin `nqdev` v2.7.1 (14 skill) · Plugin `vhs` v1.0.0 (2 skill)\
+> Cập nhật: 2026-12-01 · Plugin `nqdev` v2.8.0 (15 skill) · Plugin `vhs` v1.0.0 (2 skill)\
 > Dành cho người dùng mới cài plugin và muốn biết **nên dùng skill nào, vào lúc nào, nhận lại thứ gì**. Cách cài: [Hướng dẫn cài đặt và sử dụng](huong-dan-cai-dat-va-su-dung.md).
 
 ## 1. Cách đọc trang này
@@ -26,6 +26,7 @@
 | Có kịch bản kiểm thử thủ công cho QA từ BRD | [`nqdev-test-case-writer`](#nqdev-test-case-writer) |
 | Có unit test, integration test tự động cho code sẵn có | [`nqdev-unit-test-generator`](#nqdev-unit-test-generator) |
 | Soát thay đổi trước khi merge | [`nqdev-code-review`](#nqdev-code-review) |
+| Nghiệm thu code đã giao cho người khác làm, xem đã khớp BRD/PRD chưa | [`nqdev-brd-acceptance-review`](#nqdev-brd-acceptance-review) |
 | Soạn commit message hoặc mô tả merge request | [`nqdev-merge-request-writer`](#nqdev-merge-request-writer) |
 | Chuẩn bị release note và checklist deploy | [`nqdev-release-note-writer`](#nqdev-release-note-writer) |
 | Ghi lại một luồng nghiệp vụ của ứng dụng có sẵn cho PM/BA/QA | [`nqdev-business-flow-extractor`](#nqdev-business-flow-extractor) |
@@ -40,14 +41,14 @@ Các skill của `nqdev` không gọi nhau tự động. Chúng nối với nhau
 
 | Thứ dùng chung | Do skill nào tạo | Skill nào đọc lại |
 |---|---|---|
-| `docs/brd/<module>.md`, mã `BR-`, `AC-`, `UC-` | `nqdev-brd-prd-writer` | estimate, thiết kế, code, review, test case, MR, release note |
+| `docs/brd/<module>.md`, mã `BR-`, `AC-`, `UC-` | `nqdev-brd-prd-writer` | estimate, thiết kế, code, review, nghiệm thu, test case, MR, release note |
 | `plans/<stt>-<YYYY-MM-DD>-<slug>.md` | `nqdev-write-plan` | code, review, MR, release note |
 | `.claude/rules/code-rules.md`, `CLAUDE.md` | `nqdev-init-agents` | mọi skill ở giai đoạn code, review, deploy |
 | `docs/business-flows/<slug>.md` | `nqdev-business-flow-extractor` | `nqdev-test-case-writer` và người đọc PM/BA/QA |
 
 Chuỗi điển hình cho một tính năng mới: BRD → estimate → thiết kế → plan → code → review → MR → release note.
 
-`nqdev-task-flow` dẫn bạn đi hết chuỗi này, mỗi lượt một bước. Bản đồ đầy đủ các giai đoạn: [nqdev/README.md](../nqdev/README.md#skills-14).
+`nqdev-task-flow` dẫn bạn đi hết chuỗi này, mỗi lượt một bước. Bản đồ đầy đủ các giai đoạn: [nqdev/README.md](../nqdev/README.md#skills-15).
 
 ## 4. Skill của plugin `nqdev`
 
@@ -192,7 +193,7 @@ Chuỗi điển hình cho một tính năng mới: BRD → estimate → thiết 
 #### `nqdev-code-review`
 
 - **Dùng khi:** "review giúp đoạn này", "kiểm tra trước khi merge", "code này ổn chưa".
-- **Không dùng khi:** muốn sửa code (dùng `nqdev-feature-implementer` hoặc `nqdev-bug-fixer`), hoặc rà soát skill/prompt.
+- **Không dùng khi:** muốn sửa code (dùng `nqdev-feature-implementer` hoặc `nqdev-bug-fixer`), nghiệm thu tính năng theo BRD/PRD (dùng `nqdev-brd-acceptance-review`), hoặc rà soát skill/prompt.
 - **Gọi:** `/nqdev:nqdev-code-review <file | thư mục | dán diff> [--focus=<trục>] [--brd=<MODULE>]`
 - **Vào:** diff hoặc danh sách file.
 - **Ra:** kết luận (`Đạt` / `Đạt sau khi sửa mức Chặn` / `Chưa đạt`), bảng vấn đề theo mức Chặn, Cao, Trung bình, Gợi ý, đối chiếu AC nếu có BRD, tối đa 5 câu hỏi cho tác giả.
@@ -201,6 +202,18 @@ Chuỗi điển hình cho một tính năng mới: BRD → estimate → thiết 
   - Chỉ đọc. Mỗi vấn đề có `file:line` làm bằng chứng.
   - Không chạy test hay ứng dụng.
   - Tài liệu riêng: [README](../nqdev/skills/nqdev-code-review/README.md).
+
+#### `nqdev-brd-acceptance-review`
+
+- **Dùng khi:** dev hoặc agent khác vừa làm xong một module, cần biết code đã đúng và đủ BRD/PRD chưa trước UAT: "review theo BRD", "code đã khớp BRD chưa"; hoặc re-review sau khi dev sửa finding.
+- **Không dùng khi:** chỉ cần soát chất lượng diff trước khi merge (dùng `nqdev-code-review`), viết test case (dùng `nqdev-test-case-writer`), hoặc chưa có BRD (viết trước bằng `nqdev-brd-prd-writer`).
+- **Gọi:** `/nqdev:nqdev-brd-acceptance-review <module> [--base=<nhánh>] [--paths=<thư mục>] [--prd=<file>] [--rereview=<báo cáo cũ>]`
+- **Vào:** `docs/brd/<module>.md` (bắt buộc), PRD nếu có, phạm vi code.
+- **Ra:** file `docs/brd-review/<YYYY-MM-DD>-<module>.md` gồm Tổng quan, Traceability (BR/AC, R01–R17, probes P1–P8), Findings có severity và SLA, Kết luận, Việc cần người kiểm.
+- **Lưu ý:**
+  - Theo bộ tiêu chí "Review dự án theo BRD v3.0". Chỉ đọc code, chỉ ghi file báo cáo.
+  - Probe là dấu hiệu từ code, không thay việc chạy thử. Entry Criteria, UX, hiệu năng, UAT, sign-off luôn để người kiểm.
+  - Tài liệu riêng: [README](../nqdev/skills/nqdev-brd-acceptance-review/README.md), [ví dụ](../nqdev/skills/nqdev-brd-acceptance-review/EXAMPLES.md).
 
 #### `nqdev-merge-request-writer`
 

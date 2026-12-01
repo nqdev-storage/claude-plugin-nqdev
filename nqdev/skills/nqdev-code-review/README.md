@@ -2,7 +2,7 @@
 
 Review diff, merge request hoặc nhóm file theo bốn trục (đúng đắn, bảo mật, hiệu năng, quy tắc và yêu cầu), trả bảng vấn đề có bằng chứng, xếp theo mức độ, kèm kết luận.
 
-- **Phiên bản:** 1.0.1 · **Tác giả:** QuyIT Platform · **License:** MIT
+- **Phiên bản:** 1.0.2 · **Tác giả:** QuyIT Platform · **License:** MIT
 - **Hỗ trợ:** Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
 
 ## Dùng khi nào
@@ -10,7 +10,7 @@ Review diff, merge request hoặc nhóm file theo bốn trục (đúng đắn, b
 - "Review giúp đoạn này", "kiểm tra trước khi merge", "code này ổn chưa", review MR/PR.
 - Muốn đối chiếu thay đổi với quy tắc repo (`.claude/rules/code-rules.md`) và tiêu chí nghiệm thu (AC) trong `docs/brd/`.
 
-Không dùng để sửa code (`nqdev-feature-implementer`, `nqdev-bug-fixer`) hay rà soát skill/prompt.
+Không dùng để sửa code (`nqdev-feature-implementer`, `nqdev-bug-fixer`), nghiệm thu tính năng theo BRD/PRD (`nqdev-brd-acceptance-review`) hay rà soát skill/prompt.
 
 ## Đầu vào / Đầu ra
 
@@ -59,5 +59,6 @@ Cài cả bộ qua plugin: `claude plugin install nqdev@nqdev-marketplace`. Ho�
 ```text
 nqdev-code-review/
 ├── SKILL.md
-└── README.md
+├── README.md
+└── CHANGELOG.md
 ```

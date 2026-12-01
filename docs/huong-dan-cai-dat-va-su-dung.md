@@ -1,6 +1,6 @@
 # Hướng dẫn cài đặt và sử dụng plugin `nqdev` từ Git repo
 
-> Cập nhật: 2026-11-27 · Plugin `nqdev` v2.7.1\
+> Cập nhật: 2026-12-01 · Plugin `nqdev` v2.8.0\
 > Repo: <https://github.com/nqdev-storage/claude-plugin-nqdev>\
 > Áp dụng cho **Claude Code** (CLI và extension IDE). Skill cũng dùng được trên Codex CLI và Gemini CLI, xem mục 9. Plugin này chưa hỗ trợ riêng cho Claude Desktop.
 
@@ -178,7 +178,7 @@ Ngoại lệ là **plan lớn**: từ 10 bước, hoặc ước lượng từ 40
 - Workflow dừng chờ bạn duyệt sau mỗi lô.
 - Cần tool có subagent (như Claude Code). Không có thì workflow bàn giao từng bước như trên.
 
-### 4.3. Skills (14)
+### 4.3. Skills (15)
 
 | Skill | Dùng khi bạn muốn | Ví dụ yêu cầu |
 |---|---|---|
@@ -192,6 +192,7 @@ Ngoại lệ là **plan lớn**: từ 10 bước, hoặc ước lượng từ 40
 | `nqdev-test-case-writer` | Sinh test case thủ công từ AC trong BRD | "Viết test case cho module billing" |
 | `nqdev-unit-test-generator` | Viết unit/integration test cho code có sẵn | `/nqdev:nqdev-unit-test-generator src/billing/InvoiceCalculator.cs` |
 | `nqdev-code-review` | Review diff, MR hoặc nhóm file | "Review giúp thay đổi trên nhánh này" |
+| `nqdev-brd-acceptance-review` | Nghiệm thu code đã làm so với BRD/PRD, ghi báo cáo vào `docs/brd-review/` | "Dev làm xong module đơn hàng, review xem đã khớp BRD chưa" |
 | `nqdev-merge-request-writer` | Soạn commit message, mô tả MR/PR | "Soạn mô tả merge request cho nhánh này" |
 | `nqdev-release-note-writer` | Soạn release note và checklist deploy | "Soạn release note từ v1.2.0 đến v1.3.0" |
 | `nqdev-business-flow-extractor` | Trích xuất luồng nghiệp vụ từ code | "Trích xuất luồng nghiệp vụ thanh toán" |
