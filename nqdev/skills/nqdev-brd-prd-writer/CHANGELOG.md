@@ -2,6 +2,19 @@
 
 Định dạng theo Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [2.2.0] - 2026-12-01
+### Added
+- Cờ `--erd`: sinh tài liệu kiến trúc database `docs/brd/<module>.erd.md` từ BRD đã có (thực thể, cột, quan hệ, index, sơ đồ Mermaid), mỗi thành phần trỏ về BR; ghép được với `--prd`.
+- `references/erd-template.md`: khuôn ERD 11 mục.
+- `argument-hint`: `<module> [--erd] [--prd]`.
+### Changed
+- `SKILL.md`: thêm mục "ERD (cờ `--erd`, tuỳ chọn)", ghi rõ ràng buộc #6 chỉ áp cho file BRD; bổ sung tiêu chí hoàn thành, chỉ mục references và mục Giao kết quả.
+- `README.md`, `EXAMPLES.md` (thêm ví dụ 5, đánh lại số ví dụ đòi ước lượng thành 6), `USER_PROMPT.md`, `SYSTEM_PROMPT.md` cập nhật theo.
+
+## [2.1.5] - 2026-11-27
+### Fixed
+- `README.md`: bỏ `nqdev-system-design-diagram` khỏi "Related skills" vì skill này không có trong plugin.
+
 ## [2.1.4] - 2026-11-21
 ### Changed
 - `references/brd-template.md`: dòng "Nên đọc trước" gợi ý `docs/Business-Document.md` (bối cảnh cấp dự án do `nqdev-init-agents` tạo) nếu repo có.

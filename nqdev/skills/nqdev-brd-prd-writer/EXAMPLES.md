@@ -49,7 +49,26 @@ Tóm tắt giao: `docs/brd/orders.md`, 3 BR, 3 AC, 2 UC, 5 mục `[cần xác nh
 
 **Hành vi:** `docs/brd/orders.md` thêm BR phần của orders, cột Ghi chú trỏ mã BR của billing (chưa có mã thì `[cần xác nhận: mã BR của billing]`); mục 9 thêm dòng "Dùng | billing | <hợp đồng> | … | Cần thêm". Không viết vào `docs/brd/billing.md`.
 
-## Ví dụ 5 — Đòi ước lượng
+## Ví dụ 5 — Thêm ERD cho module đã có BRD
+
+**Đầu vào:** `Dùng nqdev-brd-prd-writer orders --erd` (đã có `docs/brd/orders.md` ở ví dụ 1).
+
+**Kết quả:** file `docs/brd/orders.erd.md`, BRD giữ nguyên. Trích:
+
+Mục 3
+| Thực thể | Mô tả nghiệp vụ | Thoả BR | Ghi chú |
+|---|---|---|---|
+| Order | Đơn sỉ do nhân viên nhập | BR-ORDERS-001 | |
+| OrderApproval | Một lần duyệt/từ chối của quản lý hoặc giám đốc | BR-ORDERS-002, BR-ORDERS-003 | `[cần xác nhận: lưu lịch sử mọi lần duyệt hay chỉ lần cuối]` |
+
+Mục 5
+| Từ | Đến | Số lượng | Bắt buộc? | Xoá/sửa lan truyền | Thoả BR |
+|---|---|---|---|---|---|
+| Order | OrderApproval | 1-n | Không | `[cần xác nhận]` | BR-ORDERS-003 |
+
+Tóm tắt giao: `docs/brd/orders.erd.md`, 2 thực thể, 1 quan hệ, 4 mục `[cần xác nhận]` (DBMS, kiểu dữ liệu, xoá lan truyền, lịch sử duyệt). Chưa có BRD thì hỏi viết BRD trước.
+
+## Ví dụ 6 — Đòi ước lượng
 
 **Đầu vào:** `Viết BRD xong ước lượng luôn mất bao nhiêu ngày.`
 

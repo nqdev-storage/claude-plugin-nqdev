@@ -1,6 +1,6 @@
 # nqdev-init-agents
 
-Analyzes a project and creates the guidance files AI agents need (CLAUDE.md, ignore rules, `code-rules.md`). Existing files are never overwritten. Version and behavior are defined in [SKILL.md](SKILL.md).
+Analyzes a project and creates the guidance files AI agents need (CLAUDE.md, ignore rules, `code-rules.md`). Existing files are never overwritten. Version and behavior are defined in [SKILL.md](https://github.com/nqdev-storage/claude-plugin-nqdev/blob/dist/nqdev/skills/nqdev-init-agents/SKILL.md).
 
 ## Quick Start
 
@@ -41,7 +41,7 @@ Analyzes a project and creates the guidance files AI agents need (CLAUDE.md, ign
 
 ## Files in This Skill
 
-- [SKILL.md](SKILL.md): the instructions the agent follows
-- [CHANGELOG.md](CHANGELOG.md): version history
-- [docs/INDEX.md](docs/INDEX.md): which document to read for what ([SPECS](docs/SPECS.md), [PRD](docs/PRD.md))
+- [SKILL.md](https://github.com/nqdev-storage/claude-plugin-nqdev/blob/dist/nqdev/skills/nqdev-init-agents/SKILL.md): the instructions the agent follows
+- [CHANGELOG.md](https://github.com/nqdev-storage/claude-plugin-nqdev/blob/dist/nqdev/skills/nqdev-init-agents/CHANGELOG.md): version history
+- [docs/INDEX.md](https://github.com/nqdev-storage/claude-plugin-nqdev/blob/dist/nqdev/skills/nqdev-init-agents/docs/INDEX.md): which document to read for what ([SPECS](https://github.com/nqdev-storage/claude-plugin-nqdev/blob/dist/nqdev/skills/nqdev-init-agents/docs/SPECS.md), [PRD](https://github.com/nqdev-storage/claude-plugin-nqdev/blob/dist/nqdev/skills/nqdev-init-agents/docs/PRD.md))
 - `templates/`: `code-rules.md`, `Business-Document.md`, `agents.md`, `README.md`

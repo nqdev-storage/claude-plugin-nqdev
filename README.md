@@ -1,12 +1,12 @@
 # nqdev-marketplace — Claude Code plugins
 
-Marketplace Claude Code của nqdev (QuyIT Platform). Mỗi plugin nằm trong một thư mục riêng, khai báo trong [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json).
+Marketplace Claude Code của nqdev (QuyIT Platform). Mỗi plugin nằm trong một thư mục riêng, khai báo trong [.claude-plugin/marketplace.json](https://github.com/nqdev-storage/claude-plugin-nqdev/blob/dist/.claude-plugin/marketplace.json).
 
 ## Plugin
 
 | Plugin | Phiên bản | Mô tả | Tài liệu |
 |---|---|---|---|
-| `nqdev` | 2.7.1 | Bộ 14 skill và 7 slash command theo flow coding, kèm 4 workflow dựng sẵn (tính năng mới, sửa bug, khởi tạo dự án, release): viết BRD, ước lượng, thiết kế UI, khởi tạo rule cho AI, viết plan, code và sửa bug, sinh test case, viết unit test, review, soạn MR và release note; đồng bộ plan, git, Jira, Google Sheet. | [nqdev/README.md](nqdev/README.md) |
+| `nqdev` | 2.8.0 | Bộ 15 skill và 7 slash command theo flow coding, kèm 4 workflow dựng sẵn (tính năng mới, sửa bug, khởi tạo dự án, release): viết BRD, ước lượng, thiết kế UI, khởi tạo rule cho AI, viết plan, code và sửa bug, sinh test case, viết unit test, review, nghiệm thu code theo BRD, soạn MR và release note; đồng bộ plan, git, Jira, Google Sheet. | [nqdev/README.md](nqdev/README.md) |
 | `vhs` | 1.0.0 | Bộ 2 skill của ViHAT: tinh chỉnh prompt thô theo lĩnh vực, viết tài liệu hướng dẫn sử dụng từ source code. | [vhs/README.md](vhs/README.md) |
 
 ## Cài đặt
@@ -41,7 +41,7 @@ claude-plugin-nqdev/
 │   └── huong-dan-nop-plugin.md
 ├── .github/
 │   └── workflows/
-│       └── validate-plugins.yml   # CI kiểm tra marketplace và từng plugin theo "source"
+│       └── claude-plugins-validate.yml   # CI kiểm tra marketplace và từng plugin theo "source"
 ├── .editorconfig
 ├── .gitignore
 ├── .nojekyll               # Để GitHub Pages không bỏ qua file bắt đầu bằng "_" (như _sidebar.md)
@@ -53,7 +53,7 @@ claude-plugin-nqdev/
 ## Thêm plugin mới
 
 1. Tạo thư mục `<tên-plugin>/` cùng cấp với `nqdev/`, có `<tên-plugin>/.claude-plugin/plugin.json` và `README.md`.
-2. Thêm một entry vào `plugins` trong [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json) với `"source": "./<tên-plugin>"`.
+2. Thêm một entry vào `plugins` trong [.claude-plugin/marketplace.json](https://github.com/nqdev-storage/claude-plugin-nqdev/blob/dist/.claude-plugin/marketplace.json) với `"source": "./<tên-plugin>"`.
 3. Kiểm tra:
 
    ```bash
@@ -76,4 +76,4 @@ Phục vụ **root repo** bằng một static server rồi mở `/docs/`. `docs/
 
 ## Giấy phép
 
-Apache-2.0 — xem [LICENSE](LICENSE).
+Apache-2.0 — xem [LICENSE](https://github.com/nqdev-storage/claude-plugin-nqdev/blob/dist/LICENSE).

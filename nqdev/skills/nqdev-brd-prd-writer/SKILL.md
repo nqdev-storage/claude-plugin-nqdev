@@ -1,17 +1,18 @@
 ---
 name: nqdev-brd-prd-writer
-description: Viết tài liệu yêu cầu nghiệp vụ BRD theo từng module vào thư mục docs/brd (mỗi module một file), tuân thủ khuôn và quy ước của repo (docs/brd/README.md, docs/brd/_TEMPLATE.md), có mã truy vết BR/AC/UC theo module; PRD là tuỳ chọn khi được yêu cầu rõ. Use when the user asks to write or update a BRD, PRD, tài liệu yêu cầu nghiệp vụ, đặc tả yêu cầu, business/product requirements for a module, or turn raw requirements and meeting notes into business documents. Not for reverse-engineering requirements from source code (nqdev-business-flow-extractor), or effort estimation (nqdev-requirement-estimator).
+description: Viết tài liệu yêu cầu nghiệp vụ BRD theo từng module vào thư mục docs/brd (mỗi module một file), tuân thủ khuôn và quy ước của repo (docs/brd/README.md, docs/brd/_TEMPLATE.md), có mã truy vết BR/AC/UC theo module; PRD là tuỳ chọn khi được yêu cầu rõ; cờ --erd sinh thêm tài liệu kiến trúc database (ERD) từ BRD đã có của module. Use when the user asks to write or update a BRD, PRD, tài liệu yêu cầu nghiệp vụ, đặc tả yêu cầu, business/product requirements for a module, or turn raw requirements and meeting notes into business documents. Not for reverse-engineering requirements from source code (nqdev-business-flow-extractor), or effort estimation (nqdev-requirement-estimator).
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: '2.1.4'
+version: '2.2.0'
 author: QuyIT Platform
 created_date: '2026-11-12'
-updated_date: '2026-11-21'
+updated_date: '2026-12-01'
+argument-hint: "<module> [--erd] [--prd]"
 metadata:
   author: QuyIT Platform
-  version: "2.1.4"
+  version: "2.2.0"
   created_date: "2026-11-12"
-  updated_date: "2026-11-21"
+  updated_date: "2026-12-01"
 ---
 
 # NQDev BRD/PRD Writer
@@ -45,6 +46,7 @@ Trước khi viết, tìm trong repo `docs/brd/README.md` và `docs/brd/_TEMPLAT
 5. **Mỗi BR một câu, một yêu cầu, kiểm được, có nguồn.** AC viết dạng Cho / Khi / Thì với kết quả đo được
    (số, trạng thái, mã lỗi); không dùng "nhanh", "thân thiện".
 6. **Mục Dữ liệu chỉ ở mức nghiệp vụ.** Không thiết kế bảng, không dùng tên bảng/cột của hệ cũ.
+   Quy tắc này áp cho file BRD; thiết kế bảng nằm ở file ERD riêng của cờ `--erd`, không viết vào BRD.
 7. **Đối chiếu hệ cũ:** mỗi hành vi ghi Giữ / Đổi / Bỏ; "Giữ" phải có căn cứ độc lập (quyết định đã chốt,
    tài liệu bên thứ ba), không phải "vì hệ cũ làm vậy".
 8. **Nguồn viết:** đầu vào người dùng đưa và tài liệu họ chỉ ra (kể cả tài liệu hệ cũ, file chốt nghiệp vụ).
@@ -76,16 +78,33 @@ Chỉ viết khi người dùng yêu cầu rõ. Lưu `docs/prd/<module>.md` (ho�
 `references/prd-template.md`. FR mang mã `FR-<MODULE>-<số>` và trỏ về `BR-<MODULE>-<số>`; dùng lại mã AC của
 BRD, không mở dãy AC mới. Repo có khuôn PRD riêng thì theo khuôn đó.
 
+## ERD (cờ `--erd`, tuỳ chọn)
+
+Chỉ làm khi có `--erd` hoặc người dùng yêu cầu rõ tài liệu kiến trúc database. Cờ ghép được với `--prd`.
+
+- **Cần BRD của module đã có** (`docs/brd/<module>.md`). Chưa có thì viết BRD trước (hoặc hỏi), không viết ERD
+  thẳng từ ghi chú thô. Nguồn ERD là BRD (BR, mục 6, 7, 8); không dựng ngược từ source code.
+- Lưu `docs/brd/<module>.erd.md` (hoặc nơi người dùng/khuôn repo chỉ định), theo `references/erd-template.md`.
+  Repo có khuôn hay quy ước riêng cho tài liệu database thì theo repo.
+- Không sửa BRD: ràng buộc #6 vẫn đúng cho file BRD. Thấy BRD thiếu dữ liệu để dựng ERD thì ghi
+  `[cần xác nhận]` ở ERD và "Câu hỏi mở", không tự bổ sung vào BRD.
+- Mỗi thực thể, cột, quan hệ ghi "Thoả BR" (và AC nếu có); không mở dãy mã mới. Kiểu dữ liệu, độ dài, index,
+  DBMS không có nguồn → `[cần xác nhận]`; mặc định trung lập DBMS. Không bịa, không dùng tên bảng/cột hệ cũ.
+- Có sơ đồ Mermaid `erDiagram` ngắn kèm bảng mô tả. Sơ đồ lớn hoặc cần draw.io: gợi ý `nqdev-system-design-diagram`
+  nếu có, không tự chuyển.
+- File ERD đã tồn tại thì cập nhật tại chỗ, thêm dòng vào "Lịch sử thay đổi". Không ước lượng thời gian/chi phí.
+
 ## Tiêu chí hoàn thành (tự kiểm tra trước khi giao)
 
 - Tiêu đề mục trùng khuôn về tên và thứ tự; không còn chú thích `<!-- … -->`
 - Không BR nào thiếu AC; mọi AC và UC trỏ về BR có thật; không mã trùng, không mã bị đánh lại
 - Mọi BR có nguồn; không số liệu nào thiếu nguồn mà thiếu `[cần xác nhận]`; "Câu hỏi mở" gom đủ chúng
 - Phạm vi mục 1 khớp các BR; không có ước lượng thời gian/chi phí
+- Có `--erd`: mỗi thực thể/quan hệ trỏ về BR có thật, mỗi BR có dữ liệu có ít nhất một thực thể; BRD không bị sửa
 
 ## Giao kết quả
 
-Ghi file vào `docs/brd/<module>.md` (Claude.ai không có repo: gửi file hoặc in trong chat). Không sửa
+Ghi file vào `docs/brd/<module>.md` (có `--erd`: thêm `docs/brd/<module>.erd.md`; Claude.ai không có repo: gửi file hoặc in trong chat). Không sửa
 `docs/brd/README.md`; nếu bảng module ở đó có cột trạng thái thì nhắc owner cập nhật. Nếu README của repo quy
 định bước soát trước khi gửi duyệt (vd một agent reviewer) thì nhắc bước đó.
 Đầu reply nêu: đường dẫn file, số BR/AC/UC, số mục `[cần xác nhận]`, 1–3 mâu thuẫn hoặc rủi ro phát hiện.
@@ -95,5 +114,6 @@ Không recap tài liệu.
 
 - `references/brd-template.md`: khuôn BRD 13 mục, nạp khi repo không có `docs/brd/_TEMPLATE.md`
 - `references/prd-template.md`: nạp khi người dùng yêu cầu PRD
+- `references/erd-template.md`: nạp khi có `--erd`
 - `references/edge-cases.md`: nạp khi gặp yêu cầu mâu thuẫn, không đo được, đổi giữa chừng, tính năng nhiều
   module, đòi ước lượng, hoặc người dùng đưa source code

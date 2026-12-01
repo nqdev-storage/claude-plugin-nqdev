@@ -28,3 +28,9 @@ Viết phần BR của module <B>, trỏ mã BR của <A>, ghi hợp đồng/s�
 ```
 Dùng nqdev-brd-prd-writer viết PRD cho module <module> dựa trên docs/brd/<module>.md.
 ```
+
+## 6. Thêm tài liệu ERD (cờ --erd)
+```
+Dùng nqdev-brd-prd-writer <module> --erd
+```
+Cần có `docs/brd/<module>.md`. Kết quả lưu ở `docs/brd/<module>.erd.md`; ghép được với `--prd`.

@@ -17,26 +17,30 @@ Owner module, Business Analyst, Product Manager, Tech Lead.
 - Đánh dấu `[cần xác nhận: ...]` thay vì bịa; gom vào "Câu hỏi mở" kèm người cần hỏi
 - Cập nhật tại chỗ file BRD đã có, ghi "Lịch sử thay đổi"
 - PRD tuỳ chọn tại `docs/prd/<module>.md`, FR trỏ về BR
+- Cờ `--erd`: sinh tài liệu kiến trúc database `docs/brd/<module>.erd.md` (thực thể, cột, quan hệ, index, sơ đồ Mermaid) từ BRD đã có, mỗi thành phần trỏ về BR; không sửa BRD
 
 ## Input format
 Tên module và nguồn nghiệp vụ: mô tả, ghi chú họp, yêu cầu khách hàng, file chốt nghiệp vụ, tài liệu hệ cũ người dùng chỉ ra.
 
 ## Output format
-Một file Markdown `docs/brd/<module>.md` theo khuôn, kèm tóm tắt ngắn (số BR/AC/UC, số mục chờ xác nhận, rủi ro phát hiện). Tuỳ chọn: `docs/prd/<module>.md`.
+Một file Markdown `docs/brd/<module>.md` theo khuôn, kèm tóm tắt ngắn (số BR/AC/UC, số mục chờ xác nhận, rủi ro phát hiện). Tuỳ chọn: `docs/prd/<module>.md`; với `--erd`: `docs/brd/<module>.erd.md`.
 
 ## Usage
 - Claude Code / OpenCode / Gemini CLI / Codex CLI: `Dùng nqdev-brd-prd-writer viết BRD cho module billing từ <nguồn>`
 - Claude.ai: import file `.skill`, nêu module và dán nguồn nghiệp vụ; kết quả trả về dạng file hoặc trong chat.
 
+- Thêm ERD: `Dùng nqdev-brd-prd-writer billing --erd` (cần có `docs/brd/billing.md`; ghép được với `--prd`)
+
 Xem thêm [EXAMPLES.md](EXAMPLES.md).
 
 ## Edge cases
-Xem [references/edge-cases.md](references/edge-cases.md): không rõ module, file đã tồn tại, bỏ yêu cầu, tính năng nhiều module, yêu cầu mâu thuẫn hoặc không đo được.
+Xem [references/edge-cases.md](https://github.com/nqdev-storage/claude-plugin-nqdev/blob/dist/nqdev/skills/nqdev-brd-prd-writer/references/edge-cases.md): không rõ module, file đã tồn tại, bỏ yêu cầu, tính năng nhiều module, yêu cầu mâu thuẫn hoặc không đo được.
 
 ## Limitations
 - Không dựng ngược từ source code, không ước lượng thời gian/chi phí
 - Không sửa `docs/brd/README.md` (bảng module, trạng thái) và không tự tạo `_TEMPLATE.md`
-- Không tạo sơ đồ/ảnh thật
+- Không tạo sơ đồ/ảnh thật (ERD chỉ có sơ đồ Mermaid ngắn; sơ đồ lớn dùng `nqdev-system-design-diagram` nếu có)
+- `--erd` không chọn hộ DBMS, kiểu dữ liệu hay index khi BRD không nêu: các mục đó ghi `[cần xác nhận]`
 - Không thay bước soát của dự án (reviewer, người duyệt nghiệp vụ)
 - Đầu vào mỏng cho ra nhiều mục `[cần xác nhận]`
 
@@ -50,7 +54,6 @@ Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai. Không dùng tính năn
 
 ## Related skills
 - `nqdev-requirement-estimator`: estimate theo giờ (AI làm, DEV review), phase MVP
-- `nqdev-system-design-diagram`: vẽ sơ đồ luồng cho UC
 
 ## Recommended improvements
 - Script kiểm tra tự động: đủ 13 mục, BR nào cũng có AC, mã không trùng

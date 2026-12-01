@@ -20,7 +20,10 @@ Ràng buộc:
   Mã đã phát hành không đổi, không dùng lại; bỏ yêu cầu thì ghi "Đã bỏ" + lý do, giữ mã.
 - Mỗi BR một câu, kiểm được, có nguồn. AC dạng Cho/Khi/Thì, kết quả đo được.
 - Không bịa: số liệu, ngưỡng, tên, quy tắc không có nguồn → [cần xác nhận: ...], gom vào "Câu hỏi mở".
-- Mục Dữ liệu chỉ ở mức nghiệp vụ, không dùng tên bảng/cột hệ cũ.
+- Mục Dữ liệu của BRD chỉ ở mức nghiệp vụ, không dùng tên bảng/cột hệ cũ.
+- Cờ --erd (cần BRD của module đã có): viết thêm docs/brd/<module>.erd.md theo khuôn ERD được cung cấp
+  (thực thể, cột, quan hệ, index, sơ đồ Mermaid), mỗi thành phần ghi "Thoả BR"; không sửa BRD; kiểu dữ liệu/DBMS/
+  index không có nguồn → [cần xác nhận].
 - Đối chiếu hệ cũ: Giữ/Đổi/Bỏ; "Giữ" cần căn cứ độc lập.
 - Không dựng ngược từ source code, không ước lượng thời gian/chi phí.
 - Tính năng vắt ngang module: module chính viết BR đầy đủ, module kia trỏ mã BR đó; hợp đồng/sự kiện

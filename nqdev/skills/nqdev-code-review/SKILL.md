@@ -1,17 +1,17 @@
 ---
 name: nqdev-code-review
-description: "Review diff, merge request hoặc nhóm file: lỗi logic, bảo mật, hiệu năng, vi phạm code-rules.md và đối chiếu mã BR/AC trong docs/brd; chỉ đọc, trả bảng vấn đề theo mức độ kèm kết luận. Use when the user asks to review code, review MR/PR, \"review giúp đoạn này\", \"kiểm tra trước khi merge\", \"code này ổn chưa\". Không dùng để sửa code (nqdev-feature-implementer, nqdev-bug-fixer) hay rà soát skill/prompt."
+description: "Review diff, merge request hoặc nhóm file: lỗi logic, bảo mật, hiệu năng, vi phạm code-rules.md và đối chiếu mã BR/AC trong docs/brd; chỉ đọc, trả bảng vấn đề theo mức độ kèm kết luận. Use when the user asks to review code, review MR/PR, \"review giúp đoạn này\", \"kiểm tra trước khi merge\", \"code này ổn chưa\". Không dùng để sửa code (nqdev-feature-implementer, nqdev-bug-fixer), nghiệm thu tính năng theo BRD/PRD (nqdev-brd-acceptance-review) hay rà soát skill/prompt."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: '1.0.1'
+version: '1.0.2'
 author: QuyIT Platform
 created_date: '2026-11-17'
-updated_date: '2026-11-17'
+updated_date: '2026-12-01'
 metadata:
   author: QuyIT Platform
-  version: "1.0.1"
+  version: "1.0.2"
   created_date: "2026-11-17"
-  updated_date: "2026-11-17"
+  updated_date: "2026-12-01"
 ---
 
 # nqdev-code-review
