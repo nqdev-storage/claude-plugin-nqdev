@@ -24,7 +24,7 @@ Skill cũng tự kích hoạt theo `description` khi yêu cầu khớp, ví dụ
 
 ## Dùng trên Codex CLI và Gemini CLI
 
-Copy thư mục skill vào `~/.agents/skills/<tên>/` (Codex CLI) hoặc `~/.gemini/skills/<tên>/` (Gemini CLI), gọi bằng tên skill không có tiền tố `vhs:`. Chi tiết: [Hướng dẫn cài đặt và sử dụng](../docs/huong-dan-cai-dat-va-su-dung.md).
+Copy thư mục skill vào `~/.agents/skills/<tên>/` (Codex CLI) hoặc `~/.gemini/skills/<tên>/` (Gemini CLI), gọi bằng tên skill không có tiền tố `vhs:`. Chi tiết: [Hướng dẫn cài đặt và sử dụng](../docs/public/huong-dan-cai-dat-va-su-dung.md).
 
 ## Cấu trúc
 

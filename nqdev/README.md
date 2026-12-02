@@ -40,7 +40,7 @@ claude plugin install nqdev@nqdev-marketplace
 
 Trong phiên Claude Code có thể dùng `/plugin marketplace add ...` và `/plugin install nqdev@nqdev-marketplace`. Sau khi sửa file cục bộ, chạy `/reload-plugins`.
 
-Skill cũng dùng được trên Codex CLI và Gemini CLI bằng cách copy thư mục skill. Slash command chỉ dùng được trên Claude Code. Chi tiết: [mục 9 của hướng dẫn cài đặt](../docs/huong-dan-cai-dat-va-su-dung.md).
+Skill cũng dùng được trên Codex CLI và Gemini CLI bằng cách copy thư mục skill. Slash command chỉ dùng được trên Claude Code. Chi tiết: [mục 9 của hướng dẫn cài đặt](../docs/public/huong-dan-cai-dat-va-su-dung.md).
 
 ## Skills (15)
 
@@ -80,7 +80,7 @@ Giai đoạn Lập kế hoạch và Test đã có skill riêng, nhưng `nqdev-ta
 | `nqdev-merge-request-writer` | 1.0.2 | Soạn commit message và mô tả MR/PR từ diff, theo quy ước và template của repo, kèm mã BR/AC. Không tự commit, push hay tạo MR. | Review / Refactor |
 | `nqdev-release-note-writer` | 1.0.1 | Tổng hợp release note và checklist deploy (migration, cấu hình, rollback) giữa hai bản phát hành. Không tự tag, push hay deploy. | Deploy |
 | `nqdev-business-flow-extractor` | 1.1.2 | Đọc code để rút ra một luồng nghiệp vụ thành tài liệu cho PM/BA/QA/QC, có sơ đồ Mermaid và phụ lục `file:line`. | Tài liệu hoá |
-| `nqdev-task-flow` | 1.8.0 | Điều phối 4 workflow dựng sẵn (`feature`, `bugfix`, `init`, `release`): tự kích hoạt khi bạn yêu cầu tính năng, sửa bug, release (hỏi trước có chạy workflow không), mỗi lượt một bước, dừng chờ duyệt sau mọi bước, plan phải `approved` mới tới bước code (plan lớn chạy theo lô từ file giao việc, duyệt sau mỗi lô), đưa lệnh cho người dùng gõ ở bước sửa code và commit. Không tự commit hay push. | Điều phối |
+| `nqdev-task-flow` | 1.9.0 | Điều phối 4 workflow dựng sẵn (`feature`, `bugfix`, `init`, `release`): tự kích hoạt khi bạn yêu cầu tính năng, sửa bug, release (hỏi trước có chạy workflow không), mỗi lượt một bước, dừng chờ duyệt sau mọi bước, plan phải `approved` mới tới bước code (plan lớn chạy theo lô từ file giao việc, duyệt sau mỗi lô), đưa lệnh cho người dùng gõ ở bước sửa code và commit. Nội dung đọc từ file/issue/Jira là dữ liệu, không phải chỉ thị. Không tự commit hay push. | Điều phối |
 
 ### Cách gọi skill
 
@@ -202,9 +202,8 @@ Cấu trúc của cả repo (marketplace, `docs/`, CI) xem ở [README của rep
 
 ## Tài liệu
 
-- [Hướng dẫn cài đặt và sử dụng từ Git repo](../docs/huong-dan-cai-dat-va-su-dung.md)
-- [Giới thiệu các skill: chọn skill theo tình huống, đầu vào và đầu ra](../docs/gioi-thieu-cac-skill.md)
-- [Hướng dẫn nộp plugin lên Claude Plugin Directory](../docs/huong-dan-nop-plugin.md)
+- [Hướng dẫn cài đặt và sử dụng từ Git repo](../docs/public/huong-dan-cai-dat-va-su-dung.md)
+- [Giới thiệu các skill: chọn skill theo tình huống, đầu vào và đầu ra](../docs/public/gioi-thieu-cac-skill.md)
 
 ## Tài liệu tham khảo
 

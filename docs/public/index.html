@@ -5,25 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>nqdev - Claude Code plugin</title>
   <meta name="description" content="Tài liệu plugin nqdev cho Claude Code">
-  <link rel="icon" href="../nqdev/.claude-plugin/icon.png">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/themes/vue.css">
+  <link rel="icon" href="../../nqdev/.claude-plugin/icon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/themes/vue.css"
+        integrity="sha384-jCK82M2ExfkqAO/MYBKMjP1qC4AvZ4/Duf2gVWOy3RPn26uz+KW5I+9S39za1Fqv" crossorigin="anonymous">
   <link rel="stylesheet" href="site.css">
 </head>
 <body>
   <div id="app">Đang tải tài liệu...</div>
   <script>
-    // Trang này phải được phục vụ từ ROOT repo (mở /docs/), không phải từ riêng thư mục docs/.
-    // basePath '../' làm Docsify đọc file md tính từ root repo, nhờ đó include được ../README.md.
+    // Trang này phải được phục vụ từ ROOT repo (mở /docs/public/), không phải từ riêng thư mục docs/public/.
+    // basePath '../../' làm Docsify đọc file md tính từ root repo, nhờ đó include được ../../README.md.
     window.$docsify = {
       name: 'nqdev',
       repo: 'https://github.com/nqdev-storage/claude-plugin-nqdev',
-      basePath: '../',
+      basePath: '../../',
       homepage: 'README.md',
-      loadSidebar: 'docs/_sidebar.md',
+      loadSidebar: 'docs/public/_sidebar.md',
       // Link trong bài tính từ thư mục của file (như GitHub), nên link sidebar phải bắt đầu bằng '/'.
       relativePath: true,
       // Docsify tìm sidebar theo thư mục của trang đang mở; trỏ hết về một file để khỏi 404.
-      alias: { '/.*/docs/_sidebar.md': '/docs/_sidebar.md' },
+      alias: { '/.*/docs/public/_sidebar.md': '/docs/public/_sidebar.md' },
       subMaxLevel: 2,
       auto2top: true,
       search: {
@@ -56,7 +57,9 @@
       ]
     };
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/docsify.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/plugins/search.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/docsify.min.js"
+          integrity="sha384-KaHhgnx/OTLoJ4J33SSJsF4x1pk4I7q3s5ZOfIDHJYl6IG7Oyn2vNDsHiWJe46fD" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/plugins/search.min.js"
+          integrity="sha384-LthJPBJ4RGco78kBY+EmKz5rmISZ5vrtAu3+l2ALQ2mrZHOe6Wyf6knyKjeC4cL6" crossorigin="anonymous"></script>
 </body>
 </html>

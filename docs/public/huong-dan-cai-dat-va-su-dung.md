@@ -6,7 +6,7 @@
 
 ## 1. Cách hoạt động
 
-Repo này là một **marketplace** (xem [.claude-plugin/marketplace.json](https://github.com/nqdev-storage/claude-plugin-nqdev/blob/dist/.claude-plugin/marketplace.json)); plugin `nqdev` nằm trong thư mục [nqdev/](../nqdev/README.md). Vì vậy việc cài gồm **2 bước**:
+Repo này là một **marketplace** (xem [.claude-plugin/marketplace.json](https://github.com/nqdev-storage/claude-plugin-nqdev/blob/dist/.claude-plugin/marketplace.json)); plugin `nqdev` nằm trong thư mục [nqdev/](../../nqdev/README.md). Vì vậy việc cài gồm **2 bước**:
 
 1. **Thêm marketplace** từ repo Git: Claude Code clone repo về máy và đọc danh sách plugin.
 2. **Cài plugin** `nqdev` từ marketplace đó.
@@ -257,7 +257,7 @@ claude plugin install vhs@nqdev-marketplace
 | `trietnm-prompt-tuner` | `/vhs:trietnm-prompt-tuner <prompt thô>` | Muốn tinh chỉnh một prompt thô theo đúng lĩnh vực trước khi chạy |
 | `trietnm-user-doc-writer` | `/vhs:trietnm-user-doc-writer help \| plan \| full \| module <tên>` | Viết tài liệu hướng dẫn sử dụng cho người dùng cuối từ source code |
 
-Chi tiết: [vhs/README.md](../vhs/README.md). Cập nhật và gỡ giống mục 5, thay `nqdev` bằng `vhs`.
+Chi tiết: [vhs/README.md](../../vhs/README.md). Cập nhật và gỡ giống mục 5, thay `nqdev` bằng `vhs`.
 
 ## 5. Cập nhật, tắt, gỡ
 
@@ -397,6 +397,5 @@ Mở lại Gemini CLI, chạy `/skills list` để kiểm tra.
 
 ## 10. Tài liệu liên quan
 
-- [README.md](../README.md): tổng quan plugin
-- [docs/huong-dan-nop-plugin.md](huong-dan-nop-plugin.md): hướng dẫn nộp plugin lên Directory
+- [README.md](../../README.md): tổng quan plugin
 - Claude Code: [Discover plugins](https://code.claude.com/docs/en/discover-plugins), [Plugins](https://code.claude.com/docs/en/plugins), [Plugin marketplaces](https://code.claude.com/docs/en/plugin-marketplaces)

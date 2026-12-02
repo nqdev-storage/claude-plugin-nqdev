@@ -24,7 +24,7 @@ Trong phiên Claude Code có thể dùng `/plugin marketplace add ...` và `/plu
 
 Repo `nqdev-storage/claude-plugin-nqdev` là bản phát hành: CI cập nhật branch `dist` của nó từ repo phát triển mỗi khi có tag phát hành `vX.Y.Z`, chỉ chứa `.claude-plugin/`, `nqdev/`, `vhs/`, `README.md`, `LICENSE`. Đã thêm marketplace theo lệnh cũ (ví dụ có `#main`)? Chạy `claude plugin marketplace remove nqdev-marketplace` rồi add lại bằng lệnh trên.
 
-Chi tiết (scope, repo private, cập nhật, xử lý sự cố, dùng skill trên Codex CLI và Gemini CLI): [Hướng dẫn cài đặt và sử dụng](docs/huong-dan-cai-dat-va-su-dung.md).
+Chi tiết (scope, repo private, cập nhật, xử lý sự cố, dùng skill trên Codex CLI và Gemini CLI): [Hướng dẫn cài đặt và sử dụng](docs/public/huong-dan-cai-dat-va-su-dung.md).
 
 ## Cấu trúc repo
 
@@ -34,11 +34,12 @@ claude-plugin-nqdev/
 │   └── marketplace.json    # Danh sách plugin, mỗi plugin có "source" trỏ tới thư mục của nó
 ├── nqdev/                  # Plugin nqdev ("source": "./nqdev"), xem nqdev/README.md
 ├── vhs/                    # Plugin vhs ("source": "./vhs"), xem vhs/README.md
-├── docs/                   # Site Docsify
-│   ├── index.html                     # Trang chủ là README.md này
-│   ├── _sidebar.md                    # Menu
-│   ├── huong-dan-cai-dat-va-su-dung.md
-│   └── huong-dan-nop-plugin.md
+├── docs/
+│   └── public/             # Site Docsify (tài liệu công khai cho người dùng plugin)
+│       ├── index.html                 # Trang chủ là README.md này
+│       ├── _sidebar.md                # Menu
+│       ├── huong-dan-cai-dat-va-su-dung.md
+│       └── gioi-thieu-cac-skill.md
 ├── .github/
 │   └── workflows/
 │       └── claude-plugins-validate.yml   # CI kiểm tra marketplace và từng plugin theo "source"
@@ -65,12 +66,12 @@ claude-plugin-nqdev/
 
 ## Xem tài liệu dạng web
 
-Phục vụ **root repo** bằng một static server rồi mở `/docs/`. `docs/index.html` dùng `basePath: '../'` nên đọc file md tính từ root.
+Phục vụ **root repo** bằng một static server rồi mở `/docs/public/`. `docs/public/index.html` dùng `basePath: '../../'` nên đọc file md tính từ root.
 
 ## Tài liệu
 
-- [Hướng dẫn cài đặt và sử dụng từ Git repo](docs/huong-dan-cai-dat-va-su-dung.md)
-- [Hướng dẫn nộp plugin lên Claude Plugin Directory](docs/huong-dan-nop-plugin.md)
+- [Hướng dẫn cài đặt và sử dụng từ Git repo](docs/public/huong-dan-cai-dat-va-su-dung.md)
+- [Giới thiệu các skill](docs/public/gioi-thieu-cac-skill.md)
 - [Plugin nqdev: skill, command, workflow](nqdev/README.md)
 - [Plugin vhs: skill của ViHAT](vhs/README.md)
 

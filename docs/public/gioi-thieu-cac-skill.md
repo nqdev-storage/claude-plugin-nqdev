@@ -48,7 +48,7 @@ Các skill của `nqdev` không gọi nhau tự động. Chúng nối với nhau
 
 Chuỗi điển hình cho một tính năng mới: BRD → estimate → thiết kế → plan → code → review → MR → release note.
 
-`nqdev-task-flow` dẫn bạn đi hết chuỗi này, mỗi lượt một bước. Bản đồ đầy đủ các giai đoạn: [nqdev/README.md](../nqdev/README.md#skills-15).
+`nqdev-task-flow` dẫn bạn đi hết chuỗi này, mỗi lượt một bước. Bản đồ đầy đủ các giai đoạn: [nqdev/README.md](../../nqdev/README.md#skills-15).
 
 ## 4. Skill của plugin `nqdev`
 
@@ -63,7 +63,7 @@ Chuỗi điển hình cho một tính năng mới: BRD → estimate → thiết 
 - **Ra:** file `docs/brd/<module>.md` theo khuôn của repo, có mã `BR-/AC-/UC-<MODULE>-<số>`. PRD ở `docs/prd/` chỉ viết khi bạn yêu cầu rõ. Với `--erd`: thêm `docs/brd/<module>.erd.md` (thực thể, cột, quan hệ, index, sơ đồ Mermaid), mỗi thành phần trỏ về BR và BRD không bị sửa.
 - **Lưu ý:**
   - Mỗi module một file. Mã đã phát hành không đổi và không dùng lại.
-  - Tài liệu riêng: [README](../nqdev/skills/nqdev-brd-prd-writer/README.md), [EXAMPLES](../nqdev/skills/nqdev-brd-prd-writer/EXAMPLES.md).
+  - Tài liệu riêng: [README](../../nqdev/skills/nqdev-brd-prd-writer/README.md), [EXAMPLES](../../nqdev/skills/nqdev-brd-prd-writer/EXAMPLES.md).
 
 #### `nqdev-requirement-estimator`
 
@@ -76,7 +76,7 @@ Chuỗi điển hình cho một tính năng mới: BRD → estimate → thiết 
   - Mô hình là AI làm, DEV review.
   - Nguồn mơ hồ vẫn estimate với khoảng rộng kèm giả định, không chờ trả lời.
   - Chỉ đọc, không ghi file.
-  - Tài liệu riêng: [README](../nqdev/skills/nqdev-requirement-estimator/README.md).
+  - Tài liệu riêng: [README](../../nqdev/skills/nqdev-requirement-estimator/README.md).
 
 ### Thiết kế và thiết lập
 
@@ -90,7 +90,7 @@ Chuỗi điển hình cho một tính năng mới: BRD → estimate → thiết 
 - **Lưu ý:**
   - Mặc định dừng ở local. Chỉ khi có `--publish` mới đưa lên Artifact.
   - Mỗi màn ghi `<!--traces: UC-..., AC-...-->` để truy vết về BRD. `--check` báo màn thiếu hoặc lệch mã.
-  - Tài liệu riêng: [README](../nqdev/skills/nqdev-design-to-artifact/README.md), [EXAMPLES](../nqdev/skills/nqdev-design-to-artifact/EXAMPLES.md).
+  - Tài liệu riêng: [README](../../nqdev/skills/nqdev-design-to-artifact/README.md), [EXAMPLES](../../nqdev/skills/nqdev-design-to-artifact/EXAMPLES.md).
 
 #### `nqdev-init-agents`
 
@@ -101,7 +101,7 @@ Chuỗi điển hình cho một tính năng mới: BRD → estimate → thiết 
 - **Ra:** `CLAUDE.md`, `.claudeignore`, `.claude/rules/code-rules.md` (quy tắc về database, git, workflow, comment, testing), thư mục `draft/`. Tuỳ chọn thêm `CLAUDE.md` theo từng lớp, `.rtk/`, `.opencode/`.
 - **Lưu ý:**
   - Không bao giờ ghi đè file đã có.
-  - Tài liệu riêng: [README](../nqdev/skills/nqdev-init-agents/README.md).
+  - Tài liệu riêng: [README](../../nqdev/skills/nqdev-init-agents/README.md).
 
 ### Lập kế hoạch và điều phối
 
@@ -114,7 +114,7 @@ Chuỗi điển hình cho một tính năng mới: BRD → estimate → thiết 
 - **Ra:** file `plans/<stt>-<YYYY-MM-DD>-<slug>.md` có ước lượng giờ và bảng Tiến độ ghi mốc bắt đầu/kết thúc từng bước. Plan lớn có thêm file giao việc `.claude/assign-tasks/<tên plan>.jsonl`.
 - **Lưu ý:**
   - Chỉ ghi file khi bạn đồng ý hoặc quy trình yêu cầu. Không tự commit file plan.
-  - Tài liệu riêng: [README](../nqdev/skills/nqdev-write-plan/README.md).
+  - Tài liệu riêng: [README](../../nqdev/skills/nqdev-write-plan/README.md).
 
 #### `nqdev-task-flow`
 
@@ -130,7 +130,7 @@ Chuỗi điển hình cho một tính năng mới: BRD → estimate → thiết 
   - Ở bước sửa code và bước commit, skill đưa đúng lệnh để bạn tự gõ.
   - Plan lớn chạy bước code theo lô, tối đa 3 bước một lô, cần tool có subagent.
   - Chưa nối `nqdev-write-plan`, `nqdev-test-case-writer`, `nqdev-unit-test-generator` vào các bước plan và test.
-  - Tài liệu riêng: [README](../nqdev/skills/nqdev-task-flow/README.md).
+  - Tài liệu riêng: [README](../../nqdev/skills/nqdev-task-flow/README.md).
 
 ### Code và test
 
@@ -146,7 +146,7 @@ Chuỗi điển hình cho một tính năng mới: BRD → estimate → thiết 
   - Làm đúng phạm vi BR. Yêu cầu mơ hồ thì dừng và hỏi, không tự chọn.
   - Không tự commit, push, không chạy lệnh thay đổi database.
   - `--dry-run` chỉ trình bày danh sách file sẽ đổi.
-  - Tài liệu riêng: [README](../nqdev/skills/nqdev-feature-implementer/README.md).
+  - Tài liệu riêng: [README](../../nqdev/skills/nqdev-feature-implementer/README.md).
 
 #### `nqdev-bug-fixer`
 
@@ -160,7 +160,7 @@ Chuỗi điển hình cho một tính năng mới: BRD → estimate → thiết 
   - Không sửa khi chưa kiểm chứng được nguyên nhân gốc. Không sửa test cho khớp code sai.
   - `--diagnose-only` dừng sau khi tìm nguyên nhân, không ghi file.
   - Mỗi lần một bug.
-  - Tài liệu riêng: [README](../nqdev/skills/nqdev-bug-fixer/README.md).
+  - Tài liệu riêng: [README](../../nqdev/skills/nqdev-bug-fixer/README.md).
 
 #### `nqdev-test-case-writer`
 
@@ -172,7 +172,7 @@ Chuỗi điển hình cho một tính năng mới: BRD → estimate → thiết 
 - **Lưu ý:**
   - Chỉ đọc, kết quả trả trong chat.
   - Kết quả mong đợi lấy đúng từ phần "Thì" của AC, không tự nghĩ ra giá trị.
-  - Tài liệu riêng: [README](../nqdev/skills/nqdev-test-case-writer/README.md).
+  - Tài liệu riêng: [README](../../nqdev/skills/nqdev-test-case-writer/README.md).
 
 #### `nqdev-unit-test-generator`
 
@@ -186,7 +186,7 @@ Chuỗi điển hình cho một tính năng mới: BRD → estimate → thiết 
   - Chỉ ghi file test và file hỗ trợ test, không sửa code ứng dụng.
   - Code có vẻ sai thì test viết theo hành vi đúng và để thất bại, rồi báo nghi bug.
   - `--plan-only` chỉ liệt kê các ca sẽ viết.
-  - Tài liệu riêng: [README](../nqdev/skills/nqdev-unit-test-generator/README.md).
+  - Tài liệu riêng: [README](../../nqdev/skills/nqdev-unit-test-generator/README.md).
 
 ### Review và phát hành
 
@@ -201,7 +201,7 @@ Chuỗi điển hình cho một tính năng mới: BRD → estimate → thiết 
   - Soát 4 trục: đúng đắn, bảo mật, hiệu năng, quy tắc và yêu cầu.
   - Chỉ đọc. Mỗi vấn đề có `file:line` làm bằng chứng.
   - Không chạy test hay ứng dụng.
-  - Tài liệu riêng: [README](../nqdev/skills/nqdev-code-review/README.md).
+  - Tài liệu riêng: [README](../../nqdev/skills/nqdev-code-review/README.md).
 
 #### `nqdev-brd-acceptance-review`
 
@@ -213,7 +213,7 @@ Chuỗi điển hình cho một tính năng mới: BRD → estimate → thiết 
 - **Lưu ý:**
   - Theo bộ tiêu chí "Review dự án theo BRD v3.0". Chỉ đọc code, chỉ ghi file báo cáo.
   - Probe là dấu hiệu từ code, không thay việc chạy thử. Entry Criteria, UX, hiệu năng, UAT, sign-off luôn để người kiểm.
-  - Tài liệu riêng: [README](../nqdev/skills/nqdev-brd-acceptance-review/README.md), [ví dụ](../nqdev/skills/nqdev-brd-acceptance-review/EXAMPLES.md).
+  - Tài liệu riêng: [README](../../nqdev/skills/nqdev-brd-acceptance-review/README.md), [ví dụ](../../nqdev/skills/nqdev-brd-acceptance-review/EXAMPLES.md).
 
 #### `nqdev-merge-request-writer`
 
@@ -225,7 +225,7 @@ Chuỗi điển hình cho một tính năng mới: BRD → estimate → thiết 
 - **Lưu ý:**
   - Chỉ soạn văn bản. Commit, push và tạo MR do bạn làm.
   - Chỉ mô tả điều có trong diff, không ghi "đã test" khi không có bằng chứng.
-  - Tài liệu riêng: [README](../nqdev/skills/nqdev-merge-request-writer/README.md).
+  - Tài liệu riêng: [README](../../nqdev/skills/nqdev-merge-request-writer/README.md).
 
 #### `nqdev-release-note-writer`
 
@@ -238,7 +238,7 @@ Chuỗi điển hình cho một tính năng mới: BRD → estimate → thiết 
   - Chỉ đọc. Không tag, push hay deploy. Không tự tăng số phiên bản.
   - Migration không lùi được thì ghi rõ là không lùi được bằng cách hạ phiên bản code.
   - Bản `customer` dùng ngôn ngữ nghiệp vụ, không có chi tiết nội bộ.
-  - Tài liệu riêng: [README](../nqdev/skills/nqdev-release-note-writer/README.md).
+  - Tài liệu riêng: [README](../../nqdev/skills/nqdev-release-note-writer/README.md).
 
 #### `nqdev-business-flow-extractor`
 
@@ -251,11 +251,11 @@ Chuỗi điển hình cho một tính năng mới: BRD → estimate → thiết 
   - Mỗi lần một luồng.
   - Chỉ đọc source, chỉ ghi file tài liệu.
   - Không chạy ứng dụng nên không xác minh được hành vi lúc chạy thật.
-  - Tài liệu riêng: [README](../nqdev/skills/nqdev-business-flow-extractor/README.md).
+  - Tài liệu riêng: [README](../../nqdev/skills/nqdev-business-flow-extractor/README.md).
 
 ## 5. Skill của plugin `vhs`
 
-Plugin `vhs` (ViHAT) cài độc lập với `nqdev`, tên skill giữ nguyên bản gốc: `claude plugin install vhs@nqdev-marketplace`. Chi tiết: [vhs/README.md](../vhs/README.md).
+Plugin `vhs` (ViHAT) cài độc lập với `nqdev`, tên skill giữ nguyên bản gốc: `claude plugin install vhs@nqdev-marketplace`. Chi tiết: [vhs/README.md](../../vhs/README.md).
 
 #### `trietnm-prompt-tuner`
 
@@ -269,7 +269,7 @@ Plugin `vhs` (ViHAT) cài độc lập với `nqdev`, tên skill giữ nguyên b
 - **Lưu ý:**
   - Luôn dừng chờ bạn chọn: chạy luôn, chỉnh lại, huỷ, hoặc lưu ra file. Không tự chạy prompt đã refine.
   - Lĩnh vực mơ hồ thì hỏi trước khi refine.
-  - Tài liệu riêng: [README](../vhs/skills/trietnm-prompt-tuner/README.md).
+  - Tài liệu riêng: [README](../../vhs/skills/trietnm-prompt-tuner/README.md).
 
 #### `trietnm-user-doc-writer`
 
@@ -284,10 +284,10 @@ Plugin `vhs` (ViHAT) cài độc lập với `nqdev`, tên skill giữ nguyên b
   - `plan` khảo sát và lập kế hoạch. `full` viết toàn bộ. `module <tên>` viết một module.
   - Mỗi đợt viết đọc lại style guide và kế hoạch để các đợt nối nhau nhất quán.
   - Ảnh chụp màn hình do bạn bổ sung theo chỗ gợi ý.
-  - Tài liệu riêng: [README](../vhs/skills/trietnm-user-doc-writer/README.md).
+  - Tài liệu riêng: [README](../../vhs/skills/trietnm-user-doc-writer/README.md).
 
 ## 6. Tài liệu liên quan
 
-- [nqdev/README.md](../nqdev/README.md): bảng skill, phiên bản, slash command, lịch sử thay đổi
-- [vhs/README.md](../vhs/README.md): plugin `vhs`
+- [nqdev/README.md](../../nqdev/README.md): bảng skill, phiên bản, slash command, lịch sử thay đổi
+- [vhs/README.md](../../vhs/README.md): plugin `vhs`
 - [Hướng dẫn cài đặt và sử dụng](huong-dan-cai-dat-va-su-dung.md): cài, cập nhật, workflow dựng sẵn, slash command, biến môi trường Jira
