@@ -6,7 +6,7 @@ Marketplace Claude Code của nqdev (QuyIT Platform). Mỗi plugin nằm trong m
 
 | Plugin | Phiên bản | Mô tả | Tài liệu |
 |---|---|---|---|
-| `nqdev` | 2.8.1 | Bộ 15 skill và 7 slash command theo flow coding, kèm 4 workflow dựng sẵn (tính năng mới, sửa bug, khởi tạo dự án, release): viết BRD, ước lượng, thiết kế UI, khởi tạo rule cho AI, viết plan, code và sửa bug, sinh test case, viết unit test, review, nghiệm thu code theo BRD, soạn MR và release note; đồng bộ plan, git, Jira, Google Sheet. | [nqdev/README.md](nqdev/README.md) |
+| `nqdev` | 2.8.2 | Bộ 15 skill và 7 slash command theo flow coding, kèm 4 workflow dựng sẵn (tính năng mới, sửa bug, khởi tạo dự án, release): viết BRD, ước lượng, thiết kế UI, khởi tạo rule cho AI, viết plan, code và sửa bug, sinh test case, viết unit test, review, nghiệm thu code theo BRD, soạn MR và release note; đồng bộ plan, git, Jira, Google Sheet. | [nqdev/README.md](nqdev/README.md) |
 | `vhs` | 1.0.0 | Bộ 2 skill của ViHAT: tinh chỉnh prompt thô theo lĩnh vực, viết tài liệu hướng dẫn sử dụng từ source code. | [vhs/README.md](vhs/README.md) |
 
 ## Cài đặt
@@ -24,7 +24,7 @@ Trong phiên Claude Code có thể dùng `/plugin marketplace add ...` và `/plu
 
 Repo `nqdev-storage/claude-plugin-nqdev` là bản phát hành: CI cập nhật branch `dist` của nó từ repo phát triển mỗi khi có tag phát hành `vX.Y.Z`, chỉ chứa `.claude-plugin/`, `nqdev/`, `vhs/`, `README.md`, `LICENSE`. Đã thêm marketplace theo lệnh cũ (ví dụ có `#main`)? Chạy `claude plugin marketplace remove nqdev-marketplace` rồi add lại bằng lệnh trên.
 
-Chi tiết (scope, repo private, cập nhật, xử lý sự cố, dùng skill trên Codex CLI và Gemini CLI): [Hướng dẫn cài đặt và sử dụng](docs/huong-dan-cai-dat-va-su-dung.md).
+Chi tiết (scope, repo private, cập nhật, xử lý sự cố, dùng skill trên Codex CLI và Gemini CLI): [Hướng dẫn cài đặt và sử dụng](docs/public/huong-dan-cai-dat-va-su-dung.md).
 
 ## Cấu trúc repo
 
@@ -34,11 +34,13 @@ claude-plugin-nqdev/
 │   └── marketplace.json    # Danh sách plugin, mỗi plugin có "source" trỏ tới thư mục của nó
 ├── nqdev/                  # Plugin nqdev ("source": "./nqdev"), xem nqdev/README.md
 ├── vhs/                    # Plugin vhs ("source": "./vhs"), xem vhs/README.md
-├── docs/                   # Site Docsify
-│   ├── index.html                     # Trang chủ là README.md này
-│   ├── _sidebar.md                    # Menu
-│   ├── huong-dan-cai-dat-va-su-dung.md
-│   └── huong-dan-nop-plugin.md
+├── docs/
+│   ├── public/             # Site Docsify (tài liệu công khai cho người dùng plugin)
+│   │   ├── index.html                 # Trang chủ là README.md này
+│   │   ├── _sidebar.md                # Menu
+│   │   ├── huong-dan-cai-dat-va-su-dung.md
+│   │   └── gioi-thieu-cac-skill.md
+│   └── brd/, _style-guide.md, huong-dan-nop-plugin.md, submit-plugin-directory.md   # Nội bộ, không lên site
 ├── .github/
 │   └── workflows/
 │       └── claude-plugins-validate.yml   # CI kiểm tra marketplace và từng plugin theo "source"
@@ -65,12 +67,12 @@ claude-plugin-nqdev/
 
 ## Xem tài liệu dạng web
 
-Phục vụ **root repo** bằng một static server rồi mở `/docs/`. `docs/index.html` dùng `basePath: '../'` nên đọc file md tính từ root.
+Phục vụ **root repo** bằng một static server rồi mở `/docs/public/`. `docs/public/index.html` dùng `basePath: '../../'` nên đọc file md tính từ root.
 
 ## Tài liệu
 
-- [Hướng dẫn cài đặt và sử dụng từ Git repo](docs/huong-dan-cai-dat-va-su-dung.md)
-- [Hướng dẫn nộp plugin lên Claude Plugin Directory](docs/huong-dan-nop-plugin.md)
+- [Hướng dẫn cài đặt và sử dụng từ Git repo](docs/public/huong-dan-cai-dat-va-su-dung.md)
+- [Giới thiệu các skill](docs/public/gioi-thieu-cac-skill.md)
 - [Plugin nqdev: skill, command, workflow](nqdev/README.md)
 - [Plugin vhs: skill của ViHAT](vhs/README.md)
 

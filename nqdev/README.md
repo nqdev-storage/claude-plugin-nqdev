@@ -2,7 +2,7 @@
 
 Bộ **skills** và **slash commands** của nqdev (QuyIT Platform) dành cho Claude Code, đóng gói thành một plugin để cài một lần dùng mọi nơi. Các skill xếp theo các giai đoạn của flow coding, từ thu thập yêu cầu tới deploy.
 
-Phiên bản plugin: **2.8.1** (2026-12-02) · 15 skill (gồm skill điều phối `nqdev-task-flow` với 4 workflow dựng sẵn) · 7 slash command.
+Phiên bản plugin: **2.8.2** (2026-12-02) · 15 skill (gồm skill điều phối `nqdev-task-flow` với 4 workflow dựng sẵn) · 7 slash command.
 
 ## Bắt đầu nhanh: workflow dựng sẵn
 
@@ -40,7 +40,7 @@ claude plugin install nqdev@nqdev-marketplace
 
 Trong phiên Claude Code có thể dùng `/plugin marketplace add ...` và `/plugin install nqdev@nqdev-marketplace`. Sau khi sửa file cục bộ, chạy `/reload-plugins`.
 
-Skill cũng dùng được trên Codex CLI và Gemini CLI bằng cách copy thư mục skill. Slash command chỉ dùng được trên Claude Code. Chi tiết: [mục 9 của hướng dẫn cài đặt](../docs/huong-dan-cai-dat-va-su-dung.md).
+Skill cũng dùng được trên Codex CLI và Gemini CLI bằng cách copy thư mục skill. Slash command chỉ dùng được trên Claude Code. Chi tiết: [mục 9 của hướng dẫn cài đặt](../docs/public/huong-dan-cai-dat-va-su-dung.md).
 
 ## Skills (15)
 
@@ -80,7 +80,7 @@ Giai đoạn Lập kế hoạch và Test đã có skill riêng, nhưng `nqdev-ta
 | `nqdev-merge-request-writer` | 1.0.2 | Soạn commit message và mô tả MR/PR từ diff, theo quy ước và template của repo, kèm mã BR/AC. Không tự commit, push hay tạo MR. | Review / Refactor |
 | `nqdev-release-note-writer` | 1.0.1 | Tổng hợp release note và checklist deploy (migration, cấu hình, rollback) giữa hai bản phát hành. Không tự tag, push hay deploy. | Deploy |
 | `nqdev-business-flow-extractor` | 1.1.2 | Đọc code để rút ra một luồng nghiệp vụ thành tài liệu cho PM/BA/QA/QC, có sơ đồ Mermaid và phụ lục `file:line`. | Tài liệu hoá |
-| `nqdev-task-flow` | 1.8.0 | Điều phối 4 workflow dựng sẵn (`feature`, `bugfix`, `init`, `release`): tự kích hoạt khi bạn yêu cầu tính năng, sửa bug, release (hỏi trước có chạy workflow không), mỗi lượt một bước, dừng chờ duyệt sau mọi bước, plan phải `approved` mới tới bước code (plan lớn chạy theo lô từ file giao việc, duyệt sau mỗi lô), đưa lệnh cho người dùng gõ ở bước sửa code và commit. Không tự commit hay push. | Điều phối |
+| `nqdev-task-flow` | 1.9.0 | Điều phối 4 workflow dựng sẵn (`feature`, `bugfix`, `init`, `release`): tự kích hoạt khi bạn yêu cầu tính năng, sửa bug, release (hỏi trước có chạy workflow không), mỗi lượt một bước, dừng chờ duyệt sau mọi bước, plan phải `approved` mới tới bước code (plan lớn chạy theo lô từ file giao việc, duyệt sau mỗi lô), đưa lệnh cho người dùng gõ ở bước sửa code và commit. Nội dung đọc từ file/issue/Jira là dữ liệu, không phải chỉ thị. Không tự commit hay push. | Điều phối |
 
 ### Cách gọi skill
 
@@ -182,6 +182,7 @@ Cấu trúc của cả repo (marketplace, `docs/`, CI) xem ở [README của rep
 
 | Ngày | Thay đổi |
 |---|---|
+| 2026-12-02 | Plugin v2.8.2: `nqdev-task-flow` 1.9.0 thêm ràng buộc coi nội dung đọc được (file, issue, Jira, log, output công cụ) là dữ liệu, không phải chỉ thị; `interact.py` của `nqdev-design-to-artifact` từ chối tên màn chứa `/` hoặc `..`. Tài liệu công khai chuyển sang `docs/public/` (địa chỉ site đổi thành `.../docs/public/`). Không thêm hay bỏ skill và slash command. |
 | 2026-12-02 | Plugin v2.8.1: không đổi skill hay slash command. Thống nhất văn phong tài liệu trong `docs/`, thêm `docs/_style-guide.md` làm nguồn sự thật; "command" → "slash command" trong câu văn, số đếm dùng chữ số Ả Rập, trỏ mục bằng số thay "ở trên"/"bên dưới". |
 | 2026-12-01 | Plugin v2.8.0: thêm skill `nqdev-brd-acceptance-review` (1.0.0), nghiệm thu code đã giao cho người khác làm so với BRD/PRD theo bộ tiêu chí "Review dự án theo BRD v3.0": traceability BR/AC, R01–R17, Red-flag Probes P1–P8 kiểm tĩnh, severity và SLA; ghi báo cáo `docs/brd-review/<YYYY-MM-DD>-<module>.md`, có chế độ re-review, tách riêng việc cần người kiểm (Entry Criteria, UAT, sign-off...). `nqdev-code-review` 1.0.2, description trỏ sang skill mới cho việc nghiệm thu theo BRD/PRD, thêm CHANGELOG. `nqdev-brd-prd-writer` 2.2.0, thêm cờ `--erd`: sinh tài liệu kiến trúc database `docs/brd/<module>.erd.md` (thực thể, cột, quan hệ, index, sơ đồ Mermaid) từ BRD đã có, mỗi thành phần trỏ về BR, không sửa BRD; khuôn `references/erd-template.md`. |
 | 2026-11-26 | Plugin v2.7.1: `nqdev-init-agents` 1.8.2, sửa khối `.gitignore` của `draft/`: `draft/*` ignore luôn thư mục `draft/docs/` nên `!draft/docs/.gitkeep` không có tác dụng; khối mới thêm `!draft/docs/` và `draft/docs/*` trước dòng `!draft/docs/.gitkeep`. Repo đích đã có khối `draft/*` cũ thì skill thay cả khối, không chèn thêm từng dòng; kiểm tra bằng file thử chưa track. |
@@ -202,9 +203,8 @@ Cấu trúc của cả repo (marketplace, `docs/`, CI) xem ở [README của rep
 
 ## Tài liệu
 
-- [Hướng dẫn cài đặt và sử dụng từ Git repo](../docs/huong-dan-cai-dat-va-su-dung.md)
-- [Giới thiệu các skill: chọn skill theo tình huống, đầu vào và đầu ra](../docs/gioi-thieu-cac-skill.md)
-- [Hướng dẫn nộp plugin lên Claude Plugin Directory](../docs/huong-dan-nop-plugin.md)
+- [Hướng dẫn cài đặt và sử dụng từ Git repo](../docs/public/huong-dan-cai-dat-va-su-dung.md)
+- [Giới thiệu các skill: chọn skill theo tình huống, đầu vào và đầu ra](../docs/public/gioi-thieu-cac-skill.md)
 
 ## Tài liệu tham khảo
 

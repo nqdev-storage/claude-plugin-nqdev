@@ -460,6 +460,11 @@ def main(argv):
     warnings = []
     failed = False
     for name in args:
+        # Chặn name chứa / hoặc ..: name ghép thẳng vào đường dẫn _gen/ nên có thể trỏ ra ngoài.
+        if Path(name).name != name or name in (".", ".."):
+            print("LỖI tên màn không hợp lệ: '%s'" % name)
+            failed = True
+            continue
         try:
             warnings += build_screen(name, known)
         except FileNotFoundError as exc:
