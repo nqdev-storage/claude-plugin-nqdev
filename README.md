@@ -6,7 +6,7 @@ Marketplace Claude Code của nqdev (QuyIT Platform). Mỗi plugin nằm trong m
 
 | Plugin | Phiên bản | Mô tả | Tài liệu |
 |---|---|---|---|
-| `nqdev` | 2.8.1 | Bộ 15 skill và 7 slash command theo flow coding, kèm 4 workflow dựng sẵn (tính năng mới, sửa bug, khởi tạo dự án, release): viết BRD, ước lượng, thiết kế UI, khởi tạo rule cho AI, viết plan, code và sửa bug, sinh test case, viết unit test, review, nghiệm thu code theo BRD, soạn MR và release note; đồng bộ plan, git, Jira, Google Sheet. | [nqdev/README.md](nqdev/README.md) |
+| `nqdev` | 2.8.2 | Bộ 15 skill và 7 slash command theo flow coding, kèm 4 workflow dựng sẵn (tính năng mới, sửa bug, khởi tạo dự án, release): viết BRD, ước lượng, thiết kế UI, khởi tạo rule cho AI, viết plan, code và sửa bug, sinh test case, viết unit test, review, nghiệm thu code theo BRD, soạn MR và release note; đồng bộ plan, git, Jira, Google Sheet. | [nqdev/README.md](nqdev/README.md) |
 | `vhs` | 1.0.0 | Bộ 2 skill của ViHAT: tinh chỉnh prompt thô theo lĩnh vực, viết tài liệu hướng dẫn sử dụng từ source code. | [vhs/README.md](vhs/README.md) |
 
 ## Cài đặt
@@ -35,11 +35,12 @@ claude-plugin-nqdev/
 ├── nqdev/                  # Plugin nqdev ("source": "./nqdev"), xem nqdev/README.md
 ├── vhs/                    # Plugin vhs ("source": "./vhs"), xem vhs/README.md
 ├── docs/
-│   └── public/             # Site Docsify (tài liệu công khai cho người dùng plugin)
-│       ├── index.html                 # Trang chủ là README.md này
-│       ├── _sidebar.md                # Menu
-│       ├── huong-dan-cai-dat-va-su-dung.md
-│       └── gioi-thieu-cac-skill.md
+│   ├── public/             # Site Docsify (tài liệu công khai cho người dùng plugin)
+│   │   ├── index.html                 # Trang chủ là README.md này
+│   │   ├── _sidebar.md                # Menu
+│   │   ├── huong-dan-cai-dat-va-su-dung.md
+│   │   └── gioi-thieu-cac-skill.md
+│   └── brd/, _style-guide.md, huong-dan-nop-plugin.md, submit-plugin-directory.md   # Nội bộ, không lên site
 ├── .github/
 │   └── workflows/
 │       └── claude-plugins-validate.yml   # CI kiểm tra marketplace và từng plugin theo "source"

@@ -1,6 +1,6 @@
 # Hướng dẫn cài đặt và sử dụng plugin `nqdev` từ Git repo
 
-> Cập nhật: 2026-12-02 · Plugin `nqdev` v2.8.1\
+> Cập nhật: 2026-12-02 · Plugin `nqdev` v2.8.2\
 > Repo: <https://github.com/nqdev-storage/claude-plugin-nqdev>\
 > Áp dụng cho **Claude Code** (CLI và extension IDE). Skill cũng dùng được trên Codex CLI và Gemini CLI, xem mục 9. Plugin này chưa hỗ trợ riêng cho Claude Desktop.
 
