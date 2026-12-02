@@ -1,5 +1,10 @@
 # Changelog — nqdev-design-to-artifact
 
+## [3.5.2] - 2026-12-02
+
+### Security
+- `templates/_gen/interact.py`: từ chối tên màn chứa `/` hoặc `..` (tên màn được ghép thẳng vào đường dẫn dưới `_gen/` nên có thể trỏ ra ngoài thư mục); tên không hợp lệ in `LỖI tên màn không hợp lệ` và bỏ qua màn đó.
+
 ## [3.5.1] - 2026-11-19
 
 ### Changed
