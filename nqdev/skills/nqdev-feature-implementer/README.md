@@ -2,7 +2,7 @@
 
 Code một tính năng theo plan trong `plans/` và yêu cầu trong `docs/brd/`, đúng cách repo đang làm, kèm test và bảng truy vết BR/AC.
 
-- **Phiên bản:** 1.1.1 · **Tác giả:** QuyIT Platform · **License:** MIT
+- **Phiên bản:** 1.2.0 · **Tác giả:** QuyIT Platform · **License:** MIT
 - **Hỗ trợ:** Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
 
 ## Dùng khi nào

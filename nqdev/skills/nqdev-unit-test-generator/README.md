@@ -2,7 +2,7 @@
 
 Viết unit test và integration test tự động cho code có sẵn, theo đúng framework và quy ước test của repo, phủ luồng chính, nhánh lỗi và giá trị biên.
 
-- **Phiên bản:** 1.0.0 · **Tác giả:** QuyIT Platform · **License:** MIT
+- **Phiên bản:** 1.1.0 · **Tác giả:** QuyIT Platform · **License:** MIT
 - **Hỗ trợ:** Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
 
 ## Dùng khi nào

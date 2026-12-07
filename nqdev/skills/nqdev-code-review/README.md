@@ -2,7 +2,7 @@
 
 Review diff, merge request hoặc nhóm file theo bốn trục (đúng đắn, bảo mật, hiệu năng, quy tắc và yêu cầu), trả bảng vấn đề có bằng chứng, xếp theo mức độ, kèm kết luận.
 
-- **Phiên bản:** 1.0.2 · **Tác giả:** QuyIT Platform · **License:** MIT
+- **Phiên bản:** 1.1.0 · **Tác giả:** QuyIT Platform · **License:** MIT
 - **Hỗ trợ:** Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
 
 ## Dùng khi nào

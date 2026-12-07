@@ -2,7 +2,7 @@
 
 Tổng hợp release note và checklist deploy (migration, cấu hình, việc làm tay, rollback) từ commit, `plans/` và mã BR giữa hai bản phát hành.
 
-- **Phiên bản:** 1.0.1 · **Tác giả:** QuyIT Platform · **License:** MIT
+- **Phiên bản:** 1.1.0 · **Tác giả:** QuyIT Platform · **License:** MIT
 - **Hỗ trợ:** Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
 
 ## Dùng khi nào

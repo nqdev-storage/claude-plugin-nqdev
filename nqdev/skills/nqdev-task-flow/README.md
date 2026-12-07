@@ -2,7 +2,7 @@
 
 Điều phối 4 workflow dựng sẵn của bộ `nqdev`: gọi đúng skill ở đúng bước và **dừng chờ bạn duyệt sau mọi bước**. Phần việc chuyên môn do skill của từng bước làm; skill này không làm thay.
 
-- **Phiên bản:** 1.10.0 · **Tác giả:** QuyIT Platform · **License:** MIT
+- **Phiên bản:** 1.11.0 · **Tác giả:** QuyIT Platform · **License:** MIT
 - **Hỗ trợ:** Claude Code, OpenCode, Gemini CLI, Codex CLI
 
 ## Dùng khi nào

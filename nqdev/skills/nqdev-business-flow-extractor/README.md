@@ -2,7 +2,7 @@
 
 Đọc ứng dụng có sẵn, trích xuất **một** luồng nghiệp vụ và viết thành tài liệu để PM/BA/QA/QC hiểu mà không cần mở source.
 
-- **Phiên bản:** 1.1.2 · **Tác giả:** QuyIT Platform · **License:** MIT
+- **Phiên bản:** 1.2.0 · **Tác giả:** QuyIT Platform · **License:** MIT
 - **Hỗ trợ:** Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
 
 ## Dùng khi nào

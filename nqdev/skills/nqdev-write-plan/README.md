@@ -2,7 +2,7 @@
 
 Viết **execution plan** (trước khi làm) hoặc **nhật ký công việc** (sau khi làm) thành file markdown trong `plans/` ở gốc repo, và giữ plan khớp tiến độ thật cho tới khi xong.
 
-- **Phiên bản:** 1.11.0 · **Tác giả:** QuyIT Platform · **License:** MIT
+- **Phiên bản:** 1.12.0 · **Tác giả:** QuyIT Platform · **License:** MIT
 - **Hỗ trợ:** Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
 
 ## Dùng khi nào
