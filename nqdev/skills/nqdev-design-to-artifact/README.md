@@ -113,6 +113,7 @@ Thiết kế theo quy chuẩn của một theme và ghi nhớ theme cho cả b�
 | `material-v3` | https://m3.material.io/ |
 | `animate-ui` | https://animate-ui.com/docs (bổ trợ: quy tắc chuyển động) |
 | `lucianux-uiprompt` | https://lucianlabs.dev/en/uxui-prompt/ (bổ trợ: phần tử UI và animation) |
+| `glass-liquid-ios` | https://developer.apple.com/design/human-interface-guidelines/materials (Liquid Glass kiểu iOS, token xấp xỉ) |
 
 - Hai theme cuối là **theme bổ trợ**: không có token màu, nên chỉ thêm quy tắc chuyển động/phần tử, giữ token nền hiện có, `.theme.json` ghi `kind: overlay` và `approximate: true`.
 - Tên có khoảng trắng thì đặt trong nháy: `--themes="material v3"`.

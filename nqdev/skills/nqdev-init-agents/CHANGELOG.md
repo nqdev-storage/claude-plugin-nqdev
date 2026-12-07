@@ -4,6 +4,15 @@ Format: `## [version] — date`. Versions follow Semantic Versioning (MAJOR.MINO
 
 ---
 
+## [1.9.0] — 2026-12-05
+
+### Added
+- Section "Script của phiên": session scripts (draft, tmp, throwaway) live only in `.rtk/script/`, created on demand and ignored via `script/` in `.rtk/.gitignore`. The rule is always written to the root `CLAUDE.md`, independent of `--rtk`.
+
+### Changed
+- Section "Thư mục draft": `draft/` holds only unfinalized documents (draft specs, notes, proposals, docs awaiting review); it is not for tmp files or scripts.
+- Description and the root `CLAUDE.md` line updated to match.
+
 ## [1.8.2] — 2026-11-26
 
 ### Fixed

@@ -1,6 +1,6 @@
 {
   "name": "nqdev-init-agents",
-  "version": "1.8.2",
+  "version": "1.9.0",
   "displayName": "nqdev-init-agents",
   "description": "Automated AI Agent Guidance Infrastructure - Initialize CLAUDE.md files, business documentation, agent rules, project-specific rules (.claude/rules/), runtime configuration (.rtk/), OpenCode configuration (.opencode/), and shared permissions settings (.claude/settings.share.json) with explicit CLI control and project guidance in software projects with optional hierarchical scope-specific support",
   "author": "QuyIT Platform",

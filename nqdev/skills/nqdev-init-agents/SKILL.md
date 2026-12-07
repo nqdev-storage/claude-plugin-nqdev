@@ -1,17 +1,17 @@
 ---
 name: nqdev-init-agents
-description: "Khởi tạo hạ tầng hướng dẫn cho AI agent trong dự án: CLAUDE.md (gốc hoặc phân cấp), .claudeignore, .claude/rules/code-rules.md (quy tắc DB, git, workflow, comment), tùy chọn .rtk/, .opencode/ và settings. Dùng khi người dùng gõ /nqdev:nqdev-init-agents hoặc yêu cầu \"init agents\", \"tạo CLAUDE.md\", \"setup rule cho AI trong repo\". Không dùng khi người dùng chỉ muốn một CLAUDE.md tóm tắt codebase kiểu lệnh /init có sẵn, hay khi đang làm tính năng (nqdev-task-flow)."
+description: "Khởi tạo hạ tầng hướng dẫn cho AI agent trong dự án: CLAUDE.md (gốc hoặc phân cấp), .claudeignore, .claude/rules/code-rules.md (quy tắc DB, git, workflow, comment), thư mục `draft/` cho tài liệu chưa chốt, tùy chọn .rtk/ (có `.rtk/script/` cho script của phiên), .opencode/ và settings. Dùng khi người dùng gõ /nqdev:nqdev-init-agents hoặc yêu cầu \"init agents\", \"tạo CLAUDE.md\", \"setup rule cho AI trong repo\". Không dùng khi người dùng chỉ muốn một CLAUDE.md tóm tắt codebase kiểu lệnh /init có sẵn, hay khi đang làm tính năng (nqdev-task-flow)."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai (không có shell nên in nội dung các file ra chat để người dùng tự lưu)
-version: '1.8.2'
+version: '1.9.0'
 author: QuyIT Platform
 created_date: '2026-08-10'
-updated_date: '2026-11-26'
+updated_date: '2026-12-05'
 metadata:
   author: QuyIT Platform
-  version: "1.8.2"
+  version: "1.9.0"
   created_date: "2026-08-10"
-  updated_date: "2026-11-26"
+  updated_date: "2026-12-05"
 ---
 
 # nqdev-init-agents
@@ -104,7 +104,7 @@ NOT run by Claude — cần DBA review
 5. Gặp mơ hồ hoặc xung đột với plan: dừng và hỏi, không tự quyết.
 
 ## Thư mục draft
-`draft/` là nơi chứa file nháp tạm, không commit. Cấu trúc:
+`draft/` chỉ chứa tài liệu **chưa chốt** (spec nháp, ghi chú, đề xuất, tài liệu chờ review), không commit. Không ghi file tmp hay script của phiên vào `draft/` (xem "Script của phiên"). Cấu trúc:
 
 ```
 draft/
@@ -125,14 +125,17 @@ draft/
   ```
   Chưa có `.gitignore` thì tạo mới chỉ với khối trên. Cần `!draft/docs/` và `draft/docs/*`: `draft/*` ignore luôn thư mục `draft/docs/`, Git không đọc vào thư mục đã bị ignore nên `!draft/docs/.gitkeep` đứng một mình không có tác dụng.
   Kiểm tra bằng file thử **chưa track**: `touch draft/probe.txt draft/docs/probe.txt && git check-ignore -v draft/probe.txt draft/docs/probe.txt`, cả hai phải bị ignore; rồi xóa file thử. Không dùng `git check-ignore` trên `.gitkeep` để kiểm tra: file đã track luôn báo "không bị ignore", kết quả sai lệch.
-- Ghi một dòng vào `CLAUDE.md` gốc: `draft/` chứa file nháp tạm (không commit), `draft/docs/` chứa nháp tài liệu.
+- Ghi vào `CLAUDE.md` gốc: `draft/` chứa tài liệu chưa chốt (không commit), `draft/docs/` chứa nháp tài liệu; script của phiên đặt ở `.rtk/script/`, không đặt ở `draft/`.
 - Mặc định luôn tạo, không có flag bật/tắt.
+
+## Script của phiên
+Mọi script sinh ra cho phiên làm việc (draft script, tmp script, script chạy tạm) đặt trong `.rtk/script/`, đây là nơi duy nhất; không đặt ở `draft/` hay nơi khác. Thư mục tạo khi cần (`mkdir -p`), không có `.gitkeep`, không commit (đã ignore trong `.rtk/.gitignore`). Quy định này luôn ghi vào `CLAUDE.md` gốc (cùng dòng về `draft/`), không phụ thuộc `--rtk`.
 
 ## Phân cấp (`--sub-claude`)
 Tạo thêm `src/CLAUDE.md`, `tests/CLAUDE.md`, `db/CLAUDE.md`, `docs/CLAUDE.md` (hoặc theo `--claude-dirs`). Khi truy cập file, dùng CLAUDE.md gần nhất, rồi gộp với CLAUDE.md cha và gốc (cụ thể nhất thắng).
 
 ## Tùy chọn
-- **`--rtk`:** tạo `.rtk/`, `.rtk/.gitignore` (`*.tmp`, `*.cache`, `*.log`, `.env.local`, `node_modules/`, `*.rtk`), `.rtk-usage.md`, và ghi mục .rtk vào CLAUDE.md gốc.
+- **`--rtk`:** tạo `.rtk/`, `.rtk/.gitignore` (`*.tmp`, `*.cache`, `*.log`, `.env.local`, `node_modules/`, `*.rtk`, `script/`), `.rtk-usage.md`, và ghi mục .rtk vào CLAUDE.md gốc.
 - **`--opencode`:** tạo `.opencode/opencode.jsonc` (`$schema` https://opencode.ai/config.json; điền `mcp` từ `.mcp.json` nếu có), `.opencode/.gitignore` (`.env.local`, `*.env`, `build/`, `dist/`), mẫu `.env` ở gốc; sửa `.gitignore` gốc (bỏ `!.env`, thêm `.env`, `.env.local`, `.env.*.local`); ghi chú vào CLAUDE.md.
 - **Settings (khi dev yêu cầu):** `.claude/settings.share.json` theo từng máy, không commit; chỉ sinh `{"permissions": {"allow": []}}` hoặc giá trị dev cung cấp, không tự bịa pattern.
 - **`.claude/dev.local.json`:** `{"label": "...", "name": "..."}` theo từng dev, không commit.

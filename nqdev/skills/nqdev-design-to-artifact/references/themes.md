@@ -18,8 +18,9 @@ Cú pháp: `--themes=<name>`. Tên có khoảng trắng thì đặt trong nháy 
 | `material-v3` | https://m3.material.io/ | Material Design 3 |
 | `animate-ui` | https://animate-ui.com/docs | Lớp chuyển động (v2.4 theo trang docs, đọc ngày 2026-10-30), không có token màu. Xem "Theme bổ trợ" |
 | `lucianux-uiprompt` | https://lucianlabs.dev/en/uxui-prompt/ | Thư viện phần tử UI và animation (không phải design system), không có token hex. Xem "Theme bổ trợ" |
+| `glass-liquid-ios` | https://developer.apple.com/design/human-interface-guidelines/materials | Liquid Glass kiểu iOS (Apple HIG, mục Materials). Theme nền, token **xấp xỉ**. Xem "Theme `glass-liquid-ios`" |
 
-Muốn thêm theme đã biết: thêm một dòng vào bảng này.
+Muốn thêm theme đã biết: thêm một dòng vào bảng này. Bí danh `glass liquid ios`, `liquid-glass` chuẩn hóa về `glass-liquid-ios`.
 
 ### Theme bổ trợ (`animate-ui`, `lucianux-uiprompt`)
 
@@ -40,6 +41,35 @@ Prototype là HTML/CSS thuần nên mô phỏng bằng CSS transition, không nh
 - phạm vi style theo `.ux` và tiền tố `.uNNN`; màu qua biến `--ux-*` nối vào biến theme của project (dùng khi nhúng phần tử của thư viện);
 - demo chạy lại khi cuộn vào view; tương tác hoặc focus bàn phím thì tạm dừng, thả ra một lúc thì chạy lại từ đầu.
 Muốn dùng phần tử cụ thể, người dùng nêu tên hoặc số phần tử; skill đọc từ trang nguồn, không chép từ trí nhớ.
+
+### Theme `glass-liquid-ios`
+
+Theme **nền** (thay màu, bề mặt, bo góc, bóng của cả bộ), không phải theme bổ trợ. Apple HIG không công bố hex cố định (đã đọc kết quả tìm kiếm ngày 2026-12-04, chưa đọc nguyên trang Materials), nên mọi giá trị dưới đây là **xấp xỉ**: ghi `"approximate": true` trong `.theme.json`, ghi chữ "xấp xỉ" trong comment nguồn và màn System Design, và **báo user cần chủ sản phẩm xác nhận**. Lần áp dụng đầu: đọc lại trang Materials của Apple, lệch với bảng này thì theo Apple.
+
+Quy chuẩn (theo HIG):
+- Kính chỉ dùng cho lớp điều khiển/điều hướng nổi trên nội dung (thanh tab, toolbar, sheet, nút nổi), không phủ kính lên toàn bộ nội dung. Dùng tiết kiệm.
+- Kính trong (clear) chỉ đặt trên nền giàu hình ảnh; cần cân nhắc lớp tối mờ phía sau để chữ đọc được. Vật liệu dày hơn cho độ tương phản tốt hơn với chữ nhỏ.
+- Màu chữ/biểu tượng trên kính dùng màu vibrancy mạnh; không dùng cấp chữ nhạt nhất (quaternary) trên kính mỏng.
+
+Giá trị xấp xỉ cho `:root` (đặt vào token `frame.html`):
+
+| Token | Giá trị xấp xỉ | Ghi chú |
+|---|---|---|
+| `--glass-bg` | `rgba(255,255,255,.55)` (dark: `rgba(28,28,30,.55)`) | bề mặt kính |
+| `--glass-blur` | `blur(24px) saturate(180%)` | dùng cho `backdrop-filter` và `-webkit-backdrop-filter` |
+| `--glass-border` | `1px solid rgba(255,255,255,.35)` | viền sáng mảnh |
+| `--glass-shadow` | `0 8px 32px rgba(0,0,0,.12)` | bóng mềm, không bóng màu |
+| `--radius-glass` | 20px (nút nhỏ: 999px) | bo góc lớn |
+| `--font-sans` | `-apple-system, "SF Pro Text", system-ui, sans-serif` | không nhúng font Apple |
+| `--accent` | `#007AFF` (dark: `#0A84FF`) | màu nhấn hệ thống iOS |
+
+Quy tắc áp dụng:
+- Nền trang phải có hình hoặc gradient nhẹ để kính có thứ để làm mờ; nền trơn thì kính không có tác dụng.
+- Fallback: `@supports not (backdrop-filter: blur(1px))` đặt `--glass-bg` đặc (alpha ≥ .92). Tôn trọng `prefers-reduced-transparency` và `prefers-contrast: more` bằng cùng fallback đặc và viền rõ hơn.
+- Chữ trên kính đạt tương phản AA (4.5:1 chữ thường); không đạt thì tăng alpha nền kính, không đổi màu chữ sang xám nhạt.
+- Chuyển động ngắn, chỉ `transform` và `opacity`, tôn trọng `prefers-reduced-motion`.
+- `lint_theme.py` chỉ bắt lệch khi `.theme.json` có `tokens`/`radii`; với theme này chỉ điền `tokens` cho màu đặc (`--accent`), không điền giá trị `rgba` kính.
+- Comment đầu file: `<!-- Theme: glass-liquid-ios (https://developer.apple.com/design/human-interface-guidelines/materials) - xấp xỉ -->`.
 
 ### Nơi ghi nhớ
 

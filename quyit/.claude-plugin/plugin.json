@@ -1,0 +1,10 @@
+{
+  "name": "quyit",
+  "displayName": "QuyIT Toolkit",
+  "version": "1.0.0",
+  "description": "Bộ skill, command và agent của QuyIT.",
+  "author": {
+    "name": "Nguyễn Quý"
+  },
+  "license": "Apache-2.0"
+}

@@ -1,8 +1,13 @@
 {
   "name": "nqdev-marketplace",
-  "description": "Marketplace chứa plugin nqdev và vhs",
+  "description": "Marketplace chứa plugin nqdev, vhs và quyit",
   "owner": {
-    "name": "Nguyễn Quý"
+    "name": "Nguyễn Quý",
+    "url": "https://blogs.nhquydev.net/"
+  },
+  "metadata": {
+    "description": "Marketplace chứa plugin nqdev, vhs và quyit",
+    "version": "3.0.0"
   },
   "plugins": [
     {
@@ -14,6 +19,11 @@
       "name": "vhs",
       "source": "./vhs",
       "description": "Bộ skill của ViHAT: tinh chỉnh prompt thô theo lĩnh vực với context lấy từ workspace, và viết tài liệu hướng dẫn sử dụng cho người dùng cuối từ source code."
+    },
+    {
+      "name": "quyit",
+      "source": "./quyit",
+      "description": "Bộ skill, command và agent của QuyIT."
     }
   ]
 }

@@ -1,5 +1,10 @@
 # Changelog — nqdev-design-to-artifact
 
+## [3.6.0] - 2026-12-04
+
+### Added
+- Theme `glass-liquid-ios` (Liquid Glass kiểu iOS, token xấp xỉ theo Apple HIG Materials) trong `references/themes.md`; liệt kê thêm trong `README.md` và `EXAMPLES.md`.
+
 ## [3.5.2] - 2026-12-02
 
 ### Security
