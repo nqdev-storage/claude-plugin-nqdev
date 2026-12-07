@@ -69,7 +69,7 @@ docs/prototype/                  (gốc prototype)
 
 ## Ô nhập kèm nút (i) và tooltip
 
-Mọi ô nhập (text, textarea, select, search) dùng mẫu có sẵn trong `_gen/frame.html`:
+Ô nhập (text, textarea, select, search) **thực sự cần giải thích** dùng mẫu có sẵn trong `_gen/frame.html`; ô còn lại chỉ dùng `<label>` thường, không có (i):
 
 ```html
 <div class="field">
@@ -81,6 +81,8 @@ Mọi ô nhập (text, textarea, select, search) dùng mẫu có sẵn trong `_g
 ```
 
 - Tooltip hiện khi hover, focus bàn phím hoặc chạm; Esc hoặc bấm ra ngoài để đóng. Logic nằm ở CSS và script của khung, không cần khai báo trong `actions.py` (`interact.py` bỏ qua nút `.info-btn`).
+- Chỉ thêm (i) khi ô có định dạng khó đoán, quy tắc nghiệp vụ hoặc hệ quả không hiển nhiên (vd mã số thuế, hạn mức, kỳ đối soát). Không thêm khi nhãn và placeholder đã đủ rõ (Tên, Email, Ghi chú); một màn thường chỉ có 0-3 nút (i). Không lặp lại nguyên văn nhãn trong tooltip.
 - Nội dung tooltip là chữ ngắn của sản phẩm (một câu, nêu nội dung cần nhập hoặc ví dụ), không phải đoạn mô tả tính năng. `id` của tooltip phải duy nhất trong màn.
+- Nút (i) cao rộng tối thiểu 24px; tooltip rê chuột vào được (không `pointer-events: none`), tự lật sang phải hoặc xuống dưới khi tràn mép (`is-end`, `is-below`); viền nút dùng `--text-2` để đạt tương phản 3:1.
 - Thẻ tùy chọn gập: chỉ ẩn **ô nhập**, giữ hàng nhãn có (i). Không đặt nhãn và (i) trong vùng `<!--region:... hidden-->`. Mẫu chạy được ở màn `system-design` (`data-sd-fold`).
 - Checkbox, radio, toggle không có (i) theo mặc định; thêm khi user yêu cầu.

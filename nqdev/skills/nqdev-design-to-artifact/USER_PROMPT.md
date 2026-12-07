@@ -102,10 +102,10 @@ Bộ đang dùng theme khác thì skill hỏi; chọn đổi sẽ re-theme toàn
 
 Hành vi nằm trong `_gen/actions.py`, gắn theo chữ trên nút. Đổi nhãn nút thì đổi khóa tương ứng; `interact.py` sẽ cảnh báo nếu lệch.
 
-## Ô nhập kèm nút (i)
+## Ô nhập kèm nút (i) (chỉ ô cần)
 
 ```text
-/nqdev:nqdev-design-to-artifact Mỗi ô nhập có nút (i): di chuột hoặc focus bàn phím để hiện tooltip gợi ý nội dung. Nút (i) vẫn thấy khi thẻ tùy chọn đang gập.
+/nqdev:nqdev-design-to-artifact Chỉ những ô khó hiểu (vd mã thuế, hạn mức, kỳ đối soát) có nút (i): di chuột hoặc focus bàn phím để hiện tooltip. Nút (i) vẫn thấy khi thẻ tùy chọn đang gập.
 ```
 
 ## Nhắc quy tắc UI sạch (khi cần)

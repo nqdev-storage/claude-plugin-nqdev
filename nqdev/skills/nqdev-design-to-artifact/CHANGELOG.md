@@ -1,5 +1,14 @@
 # Changelog — nqdev-design-to-artifact
 
+## [3.6.1] - 2026-12-07
+
+### Changed
+- Nút (i) chỉ gắn ở ô thực sự cần giải thích, không còn gắn cho mọi ô nhập (`SKILL.md`, `SYSTEM_PROMPT.md`, `USER_PROMPT.md`, `EXAMPLES.md`, `references/source-layout.md`).
+
+### Fixed
+- Nút (i) và tooltip (`templates/_gen/frame.html`): nút 24px (WCAG 2.5.8); tooltip rê chuột vào được (bỏ `pointer-events: none`, thêm cầu nối); tự lật sang phải/xuống dưới khi tràn mép; viền nút dùng `--text-2` (tương phản 3:1).
+- `references/themes.md`: quy tắc tooltip kính cho theme `glass-liquid-ios`; `references/source-layout.md` ghi lại các quy tắc trên.
+
 ## [3.6.0] - 2026-12-04
 
 ### Added

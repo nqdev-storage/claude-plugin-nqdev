@@ -3,18 +3,18 @@ name: nqdev-design-to-artifact
 description: Designs UI screens locally from sources in docs/prototype/_gen, builds working interactive pages, and publishes them to an Artifact canvas only when asked; every set includes a System Design screen of tokens and base components. Use for UI design, mockups, restoring existing UI as a prototype, re-theming, and checking or handing over a prototype set. Flags include --publish, --unpublish, --check, --revert-design, --themes=NAME and --help.
 license: MIT
 compatibility: Claude Code (full workflow), OpenCode, Gemini CLI and Codex CLI (design and build locally, publish falls back to files), Claude.ai (no shell, so no build step)
-version: '3.6.0'
+version: '3.6.1'
 author: QuyIT Platform
 created_date: '2026-10-21'
-updated_date: '2026-12-04'
+updated_date: '2026-12-07'
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(mkdir:*), Bash(cp:*), Bash(python3 docs/prototype/_gen/interact.py:*), Bash(python3 docs/prototype/_gen/check.py:*), Bash(python3 docs/prototype/_gen/lint_theme.py:*), WebFetch, WebSearch
 argument-hint: "[brief] [--revert-design[=PATH]] [--themes=NAME] [--publish] [--unpublish] [--check] [--update=URL] [--help]"
 disable-model-invocation: true
 metadata:
   author: QuyIT Platform
-  version: "3.6.0"
+  version: "3.6.1"
   created_date: "2026-10-21"
-  updated_date: "2026-12-04"
+  updated_date: "2026-12-07"
   audience: developers
 ---
 
@@ -64,7 +64,7 @@ Mỗi màn ghi lại nó thoả luồng sử dụng (UC) và tiêu chí nghiệm
 
 - Có gốc prototype (`docs/prototype/` hoặc thư mục cha của `_gen/` có sẵn), có màn **System Design** bắt buộc (`system-design`, dựng trước các màn khác), và theme áp nhất quán nếu bộ có theme.
 - Mỗi màn: nguồn trong `_gen/`, mọi nút có hành vi khai báo trong `actions.py` theo đúng chữ trên nút, `interact.py --all --strict` không còn cảnh báo, đã khai báo trong `canvas.json`.
-- Mọi ô nhập có nút (i) kèm tooltip gợi ý (mẫu `.field-label` + `.info` trong `frame.html`, xem `references/source-layout.md`).
+- Nút (i) kèm tooltip chỉ ở ô thực sự cần giải thích (định dạng khó đoán, quy tắc nghiệp vụ, hệ quả không hiển nhiên); nhãn và placeholder đã đủ rõ thì không thêm (mẫu `.field-label` + `.info` trong `frame.html`, xem `references/source-layout.md`).
 - Prototype đi được luồng nghiệp vụ chính từ đầu đến cuối, có các trạng thái mặc định, đang xử lý, thành công, lỗi, rỗng khi phù hợp; biểu mẫu kiểm tra dữ liệu; nút trong bảng là icon có tooltip và thao tác nguy hiểm có xác nhận; responsive tới màn điện thoại, màu/chữ/khoảng cách bằng biến CSS.
 - UI sạch đã được tự kiểm tra (chạy `check.py` khi có) trước khi cho user xem.
 - Có `frontend-design` hoặc `artifact-design` trong session thì dùng để chọn phong cách có chủ đích; theme đã chọn thì theo theme.

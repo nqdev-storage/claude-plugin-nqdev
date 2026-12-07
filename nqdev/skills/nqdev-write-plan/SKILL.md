@@ -3,16 +3,16 @@ name: nqdev-write-plan
 description: "Viết execution plan (trước khi làm) hoặc nhật ký công việc (sau khi làm) thành file markdown trong thư mục plans/ ở gốc repo, theo quy ước plans/<stt>-<YYYY-MM-DD>-<slug>.md và template có frontmatter, bắt buộc có thời gian ước lượng, ghi mốc bắt đầu/kết thúc từng task, và cập nhật trạng thái plan khi làm tiếp hoặc xong việc. Dùng khi người dùng nói \"viết execution plan\", \"lên kế hoạch rồi ghi vào plans\", \"ghi lại kế hoạch\", \"cập nhật trạng thái plan\", \"ghi nhận thời gian làm vào plan\", \"log công việc vừa làm\", \"viết nhật ký công việc\", \"lưu lại những gì vừa làm\", \"save work log\", \"record decision\", \"write execution plan\", hoặc khi một quy trình khác (VD Development Workflow Policy của nqdev-init-agents) yêu cầu viết plan trước khi code. Có thể chủ động đề xuất sau một chuỗi thay đổi đáng ghi, nhưng chỉ ghi file khi người dùng đồng ý. Không dùng khi người dùng chỉ muốn bàn kế hoạch trong chat, viết BRD/PRD (nqdev-brd-prd-writer) hay estimate (nqdev-requirement-estimator)."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: '1.10.0'
+version: '1.11.0'
 author: QuyIT Platform
 created_date: '2026-11-17'
-updated_date: '2026-11-26'
+updated_date: '2026-12-07'
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(git rev-parse:*), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(mkdir:*)
 metadata:
   author: QuyIT Platform
-  version: "1.10.0"
+  version: "1.11.0"
   created_date: "2026-11-17"
-  updated_date: "2026-11-26"
+  updated_date: "2026-12-07"
   audience: developers
 ---
 
@@ -63,7 +63,7 @@ planning → approved → in_progress → completed
                           ↘ blocked / paused ↗
 ```
 
-- **Được duyệt** (plan Pre mà quy trình yêu cầu duyệt trước khi làm): `status: approved`. Xét plan có phải **plan lớn** không (xem *File giao việc*), đề xuất cho người dùng chốt và ghi `assign_tasks`. Chỉ khi `assign_tasks: true` mới điền bảng *Giao việc* và sinh `.jsonl`; plan nhỏ làm thẳng theo bảng Tiến độ. Quy trình không cần duyệt thì đi thẳng sang `in_progress`, không cần file giao việc. Đóng bước 0 lúc này: Kết thúc = lúc plan được duyệt hoặc lúc bắt đầu bước 1, mốc nào đến trước.
+- **Được duyệt** (plan Pre mà quy trình yêu cầu duyệt trước khi làm): `status: approved`. Xét plan có phải **plan lớn** không (xem *File giao việc*), đề xuất cho người dùng chốt và ghi `assign_tasks`. Chỉ khi `assign_tasks: true` mới điền bảng *Giao việc* và sinh `.jsonl`; plan nhỏ làm thẳng theo bảng Tiến độ. Plan lớn thì hỏi tiếp có giao bước đơn giản cho OpenCode không, ghi `assign_opencode` (xem *Giao việc cho OpenCode*) và điền cột Assign. Quy trình không cần duyệt thì đi thẳng sang `in_progress`, không cần file giao việc. Đóng bước 0 lúc này: Kết thúc = lúc plan được duyệt hoặc lúc bắt đầu bước 1, mốc nào đến trước.
 - **Bắt đầu làm:** `status: in_progress`. Cập nhật cột Trạng thái trong bảng *Tiến độ* (`chưa làm` / `đang làm` / `xong` / `bỏ`) sau mỗi bước, để plan luôn khớp tiến độ thật.
 - **Mỗi lần làm một task:** ghi mốc Bắt đầu/Kết thúc và Delta vào bảng *Tiến độ*, rồi cập nhật hàng Tổng và `time_spent_hours` (xem *Ghi nhận thời gian*).
 - **Bàn giao** (commit, push, MR, worklog, chuyển trạng thái ticket): ghi vào dòng bàn giao ở cuối bảng *Tiến độ*, Bắt đầu lúc bắt đầu chuẩn bị commit, Kết thúc sau thao tác bàn giao cuối cùng. Mỗi đợt bàn giao một dòng "(tiếp)".
@@ -88,6 +88,7 @@ time_spent_hours: 0   # tổng thời gian thực tế = tổng cột Delta củ
 time_spent_md: 0      # = time_spent_hours ÷ 8, làm tròn 0.125 MD
 completed_date:       # YYYY-MM-DD khi status = completed
 assign_tasks:         # Pre: true = plan lớn, dùng file giao việc; false hoặc trống = làm thẳng theo plan
+assign_opencode:      # Pre, chỉ khi assign_tasks: true. true = bước đơn giản giao OpenCode; false hoặc trống = không
 ---
 ```
 
@@ -116,19 +117,20 @@ Số giờ và số MD ghi dạng số (`4`, `1.5`, `0.625`), không dùng `~`. 
   - Không có người để hỏi (VD phiên chạy theo lịch) → ghi mốc đề xuất, cột Ghi chú ghi "ước lượng, chưa xác nhận".
 - **Vượt ước lượng:** chỉ ghi nhận, không tự sửa `estimated_hours`. Người dùng muốn ước lượng lại → sửa `estimated_hours` và ghi một dòng vào *Nhật ký thay đổi plan* (cũ → mới, lý do).
 - **Plan cũ** (bảng Tiến độ chưa có cột thời gian, còn mục *Nhật ký thời gian* hoặc checklist Todo): khi cập nhật lần đầu, đổi sang bảng Tiến độ mới. Nếu `time_spent_hours` đã có số, thêm dòng `0 | Trước khi có mốc thời gian | xong | | | <số giờ cũ × 60>` để tổng vẫn khớp (dòng này thay cho bước 0), rồi xoá mục *Nhật ký thời gian*. Giá trị dạng `~X` đổi thành `X`.
+- **Plan thiếu cột Assign** (lập trước 1.11.0): khi cập nhật lần đầu, thêm cột Assign ngay sau cột Bước; dòng cũ ghi `claude`, hoặc theo cột Agent của bảng Giao việc nếu có.
 - **Plan thiếu dòng 0 hoặc dòng bàn giao** (lập trước 1.10.0): không tự thêm khi cập nhật; đề xuất một câu, người dùng đồng ý mới thêm (mốc suy ra thì theo quy tắc ở trên).
 
 ```markdown
 ## 3. Tiến độ
-| # | Bước | Trạng thái | Bắt đầu | Kết thúc | Delta (phút) | Ghi chú |
-|---|---|---|---|---|---|---|
-| 0 | Phân tích và lập plan | xong | 2026-01-20 08:30 | 2026-01-20 09:00 | 30 | kết thúc lúc plan được duyệt |
-| 1 | <bước 1> | xong | 2026-01-20 09:00 | 2026-01-20 10:30 | 90 | |
-| 2 | <bước 2> | xong | 2026-01-20 10:30 | 2026-01-20 10:40 | 10 | dừng chờ review |
-| 2 | (tiếp) | xong | 2026-01-21 14:00 | 2026-01-21 14:20 | 20 | sửa theo góp ý |
-| 3 | <bước 3> | chưa làm | | | | |
-| 4 | Bàn giao: commit, push, MR, tracker | chưa làm | | | | |
-| **Tổng** | | | | | **150** | = 2.5h (0.375 MD) · Ước lượng: 4h (0.5 MD) |
+| # | Bước | Assign | Trạng thái | Bắt đầu | Kết thúc | Delta (phút) | Ghi chú |
+|---|---|---|---|---|---|---|---|
+| 0 | Phân tích và lập plan | claude | xong | 2026-01-20 08:30 | 2026-01-20 09:00 | 30 | kết thúc lúc plan được duyệt |
+| 1 | <bước 1> | claude | xong | 2026-01-20 09:00 | 2026-01-20 10:30 | 90 | |
+| 2 | <bước 2> | claude | xong | 2026-01-20 10:30 | 2026-01-20 10:40 | 10 | dừng chờ review |
+| 2 | (tiếp) | claude | xong | 2026-01-21 14:00 | 2026-01-21 14:20 | 20 | sửa theo góp ý |
+| 3 | <bước 3> | <claude / opencode / tên người> | chưa làm | | | | |
+| 4 | Bàn giao: commit, push, MR, tracker | claude | chưa làm | | | | |
+| **Tổng** | | | | | | **150** | = 2.5h (0.375 MD) · Ước lượng: 4h (0.5 MD) |
 ```
 
 ## File giao việc (.jsonl)
@@ -155,7 +157,7 @@ Danh sách điều phối để giao từng bước của plan cho agent và ch�
 |---|---|
 | `plan` | Đường dẫn plan, tương đối từ root repo |
 | `step` | Số `#` trong bảng Tiến độ |
-| `agent` | Agent thực hiện. Chọn trong các agent mà tool đang có; không có agent phù hợp thì `main` (agent chính tự làm) |
+| `agent` | Agent thực hiện. Chọn trong các agent mà tool đang có; không có agent phù hợp thì `main` (agent chính tự làm). `opencode` khi cột Assign là `opencode` (xem *Giao việc cho OpenCode*) |
 | `batch` | Số lô, bắt đầu từ 1. Các bước cùng lô chạy song song, tối đa 3 bước một lô. Hai bước sửa trùng file thì không xếp chung lô |
 | `depends_on` | Danh sách `step` phải `done` trước khi bước này được chạy |
 | `status` | `todo` / `doing` / `done` / `skipped`, tương ứng `chưa làm` / `đang làm` / `xong` / `bỏ` |
@@ -165,6 +167,27 @@ Danh sách điều phối để giao từng bước của plan cho agent và ch�
 - **Ai ghi:** chỉ agent điều phối (luồng chính) ghi vào `.jsonl` và plan. Subagent làm xong chỉ trả kết quả, không tự sửa hai file này, để tránh ghi đè nhau khi chạy song song.
 - **Đồng bộ:** mỗi lần đổi trạng thái hoặc mốc của một bước thì cập nhật cả bảng Tiến độ (theo *Ghi nhận thời gian*) và dòng tương ứng trong `.jsonl`, trong cùng một lượt.
 - **Không có filesystem** (VD Claude.ai): trả nội dung `.jsonl` trong chat cùng plan, không nói là đã ghi.
+
+### Giao việc cho OpenCode
+
+Chỉ áp dụng cho plan `assign_tasks: true` **và** `assign_opencode: true`. Mục đích: bước đơn giản giao OpenCode, bước phức tạp giữ cho agent chính.
+
+- **Ai quyết:** lúc duyệt plan lớn, hỏi một câu "Giao bước đơn giản cho OpenCode?". Người dùng chốt, ghi vào `assign_opencode`. Plan không có trường này thì coi như `false`.
+- **Bước đơn giản** khi thoả **cả bốn** điều kiện: (1) sửa ≤ 2 file; (2) làm theo mẫu hoặc code có sẵn; (3) không cần quyết định thiết kế; (4) không đụng bảo mật, DB, kiến trúc hay API công khai. Thiếu một điều kiện là **bước phức tạp**, giữ cho agent chính. Bước 0 và bước bàn giao luôn giữ cho agent chính.
+- **Đề xuất rồi chốt:** điền đề xuất vào cột Assign, mỗi bước `opencode` ghi lý do ngắn ở cột Ghi chú (VD "đơn giản: 1 file, theo mẫu"). Người dùng sửa được từng dòng trước khi duyệt.
+- **Ghi ở đâu:** cột Assign của bảng Tiến độ ghi `opencode`; cột Agent của bảng Giao việc và trường `agent` trong `.jsonl` cũng ghi `opencode`. Ba chỗ phải khớp nhau, plan là nguồn đúng.
+- **Cách chạy:** agent điều phối **không tự chạy** OpenCode. Nó in lệnh để người dùng chạy tay, rồi chờ người dùng báo xong mới ghi mốc Kết thúc:
+
+  ```bash
+  opencode run "Làm đúng bước <step> của plan <đường dẫn plan>. Chỉ sửa file trong phạm vi bước đó, không sửa plan và file .jsonl."
+  ```
+
+  Mốc Bắt đầu ghi lúc in lệnh; Kết thúc lấy theo lúc người dùng báo xong (hỏi nếu người dùng chạy từ trước). Các bước khác cùng lô vẫn chạy bình thường.
+- **Không đổi quy tắc lô:** hai bước sửa trùng file vẫn không xếp chung lô, kể cả khi một bước là `opencode`.
+
+### Cột Assign
+
+Bảng Tiến độ của mọi plan (Pre và Post) có cột **Assign**, ghi ai làm bước đó: `claude` (agent chính đang chạy plan), `opencode`, hoặc tên người. Mặc định `claude`. Plan không dùng OpenCode thì chỉ ghi `claude` hoặc tên người.
 
 ## Template Pre — kế hoạch trước khi làm
 
@@ -184,13 +207,13 @@ Danh sách điều phối để giao từng bước của plan cho agent và ch�
 Quyết định đã chốt với người dùng (VD "giữ nguyên X", "chọn Y"), để phiên sau không làm lại.>
 
 ## 3. Tiến độ
-| # | Bước | Trạng thái | Bắt đầu | Kết thúc | Delta (phút) | Ghi chú |
-|---|---|---|---|---|---|---|
-| 0 | Phân tích và lập plan | đang làm | <mốc đầu phiên> | | | kết thúc khi plan được duyệt hoặc bắt đầu bước 1 |
-| 1 | <bước 1> | chưa làm | | | | |
-| 2 | <bước 2> | chưa làm | | | | |
-| 3 | Bàn giao: commit, push, MR, tracker | chưa làm | | | | bắt đầu khi chuẩn bị commit |
-| **Tổng** | | | | | **<phút>** | = <time_spent_hours>h (<time_spent_md> MD) · Ước lượng: <estimated_hours>h (<estimated_md> MD) |
+| # | Bước | Assign | Trạng thái | Bắt đầu | Kết thúc | Delta (phút) | Ghi chú |
+|---|---|---|---|---|---|---|---|
+| 0 | Phân tích và lập plan | claude | đang làm | <mốc đầu phiên> | | | kết thúc khi plan được duyệt hoặc bắt đầu bước 1 |
+| 1 | <bước 1> | <claude / opencode / tên người> | chưa làm | | | | |
+| 2 | <bước 2> | <claude / opencode / tên người> | chưa làm | | | | |
+| 3 | Bàn giao: commit, push, MR, tracker | claude | chưa làm | | | | bắt đầu khi chuẩn bị commit |
+| **Tổng** | | | | | | **<phút>** | = <time_spent_hours>h (<time_spent_md> MD) · Ước lượng: <estimated_hours>h (<estimated_md> MD) |
 
 Trạng thái: `chưa làm` / `đang làm` / `xong` / `bỏ` (bỏ thì ghi lý do ở cột Ghi chú). Mốc và Delta: xem *Ghi nhận thời gian*. Dòng 0 và dòng bàn giao luôn có; dòng bàn giao luôn đứng cuối.
 
@@ -251,17 +274,18 @@ Trạng thái: `chưa làm` / `đang làm` / `xong` / `bỏ` (bỏ thì ghi lý 
 <Issue, PR, tài liệu, thảo luận liên quan.>
 
 ## Tiến độ
-| # | Bước | Trạng thái | Bắt đầu | Kết thúc | Delta (phút) | Ghi chú |
-|---|---|---|---|---|---|---|
-| 0 | Điều tra/phân tích (chỉ khi có) | xong | YYYY-MM-DD HH:mm | YYYY-MM-DD HH:mm | <phút> | |
-| 1 | <bước đã làm, khớp mục 2> | xong | YYYY-MM-DD HH:mm | YYYY-MM-DD HH:mm | <phút> | |
-| 2 | Bàn giao: commit, push, MR, tracker (nếu đã làm) | xong | YYYY-MM-DD HH:mm | YYYY-MM-DD HH:mm | <phút> | |
-| **Tổng** | | | | | **<tổng phút>** | = <time_spent_hours>h (<time_spent_md> MD) |
+| # | Bước | Assign | Trạng thái | Bắt đầu | Kết thúc | Delta (phút) | Ghi chú |
+|---|---|---|---|---|---|---|---|
+| 0 | Điều tra/phân tích (chỉ khi có) | claude | xong | YYYY-MM-DD HH:mm | YYYY-MM-DD HH:mm | <phút> | |
+| 1 | <bước đã làm, khớp mục 2> | <claude / opencode / tên người> | xong | YYYY-MM-DD HH:mm | YYYY-MM-DD HH:mm | <phút> | |
+| 2 | Bàn giao: commit, push, MR, tracker (nếu đã làm) | claude | xong | YYYY-MM-DD HH:mm | YYYY-MM-DD HH:mm | <phút> | |
+| **Tổng** | | | | | | **<tổng phút>** | = <time_spent_hours>h (<time_spent_md> MD) |
 ```
 
 **Quy tắc điền:**
 - Mục **bắt buộc** không có nội dung → giữ heading, ghi "Không có". Mục **(Tùy chọn)** không có nội dung → bỏ hẳn.
 - Bảng *Tiến độ* có cột thời gian là mục bắt buộc ở cả hai template; hàng **Tổng** luôn bằng `time_spent_hours` và `time_spent_md`.
+- Cột Assign có ở mọi bảng *Tiến độ* (xem *Cột Assign*); dòng "(tiếp)" ghi Assign của lần làm đó.
 - Bảng *Giao việc* chỉ có ở template Pre của plan lớn: để trống tới khi plan `approved`; plan chốt `assign_tasks: false` hoặc không cần duyệt thì bỏ hẳn.
 - Đường dẫn file luôn là markdown link tương đối tính từ file plan (`../src/...`).
 

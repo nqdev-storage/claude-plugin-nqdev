@@ -7,7 +7,7 @@
   },
   "metadata": {
     "description": "Marketplace chứa plugin nqdev, vhs và quyit",
-    "version": "3.0.1"
+    "version": "3.0.2"
   },
   "plugins": [
     {

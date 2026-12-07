@@ -2,6 +2,14 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/), phiên bản theo Semantic Versioning.
 
+## [1.11.0] — 2026-12-07
+
+### Added
+- Trường frontmatter `assign_opencode` (chỉ có tác dụng khi `assign_tasks: true`): chốt lúc duyệt plan lớn; `true` = bước đơn giản giao OpenCode, bước phức tạp giữ cho agent chính. Plan cũ không có trường này coi như `false`.
+- Mục *Giao việc cho OpenCode*: bước đơn giản khi thoả cả bốn điều kiện (sửa ≤ 2 file, theo mẫu có sẵn, không cần quyết định thiết kế, không đụng bảo mật/DB/kiến trúc/API công khai); bước 0 và bước bàn giao luôn giữ cho agent chính; agent điều phối in lệnh `opencode run` cho người dùng chạy tay, không tự chạy.
+- Cột **Assign** trong bảng Tiến độ của mọi plan (Pre và Post): `claude` / `opencode` / tên người. Plan lập trước 1.11.0 thêm cột khi cập nhật lần đầu.
+- `.jsonl`: `agent: "opencode"` là giá trị hợp lệ, khớp cột Assign và cột Agent của bảng Giao việc.
+
 ## [1.10.0] — 2026-11-26
 
 ### Added

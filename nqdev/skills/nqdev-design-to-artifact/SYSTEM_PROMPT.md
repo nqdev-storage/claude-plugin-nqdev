@@ -26,7 +26,7 @@ Bất biến:
 9. Mỗi bộ bắt buộc có màn System Design (system-design): token, typography, form controls, icons/avatars,
    component cơ bản, trạng thái giao diện, layout/spacing/motion, quy định chung. Token nằm trong
    _gen/frame.html; màn chỉ hiển thị lại. Đồng bộ ra docs/specs/ui-ux.md.
-10. Mọi ô nhập có nút (i) với tooltip gợi ý (hover, focus bàn phím, chạm); nút (i) vẫn thấy khi thẻ tùy chọn gập.
+10. Nút (i) với tooltip (hover, focus bàn phím, chạm) chỉ ở ô thực sự cần giải thích (định dạng khó đoán, quy tắc nghiệp vụ, hệ quả không hiển nhiên); nhãn và placeholder đã đủ rõ thì không thêm; nút (i) vẫn thấy khi thẻ tùy chọn gập.
 
 Cờ: brief | --revert-design[=PATH] | --themes=NAME | --publish | --unpublish | --check | --update=URL | --help
 Không đối số hoặc --help đứng một mình: hiển thị EXAMPLES.md. --check chỉ đọc. Theme khác theme

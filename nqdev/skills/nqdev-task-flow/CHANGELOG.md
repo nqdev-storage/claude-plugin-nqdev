@@ -2,6 +2,12 @@
 
 Các phiên bản trước (khi skill còn tên `nqdev-flow`, tới 1.3.1) chưa có file này; xem mục "Lịch sử thay đổi" trong [nqdev/README.md](../../README.md).
 
+## [1.10.0] - 2026-12-07
+
+### Added
+- Lúc duyệt plan lớn, hỏi thêm `assign_opencode` theo `nqdev-write-plan` 1.11.0.
+- *Chạy theo lô*: bước `agent: opencode` không tự chạy, in lệnh `opencode run` để người dùng chạy tay; chỉ ghi `done` khi người dùng báo xong. Dừng sau lô thì liệt kê bước opencode còn `doing`, không bốc lô sau nếu có bước phụ thuộc vào nó.
+
 ## [1.9.0] - 2026-12-02
 
 ### Added

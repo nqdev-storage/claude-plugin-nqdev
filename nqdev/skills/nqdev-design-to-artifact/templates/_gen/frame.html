@@ -128,7 +128,7 @@
   /* Nhãn ô nhập kèm nút (i) và tooltip gợi ý: hiện khi hover, focus bàn phím hoặc chạm; Esc để đóng */
   .field-label { display: flex; align-items: center; gap: var(--space-1); }
   .info { position: relative; display: inline-flex; }
-  .info-btn { width: 20px; height: 20px; padding: 0; border: 1px solid var(--muted); border-radius: var(--radius-full); background: transparent; color: var(--text-2);
+  .info-btn { width: 24px; height: 24px; padding: 0; border: 1px solid var(--text-2); border-radius: var(--radius-full); background: transparent; color: var(--text-2);
     font: 700 12px/1 var(--font-sans); cursor: help; display: inline-grid; place-items: center;
     transition: color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard); }
   .info-btn:hover, .info.is-open .info-btn { color: var(--primary); border-color: var(--primary); }
@@ -136,8 +136,13 @@
   .info [role="tooltip"] { position: absolute; z-index: 20; left: 0; bottom: calc(100% + 6px); width: max-content; max-width: min(260px, 80vw);
     padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--text); color: var(--surface);
     font-size: 12px; line-height: 16px; font-weight: 400; box-shadow: var(--shadow-md);
-    opacity: 0; visibility: hidden; transform: translateY(2px); pointer-events: none;
+    opacity: 0; visibility: hidden; transform: translateY(2px);
     transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out), visibility 0s linear var(--dur-fast); }
+  /* Cầu nối 6px để rê chuột từ nút sang tooltip mà không mất (WCAG 1.4.13) */
+  .info [role="tooltip"]::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 6px; }
+  .info.is-end [role="tooltip"] { left: auto; right: 0; }
+  .info.is-below [role="tooltip"] { bottom: auto; top: calc(100% + 6px); }
+  .info.is-below [role="tooltip"]::after { top: auto; bottom: 100%; }
   .info:hover [role="tooltip"], .info:focus-within [role="tooltip"], .info.is-open [role="tooltip"] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
   .info.is-closed [role="tooltip"] { opacity: 0; visibility: hidden; }
 
@@ -197,20 +202,28 @@
 /* Tooltip của nút (i): chạm để mở (thiết bị không hover), Esc hoặc bấm ra ngoài để đóng */
 (function () {
   function all() { return document.querySelectorAll(".info"); }
+  /* Lật hướng khi tooltip tràn mép: sang phải (is-end) hoặc xuống dưới (is-below) */
+  function place(box) {
+    var t = box.querySelector("[role=tooltip]"); if (!t) return;
+    box.classList.remove("is-end", "is-below");
+    var r = t.getBoundingClientRect();
+    if (r.right > window.innerWidth - 8) box.classList.add("is-end");
+    if (r.top < 8) box.classList.add("is-below");
+  }
   function close() { all().forEach(function (i) { i.classList.remove("is-open"); }); }
   document.addEventListener("click", function (e) {
     var btn = e.target.closest && e.target.closest(".info-btn");
     var box = btn && btn.closest(".info");
     all().forEach(function (i) { i.classList.remove("is-closed"); if (i !== box) i.classList.remove("is-open"); });
-    if (box) box.classList.toggle("is-open");
+    if (box) { place(box); box.classList.toggle("is-open"); }
   });
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
     close();
     all().forEach(function (i) { if (i.matches(":hover, :focus-within")) i.classList.add("is-closed"); });
   });
-  document.addEventListener("mouseover", function (e) { var i = e.target.closest && e.target.closest(".info"); if (i) i.classList.remove("is-closed"); });
-  document.addEventListener("focusin", function (e) { var i = e.target.closest && e.target.closest(".info"); if (i) i.classList.remove("is-closed"); });
+  document.addEventListener("mouseover", function (e) { var i = e.target.closest && e.target.closest(".info"); if (i) { i.classList.remove("is-closed"); place(i); } });
+  document.addEventListener("focusin", function (e) { var i = e.target.closest && e.target.closest(".info"); if (i) { i.classList.remove("is-closed"); place(i); } });
 })();
 </script>
 </body>

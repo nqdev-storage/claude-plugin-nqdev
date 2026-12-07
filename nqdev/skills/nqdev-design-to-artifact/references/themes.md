@@ -68,6 +68,7 @@ Quy tắc áp dụng:
 - Fallback: `@supports not (backdrop-filter: blur(1px))` đặt `--glass-bg` đặc (alpha ≥ .92). Tôn trọng `prefers-reduced-transparency` và `prefers-contrast: more` bằng cùng fallback đặc và viền rõ hơn.
 - Chữ trên kính đạt tương phản AA (4.5:1 chữ thường); không đạt thì tăng alpha nền kính, không đổi màu chữ sang xám nhạt.
 - Chuyển động ngắn, chỉ `transform` và `opacity`, tôn trọng `prefers-reduced-motion`.
+- Tooltip của nút (i) là lớp nổi nên dùng kính: `background: var(--glass-bg); backdrop-filter: var(--glass-blur); border: var(--glass-border); color: var(--text)`; fallback nền đặc khi không có `backdrop-filter`; giữ tương phản chữ 4.5:1.
 - `lint_theme.py` chỉ bắt lệch khi `.theme.json` có `tokens`/`radii`; với theme này chỉ điền `tokens` cho màu đặc (`--accent`), không điền giá trị `rgba` kính.
 - Comment đầu file: `<!-- Theme: glass-liquid-ios (https://developer.apple.com/design/human-interface-guidelines/materials) - xấp xỉ -->`.
 

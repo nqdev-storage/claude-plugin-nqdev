@@ -2,7 +2,7 @@
 
 Viết **execution plan** (trước khi làm) hoặc **nhật ký công việc** (sau khi làm) thành file markdown trong `plans/` ở gốc repo, và giữ plan khớp tiến độ thật cho tới khi xong.
 
-- **Phiên bản:** 1.10.0 · **Tác giả:** QuyIT Platform · **License:** MIT
+- **Phiên bản:** 1.11.0 · **Tác giả:** QuyIT Platform · **License:** MIT
 - **Hỗ trợ:** Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
 
 ## Dùng khi nào
@@ -49,8 +49,11 @@ Không dùng để bàn kế hoạch trong chat, viết BRD/PRD (`nqdev-brd-prd-
 
 ## File giao việc
 
+- Bảng Tiến độ của mọi plan có cột **Assign** ghi ai làm từng bước: `claude`, `opencode` hoặc tên người.
+
 - Chỉ dùng cho **plan lớn** (≥ 10 bước, hoặc ước lượng ≥ 40h, hoặc có bước chạy song song / giao agent khác): lúc duyệt, skill đề xuất, người dùng chốt và ghi `assign_tasks: true`. Việc nhỏ làm thẳng theo plan.
 - Plan lớn được duyệt (`status: approved`) thì điền bảng **Giao việc** (agent, lô, phụ thuộc) và sinh `.claude/assign-tasks/<tên plan>.jsonl`, mỗi bước một dòng. `nqdev-task-flow` đọc file này để chạy theo lô.
+- Plan lớn có thể giao **bước đơn giản cho OpenCode** (`assign_opencode: true`, chốt lúc duyệt): bước sửa ≤ 2 file, theo mẫu có sẵn, không cần thiết kế, không đụng bảo mật/DB/kiến trúc/API. Bước phức tạp giữ cho Claude. Agent điều phối in lệnh `opencode run` để người dùng chạy tay, không tự chạy.
 - File `.jsonl` chỉ là danh sách điều phối (không commit); mọi thông tin vẫn nằm trong plan. Mất hoặc lệch thì sinh lại từ plan.
 
 ## Giới hạn

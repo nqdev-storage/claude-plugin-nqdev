@@ -229,13 +229,13 @@ Tổng: 5 vấn đề.
 
 Sau báo cáo, skill gợi ý cách sửa từng nhóm (vd dựng lại bằng `interact.py chi-tiet-don`, thêm hành vi vào `actions.py`) và để bạn quyết định có sửa không. Không có `docs/prototype/_gen/` thì báo chưa có bộ để kiểm tra, không tạo gì.
 
-## Ví dụ 13 — Ô nhập kèm nút (i)
+## Ví dụ 13 — Nút (i) ở ô cần giải thích
 
 ```text
-/nqdev:nqdev-design-to-artifact Mỗi ô nhập có nút (i): di chuột hoặc focus bằng bàn phím để hiện tooltip gợi ý nội dung. Nút (i) vẫn thấy khi thẻ tùy chọn đang gập.
+/nqdev:nqdev-design-to-artifact Chỉ những ô khó hiểu (vd mã thuế, hạn mức, kỳ đối soát) có nút (i): di chuột hoặc focus bằng bàn phím để hiện tooltip. Nút (i) vẫn thấy khi thẻ tùy chọn đang gập.
 ```
 
-Skill dùng mẫu `.field-label` + `.info` trong `_gen/frame.html` cho mọi ô nhập: tooltip hiện khi hover, focus bàn phím hoặc chạm, Esc để đóng; thẻ tùy chọn gập chỉ ẩn ô nhập, nút (i) ở hàng nhãn vẫn thấy. Màn System Design có mẫu chạy được ("Input kèm nút (i)"). `interact.py` không đòi khai báo hành vi cho nút (i).
+Skill dùng mẫu `.field-label` + `.info` trong `_gen/frame.html` chỉ cho ô cần giải thích (không gắn hàng loạt): tooltip hiện khi hover, focus bàn phím hoặc chạm, Esc để đóng; thẻ tùy chọn gập chỉ ẩn ô nhập, nút (i) ở hàng nhãn vẫn thấy. Màn System Design có mẫu chạy được ("Input kèm nút (i)"). `interact.py` không đòi khai báo hành vi cho nút (i).
 
 ## Quy tắc UI sạch — sai và đúng
 

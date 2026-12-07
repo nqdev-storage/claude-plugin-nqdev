@@ -3,16 +3,16 @@ name: nqdev-task-flow
 description: "Điều phối 4 workflow dựng sẵn của bộ nqdev-: feature (tính năng mới: BRD, estimate, plan, code, test, review, MR), bugfix (sửa bug tới MR), init (khởi tạo dự án), release (review, release note). Mỗi lượt một bước (bước code có thể chạy theo lô từ file giao việc .jsonl), dừng chờ duyệt sau mọi bước, không tự sửa code. Use when the user asks to build or add a feature (\"tạo tính năng\", \"làm chức năng\", \"thêm chức năng\", \"phát triển tính năng\"), fix a bug with an error or wrong behavior (\"sửa bug\", \"fix lỗi\"), prepare a release (\"chuẩn bị release\", \"soạn bản phát hành\"), or start a project (\"khởi tạo dự án\"), or calls /nqdev:nqdev-task-flow. Không dùng cho việc nhỏ một bước (đổi text, thêm log, đổi tên) hay câu hỏi thông tin."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI
-version: '1.9.0'
+version: '1.10.0'
 author: QuyIT Platform
 created_date: '2026-11-17'
-updated_date: '2026-12-02'
+updated_date: '2026-12-07'
 argument-hint: "<feature|bugfix|init|release> [mô tả | đường dẫn file] [--from=<bước>] [--no-push]"
 metadata:
   author: QuyIT Platform
-  version: "1.9.0"
+  version: "1.10.0"
   created_date: "2026-11-17"
-  updated_date: "2026-12-02"
+  updated_date: "2026-12-07"
 ---
 
 # nqdev-task-flow
@@ -75,7 +75,7 @@ Bước "Bàn giao" cũng tính là một bước: in lệnh rồi dừng; ngư�
 
 Plan là cửa vào bước code nên trạng thái duyệt được ghi vào file:
 - Viết plan với `status: todo`.
-- Người dùng duyệt thì đổi thành `status: approved`, rồi xét plan lớn hay nhỏ theo mục *File giao việc (.jsonl)* của `nqdev-write-plan` (≥ 10 bước, hoặc ước lượng ≥ 40h, hoặc có bước chạy song song / giao agent khác `main`), đề xuất và để người dùng chốt `assign_tasks`. Chỉ khi `true` mới điền bảng *Giao việc* và sinh `.jsonl`. Ngoài các việc này không sửa gì khác trong plan.
+- Người dùng duyệt thì đổi thành `status: approved`, rồi xét plan lớn hay nhỏ theo mục *File giao việc (.jsonl)* của `nqdev-write-plan` (≥ 10 bước, hoặc ước lượng ≥ 40h, hoặc có bước chạy song song / giao agent khác `main`), đề xuất và để người dùng chốt `assign_tasks`. Chỉ khi `true` mới điền bảng *Giao việc* và sinh `.jsonl`, rồi hỏi tiếp `assign_opencode` (giao bước đơn giản cho OpenCode) theo mục *Giao việc cho OpenCode* của `nqdev-write-plan`. Ngoài các việc này không sửa gì khác trong plan.
 - Bước `code` chỉ chạy (theo lô hoặc in lệnh bàn giao) khi plan đang `approved`. Chưa `approved` thì quay lại hỏi duyệt plan.
 - Người dùng sửa plan sau khi đã duyệt: hỏi duyệt lại, xét lại `assign_tasks`, rồi sinh lại `.jsonl` từ plan nếu là plan lớn.
 
@@ -85,9 +85,9 @@ Dùng khi plan đã `approved`, có `assign_tasks: true` và file `.claude/assig
 
 1. **Đọc và đối chiếu.** Đọc `.jsonl` và bảng Tiến độ của plan. Lệch nhau hoặc file hỏng thì sinh lại `.jsonl` từ plan (plan là nguồn đúng) rồi mới chạy tiếp.
 2. **Chọn lô.** Lấy các dòng `status: todo` có `batch` nhỏ nhất, và chỉ những dòng có mọi `depends_on` đã `done` (bước `skipped` coi như không chặn). Tối đa 3 bước một lô. **Không bốc** bước 0 (phân tích, đã ghi lúc duyệt plan) và bước bàn giao (dòng cuối, xem *Mốc bước 0 và bước bàn giao*). Không còn dòng nào chạy được mà vẫn còn `todo` → dừng, báo bước nào đang chặn.
-3. **Giao việc.** Mỗi bước giao cho đúng `agent` ghi trong dòng, kèm đường dẫn plan và số `step`, để agent chỉ làm đúng bước đó. `agent: main` → agent chính làm, lần lượt từng bước. Trước khi giao: ghi `started_at`, `status: doing` vào `.jsonl` và mốc Bắt đầu vào bảng Tiến độ.
-4. **Nhận kết quả.** Mỗi bước xong thì ghi `ended_at`, `status: done` (hoặc giữ `doing` nếu dừng giữa chừng) vào `.jsonl`, ghi mốc Kết thúc và Delta vào bảng Tiến độ, cập nhật Tổng, `time_spent_hours` và `time_spent_md` theo *Ghi nhận thời gian* của `nqdev-write-plan`. Bước lỗi thì giữ `doing`, ghi lý do vào cột Ghi chú.
-5. **Dừng sau lô.** Báo kết quả từng bước của lô (agent, mốc thời gian, file đã đổi, lỗi nếu có) rồi hỏi duyệt theo *Điểm duyệt*. Duyệt thì quay lại bước 2 để bốc lô sau. Hết `todo` (trừ bước bàn giao) thì bước `code` xong.
+3. **Giao việc.** Mỗi bước giao cho đúng `agent` ghi trong dòng, kèm đường dẫn plan và số `step`, để agent chỉ làm đúng bước đó. `agent: main` → agent chính làm, lần lượt từng bước. `agent: opencode` → **không tự chạy**: in lệnh `opencode run "..."` theo mục *Giao việc cho OpenCode* của `nqdev-write-plan` để người dùng chạy tay; các bước khác cùng lô vẫn giao bình thường. Trước khi giao: ghi `started_at`, `status: doing` vào `.jsonl` và mốc Bắt đầu vào bảng Tiến độ.
+4. **Nhận kết quả.** Mỗi bước xong thì ghi `ended_at`, `status: done` (hoặc giữ `doing` nếu dừng giữa chừng) vào `.jsonl`, ghi mốc Kết thúc và Delta vào bảng Tiến độ, cập nhật Tổng, `time_spent_hours` và `time_spent_md` theo *Ghi nhận thời gian* của `nqdev-write-plan`. Bước lỗi thì giữ `doing`, ghi lý do vào cột Ghi chú. Bước `opencode` chỉ ghi `done` khi người dùng báo đã chạy xong; Kết thúc lấy theo lúc người dùng báo (hỏi nếu đã chạy xong từ trước).
+5. **Dừng sau lô.** Báo kết quả từng bước của lô (agent, mốc thời gian, file đã đổi, lỗi nếu có) rồi hỏi duyệt theo *Điểm duyệt*. Bước `opencode` còn `doing` thì liệt kê kèm lệnh đã in, chưa bốc lô sau nếu có bước phụ thuộc vào nó. Duyệt thì quay lại bước 2 để bốc lô sau. Hết `todo` (trừ bước bàn giao) thì bước `code` xong.
 
 **Chỉ luồng điều phối được ghi** vào `.jsonl` và plan. Subagent làm xong chỉ trả kết quả, không tự sửa hai file này, để các agent chạy song song không ghi đè nhau.
 
