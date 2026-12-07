@@ -1,24 +1,24 @@
-# Chế độ `feature`: tính năng mới
+# Mode `feature`: new feature
 
-Đầu vào: mô tả tính năng, ghi chú họp, hoặc đường dẫn BRD có sẵn (`docs/brd/<module>.md`).
+Input: feature description, meeting notes, or the path of an existing BRD (`docs/brd/<module>.md`).
 
-## Các bước
+## Steps
 
-Mỗi bước chạy xong đều dừng chờ duyệt (xem SKILL.md, mục "Điểm duyệt").
+Every step stops for approval when done (see SKILL.md, "Approval point").
 
-| Bước (`--from`) | Loại | Việc | Đầu ra | Cần duyệt gì |
+| Step (`--from`) | Type | Work | Output | Cần duyệt gì |
 |---|---|---|---|---|
-| `brd` | Gọi skill `nqdev-brd-prd-writer` | Viết hoặc cập nhật BRD của module từ đầu vào | `docs/brd/<module>.md` | BRD đúng ý chưa: BR, AC, phạm vi |
-| `estimate` | Gọi skill `nqdev-requirement-estimator` | Ước lượng từ BRD đã duyệt | Bảng estimate trong hội thoại | Chốt scope, phần MVP |
-| `design` | Bàn giao `nqdev-design-to-artifact` | Hỏi trước có cần thiết kế UI không; cần thì in lệnh và dừng | `docs/prototype/` | Trước: có làm bước này không. Sau khi người dùng quay lại: màn hình đúng ý chưa |
-| `plan` | Tự làm | Viết plan theo khuôn bên dưới, giới hạn trong scope đã chốt, `status: todo`. Tên file theo quy ước của `nqdev-write-plan`: `stt` là số 3 chữ số, lớn nhất đang có trong `plans/` cộng 1 | `plans/<stt>-<YYYY-MM-DD>-<slug>.md` | Plan đúng ý chưa: phạm vi, file sẽ đổi, các bước, plan lớn hay nhỏ. Duyệt thì đổi `status: approved` và chốt `assign_tasks`; plan lớn thì điền bảng Giao việc (agent, lô, phụ thuộc) và sinh `.claude/assign-tasks/<tên plan>.jsonl` |
-| `code` | Chạy theo lô, hoặc Bàn giao `nqdev-feature-implementer` | Kiểm plan đã `approved`. Plan lớn (`assign_tasks: true`), có `.jsonl` và tool có subagent → chạy từng lô theo SKILL.md mục *Chạy theo lô*, dừng duyệt sau mỗi lô. Plan nhỏ hoặc thiếu điều kiện → in lệnh code và dừng | Thay đổi trong repo; `.jsonl` và bảng Tiến độ có mốc thời gian | Sau mỗi lô hoặc khi người dùng quay lại: kết quả từng bước, `git diff --stat` có đúng phạm vi plan không |
-| `test` | Tự làm | Chạy lệnh test của dự án | Kết quả test | Kết quả test. Có test lỗi thì đề xuất quay lại `code` |
-| `review` | Gọi skill `nqdev-code-review` | Review thay đổi, đối chiếu BRD (và màn trong mục `## Màn hình` của plan, nếu có) | Bảng vấn đề | Bảng vấn đề. Còn mức Chặn thì đề xuất quay lại `code`. Không tự sửa code |
-| `mr` | Gọi skill `nqdev-merge-request-writer` | Soạn commit message và mô tả MR | Văn bản trong hội thoại | Commit message và mô tả MR đúng chưa |
-| `ship` | Bàn giao `/nqdev:sync-status` | In lệnh chốt và dừng | Commit | Sau khi người dùng quay lại: commit đã có, workflow kết thúc |
+| `brd` | Call skill `nqdev-brd-prd-writer` | Write or update the module's BRD from the input | `docs/brd/<module>.md` | Is the BRD right: BRs, ACs, scope |
+| `estimate` | Call skill `nqdev-requirement-estimator` | Estimate from the approved BRD | Estimate table in the conversation | Settle scope and the MVP part |
+| `design` | Handover `nqdev-design-to-artifact` | First ask whether UI design is needed; if so, print the command and stop | `docs/prototype/` | Before: do this step or not. After the user returns: are the screens right |
+| `plan` | Do it yourself | Write the plan from the template below, limited to the agreed scope, `status: todo`. File name per `nqdev-write-plan` convention: `stt` is 3 digits, the highest existing in `plans/` plus 1 | `plans/<stt>-<YYYY-MM-DD>-<slug>.md` | Is the plan right: scope, files to change, steps, large or small plan. On approval set `status: approved` and settle `assign_tasks`; for a large plan fill the Giao việc table (agent, batch, dependencies) and generate `.claude/assign-tasks/<tên plan>.jsonl` |
+| `code` | Batch run, or Handover `nqdev-feature-implementer` | Check the plan is `approved`. Large plan (`assign_tasks: true`) with a `.jsonl` and a tool with subagents → run batch by batch per SKILL.md *Batch run*, stopping for approval after each batch. Small plan or missing conditions → print the code command and stop | Changes in the repo; `.jsonl` and Tiến độ table with timestamps | After each batch or when the user returns: each step's result, does `git diff --stat` match the plan's scope |
+| `test` | Do it yourself | Run the project's test command | Test results | Test results. If tests fail, propose going back to `code` |
+| `review` | Call skill `nqdev-code-review` | Review the changes, check against the BRD (and screens in the plan's `## Màn hình` section, if any) | Issue table | Issue table. If Chặn issues remain, propose going back to `code`. Never edit code yourself |
+| `mr` | Call skill `nqdev-merge-request-writer` | Draft commit message and MR description | Text in the conversation | Are the commit message and MR description right |
+| `ship` | Handover `/nqdev:sync-status` | Print the closing command and stop | Commit | After the user returns: commit exists, workflow ends |
 
-Lệnh bàn giao mẫu:
+Sample handover commands:
 
 ```
 /nqdev:nqdev-design-to-artifact <màn hình cần thiết kế, theo docs/brd/<module>.md>
@@ -26,25 +26,25 @@ Lệnh bàn giao mẫu:
 /nqdev:sync-status --no-push
 ```
 
-Sau mỗi lệnh, người dùng quay lại bằng `/nqdev:nqdev-task-flow feature --from=<bước kế>`.
+After each command, the user returns with `/nqdev:nqdev-task-flow feature --from=<bước kế>`.
 
 ## Dấu hiệu đã xong
 
-| Bước | Dấu hiệu |
+| Step | Signal |
 |---|---|
-| `brd` | Có `docs/brd/<module>.md` khớp tính năng |
-| `design` | Có màn trong `docs/prototype/_gen/` ghi `<!--traces: ...-->` trỏ tới mã UC/AC của module, hoặc bảng "Truy vết màn ↔ UC/AC" trong `docs/specs/ui-ux.md` có module này. Bộ prototype cũ chưa có `traces` thì hỏi |
-| `plan` | Có file trong `plans/` nhắc tới tính năng **và** `status: approved`. File có mà còn `todo` nghĩa là chờ duyệt, không phải xong |
-| `code` | Plan lớn có `.jsonl`: mọi dòng `done` hoặc `skipped`, trừ dòng bàn giao (dòng cuối). Không có: `git status` hoặc `git diff <nhánh gốc>` có thay đổi ngoài `docs/` và `plans/` |
-| `ship` | Không còn thay đổi chưa commit và nhánh đã có commit mới |
+| `brd` | `docs/brd/<module>.md` exists matching the feature |
+| `design` | Screens exist in `docs/prototype/_gen/` with `<!--traces: ...-->` pointing to the module's UC/AC codes, or the "Truy vết màn ↔ UC/AC" table in `docs/specs/ui-ux.md` includes this module. For older prototype sets without `traces`, ask |
+| `plan` | A file in `plans/` mentions the feature **and** has `status: approved`. A file still `todo` means awaiting approval, not done |
+| `code` | Large plan with `.jsonl`: every row `done` or `skipped`, except the handover row (last). Otherwise: `git status` or `git diff <nhánh gốc>` shows changes outside `docs/` and `plans/` |
+| `ship` | No uncommitted changes remain and the branch has new commits |
 
-`estimate`, `test`, `review`, `mr` không để lại file; khi không chắc thì hỏi.
+`estimate`, `test`, `review`, `mr` leave no files; when unsure, ask.
 
-Vào bước `code` (kể cả qua `--from=code`) mà plan chưa `approved`: không chạy lô, không in lệnh code, quay lại hỏi duyệt plan.
+Entering the `code` step (including via `--from=code`) with a plan not `approved`: run no batch, print no code command, go back to plan approval.
 
-## Khuôn plan (bước `plan`)
+## Plan template (`plan` step)
 
-Dùng skill `nqdev-write-plan` (đi kèm plugin `nqdev`), nhưng file plan vẫn phải có `status: todo` trong frontmatter để ghi trạng thái duyệt, và có mục `## Màn hình` như khuôn dưới. Không nạp được skill (cài rời, hoặc CLI không cho skill gọi skill) thì viết theo khuôn:
+Use the `nqdev-write-plan` skill (bundled with the `nqdev` plugin), but the plan file must still have `status: todo` in the frontmatter to record approval, and a `## Màn hình` section as in the template below. If the skill cannot be loaded (standalone install, or the CLI does not let skills call skills), write per this template (Vietnamese output):
 
 ```markdown
 ---
@@ -79,10 +79,10 @@ brd: docs/brd/<module>.md
 - ...
 ```
 
-Chỉ ghi file dự kiến thay đổi khi đã đọc code để biết chúng tồn tại; chưa biết thì ghi `[cần xác nhận]`.
+List files to change only after reading the code to know they exist; otherwise write `[cần xác nhận]`.
 
-Mục `## Màn hình`: lấy từ dòng `<!--traces: ...-->` của nguồn màn (hoặc bảng "Truy vết màn ↔ UC/AC" trong `docs/specs/ui-ux.md`), chỉ các màn thuộc scope đã chốt. Bỏ qua bước `design` hoặc không có prototype thì ghi "Không có". Màn có nhưng chưa ghi `traces` thì liệt kê đường dẫn và ghi `[cần xác nhận: UC/AC]`.
+`## Màn hình` section: take it from the `<!--traces: ...-->` line of the screen source (or the "Truy vết màn ↔ UC/AC" table in `docs/specs/ui-ux.md`), only screens in the agreed scope. If the `design` step was skipped or there is no prototype, write "Không có". For screens without `traces`, list the path and write `[cần xác nhận: UC/AC]`.
 
-## Bước `test`
+## `test` step
 
-Lấy lệnh test từ `.claude/rules/code-rules.md`, `CLAUDE.md`, `AGENTS.md`, rồi tới file cấu hình dự án (`package.json` scripts, `*.sln`, `pyproject.toml`...). Không xác định được thì hỏi lệnh. Không tự cài dependency, không chạy test cần database thật.
+Take the test command from `.claude/rules/code-rules.md`, `CLAUDE.md`, `AGENTS.md`, then project config files (`package.json` scripts, `*.sln`, `pyproject.toml`...). If it cannot be determined, ask for the command. Never install dependencies yourself, never run tests needing a real database.

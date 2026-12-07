@@ -2,7 +2,7 @@
 
 Review nghiệm thu code đã giao cho người khác làm: đối chiếu với BRD/PRD theo bộ tiêu chí "Review dự án theo BRD v3.0" (traceability BR/AC, tiêu chí R01–R17, Red-flag Probes P1–P8 kiểm tĩnh, severity và SLA), rồi ghi báo cáo markdown vào `docs/brd-review/`.
 
-- **Phiên bản:** 1.0.0 · **Tác giả:** QuyIT Platform · **License:** MIT
+- **Phiên bản:** 1.1.0 · **Tác giả:** QuyIT Platform · **License:** MIT
 - **Hỗ trợ:** Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
 
 ## Dùng khi nào

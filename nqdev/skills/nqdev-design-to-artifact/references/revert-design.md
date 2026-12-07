@@ -1,22 +1,22 @@
-# Chế độ --revert-design
+# --revert-design mode
 
-Nạp khi có `--revert-design[=<path|feature>]`. Mục tiêu: project đã có UI nhưng chưa có thiết kế. Khôi phục UI hiện có thành các màn hoàn chỉnh có tương tác, GIỐNG UI gốc, đi qua kiến trúc `_gen` (xem source-layout.md). Không sáng tạo thêm, không làm đẹp trừ khi user yêu cầu. Màn khôi phục cùng bộ prototype, cùng `canvas.json`, cùng canvas với mọi thiết kế khác.
+Load with `--revert-design[=<path|feature>]`. Goal: the project has UI but no design. Restore the existing UI into complete interactive screens that LOOK LIKE the original UI, via the `_gen` architecture (see source-layout.md). Do not invent or beautify unless the user asks. Restored screens share the prototype set, `canvas.json` and canvas with every other design.
 
-## Kết quả cần đạt
-- Mỗi màn mở lên là dùng được (HTML, CSS, JS qua `actions.py`): đủ trạng thái hover/focus/disabled/lỗi/rỗng như UI gốc, nút đúng chữ gốc, điều hướng đúng đích bằng `goto`, layout dùng chung nhất quán (ưu tiên `frame.html` + `frag/`), dữ liệu mẫu thực tế, backend giả lập bằng phản hồi mô phỏng, đăng nhập giả lập bằng tài khoản hư cấu.
-- Phạm vi: đối số nếu có; không thì dò nhẹ (vài lệnh Glob/Grep) theo file giao diện và file định tuyến/menu, lập bản đồ điều hướng và để user chọn. Màn được chọn kéo theo màn có quan hệ trực tiếp (chi tiết, sửa, tạo mới) để luồng không cụt; nói rõ màn nào được kéo theo. Nhiều hơn 5 màn thì làm theo đợt.
-- Comment đầu mỗi nguồn ghi nguồn gốc (đường dẫn trong repo) và phần đã đơn giản hóa.
-- Chữ đang hiển thị trên UI gốc giữ trung thực, kể cả đoạn mô tả có sẵn: liệt kê trong tóm tắt và hỏi user có gỡ không.
-- Không chép dữ liệu thật, secret, token, chuỗi kết nối, email hay số điện thoại thật vào nguồn.
-- UI gốc dùng thư viện UI thì mô phỏng bằng HTML/CSS; thư viện CSS thuần có thể nạp từ CDN cho phép.
+## Expected results
+- Each screen is usable on open (HTML, CSS, JS via `actions.py`): hover/focus/disabled/error/empty states as in the original UI, buttons with the original text, navigation to the right targets via `goto`, consistent shared layout (prefer `frame.html` + `frag/`), realistic sample data, backend simulated with mock responses, login simulated with fictional accounts.
+- Scope: the argument if given; otherwise a light scan (a few Glob/Grep calls) of UI files and routing/menu files, map the navigation and let the user choose. A chosen screen pulls in directly related screens (detail, edit, create) so flows do not dead-end; say which screens were pulled in. More than 5 screens: work in rounds.
+- A comment at the top of each source records its origin (path in the repo) and what was simplified.
+- Text currently shown in the original UI stays faithful, including existing descriptive passages: list them in the summary and ask whether to remove them.
+- Never copy real data, secrets, tokens, connection strings, real emails or phone numbers into sources.
+- If the original UI uses a UI library, emulate it with HTML/CSS; plain CSS libraries may load from an allowed CDN.
 
-## Đối chiếu với sản phẩm đang chạy (khi chạy được)
-Mục tiêu: UI, quan hệ giữa màn và sự kiện click của bản khôi phục khớp sản phẩm thật. Việc này tạo nhiều đầu ra lớn (ảnh chụp, DOM); nếu môi trường có subagent thì giao cho một subagent và chỉ nhận lại bảng khớp/lệch.
-- Cách chạy lấy từ README, CLAUDE.md, package.json, launchSettings, docker-compose; chỉ lệnh dev/local có sẵn. Nói rõ lệnh trước khi chạy; cần cài dependency hoặc thiếu cấu hình thì hỏi trước.
-- Chỉ local/dev, không production hay secret thật. Không bấm hành động ghi/xóa/gửi/thanh toán lên dữ liệu thật: đọc handler trong code thay thế.
-- Với mỗi màn so bố cục, style (computed style khi cần), trạng thái và kết quả mỗi cú click giữa sản phẩm và `project/<màn>.dc.html`. Lệch thì sửa nguồn `_gen/` rồi dựng lại, tối đa 2 vòng; còn lệch thì ghi vào tóm tắt.
-- Ảnh chụp và dữ liệu thấy khi chạy chỉ để đối chiếu, để ở thư mục tạm, không đưa vào `docs/prototype/`. Tắt tiến trình khi xong.
-- Không chạy được: đối chiếu từ code và nói rõ "chưa đối chiếu với sản phẩm đang chạy" kèm lý do.
+## Comparing with the running product (when runnable)
+Goal: the restored UI, screen relationships and click events match the real product. This produces large outputs (screenshots, DOM); if the environment has subagents, delegate to one and receive only the match/mismatch table.
+- Take the run command from README, CLAUDE.md, package.json, launchSettings, docker-compose; only existing dev/local commands. State the command before running; ask first if dependencies must be installed or config is missing.
+- Local/dev only, no production or real secrets. Never trigger write/delete/send/payment actions on real data: read the handler code instead.
+- For each screen compare layout, style (computed style when needed), states and the result of each click between the product and `project/<màn>.dc.html`. On mismatch, fix the `_gen/` source and rebuild, at most 2 rounds; remaining mismatches go into the summary.
+- Screenshots and data seen while running are for comparison only, kept in a temp folder, never in `docs/prototype/`. Stop processes when done.
+- Not runnable: compare from code and state "chưa đối chiếu với sản phẩm đang chạy" with the reason.
 
-## Kết thúc
-Mặc định dừng ở local; `--publish` thì theo publish.md. Màn đăng nhập/thanh toán hoặc mang thương hiệu thật: khi publish dùng thương hiệu hư cấu hoặc giữ ở local. Tóm tắt: màn đã khôi phục (và màn kéo theo), luồng đã nối, kết quả đối chiếu (đã chạy hay chưa, số mục khớp/lệch), phần đơn giản hóa.
+## Finish
+Stop locally by default; with `--publish` follow publish.md. Login/payment screens or real-brand screens: use a fictional brand when publishing, or keep them local. Summary: screens restored (and pulled-in screens), flows connected, comparison results (run or not, number matched/mismatched), simplifications.

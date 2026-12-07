@@ -8,9 +8,9 @@ Giao diện tạo ra **sạch**: không có chữ mô tả tính năng trên UI,
 | Mục | Nội dung |
 |---|---|
 | Tên skill | `nqdev-design-to-artifact` |
-| Version | 3.5.2 |
+| Version | 3.7.0 |
 | Tác giả | QuyIT Platform |
-| Tạo / cập nhật | 2026-10-21 / 2026-12-02 |
+| Tạo / cập nhật | 2026-10-21 / 2026-12-07 |
 | Kích hoạt | Chỉ khi user gọi (`disable-model-invocation: true`) |
 
 ## Cấu trúc skill (nạp tăng dần)

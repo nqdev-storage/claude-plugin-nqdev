@@ -1,37 +1,37 @@
-# Màn System Design (bắt buộc)
+# System Design screen (mandatory)
 
-Nạp khi khởi tạo bộ prototype, khi bộ chưa có màn `system-design`, khi đổi theme hoặc token, và khi bàn giao.
+Load when initializing a prototype set, when the set has no `system-design` screen, when changing theme or tokens, and at handover.
 
-Mỗi bộ prototype **bắt buộc** có một màn độc lập **System Design** (slug `system-design`, nguồn `_gen/frag/system-design.html`, khai báo trong `canvas.json` như mọi màn). Đây là tài liệu tham chiếu quy chuẩn UI, nơi kiểm thử component và bàn giao kỹ thuật.
+Every prototype set **must** have a standalone **System Design** screen (slug `system-design`, source `_gen/frag/system-design.html`, declared in `canvas.json` like any screen). It is the UI standards reference, the component test bench and the technical handover document.
 
-## Nguồn sự thật
+## Source of truth
 
-- **Token và class component nằm trong `_gen/frame.html`** (biến CSS ở `:root`, dark mode, class `.t-*`, `.btn*`, `.input`, `.badge`, `.alert`, `.table`, `.skeleton`...). Mọi màn dùng khung chung dùng lại chúng.
-- Màn System Design **chỉ hiển thị lại** các token và class đó: mã hex, thông số chữ và giá trị token được đọc bằng `getComputedStyle`, nên không ghi hex cứng trong màn. Đổi token chỉ sửa `frame.html` rồi dựng lại.
-- Màn dùng nguồn `orig/` (bố cục riêng, không qua khung) thì phải dùng cùng tên biến token; kiểm bằng `lint_theme.py`.
+- **Tokens and component classes live in `_gen/frame.html`** (CSS variables in `:root`, dark mode, classes `.t-*`, `.btn*`, `.input`, `.badge`, `.alert`, `.table`, `.skeleton`...). Every screen using the shared frame reuses them.
+- The System Design screen **only displays** those tokens and classes: hex codes, type metrics and token values are read via `getComputedStyle`, so no hard-coded hex on the screen. Changing a token means editing `frame.html` and rebuilding.
+- Screens using `orig/` sources (own layout, no frame) must use the same token variable names; check with `lint_theme.py`.
 
-## Nội dung bắt buộc (8 khối)
+## Required content (8 blocks)
 
-1. **Màu và design token**: Brand (Primary, Secondary, Accent, mỗi màu có default, hover, active, nền nhạt); Neutrals (nền trang, surface, border, text primary, text secondary, muted); Semantic (success, warning, danger, info và nền nhạt); Elevation (`shadow-sm/md/lg/xl`); Border radius (`none, sm, md, lg, xl, full`).
-2. **Typography**: font family; Display, H1–H6, Subtitle, Body Large/Regular/Small, Caption, Overline, mỗi cấp hiện văn bản mẫu kèm `font-size / line-height / font-weight`.
-3. **Form controls**: Buttons (Primary, Secondary, Outline, Ghost, Link, Danger; sm, md, lg; Default, Hover, Active, Focus ring, Disabled, Loading có spinner); Inputs (text, textarea, select, search; Default, Hover, Focus, Disabled, Error kèm thông báo lỗi); Input kèm nút (i) và tooltip (hover/focus/chạm, Esc đóng, vẫn thấy khi thẻ tùy chọn gập); Checkbox, Radio, Toggle (checked, unchecked, indeterminate, disabled).
-4. **Icons và avatars**: icon cốt lõi và cỡ 16/20/24/32px; avatar XS 24, SM 32, MD 40, LG 48, XL 64, dạng tròn, bo góc, có chấm trạng thái online/offline/busy.
-5. **Component cơ bản**: badge/tag (solid, soft, outline, xóa được); alert (success, warning, error, info) và toast; tabs (underline, pill), breadcrumb, phân trang; modal, tooltip, dropdown menu; bảng (header, dòng kẻ sọc, hover, badge trạng thái, nút thao tác dạng icon).
-6. **Trạng thái giao diện**: skeleton (text, avatar, card, dòng bảng); empty state (icon, tiêu đề, mô tả, nút chính); lỗi kết nối.
-7. **Layout, spacing, motion**: spacing 4/8/12/16/24/32/48/64; breakpoint sm 640, md 768, lg 1024, xl 1280 và container; chiều cao điều khiển; thời gian fast 150, base 250, slow 350ms và easing.
-8. **Quy định chung**: ngôn ngữ, định dạng ngày/số/tiền, icon, tương tác, thao tác nguy hiểm, trạng thái dữ liệu, tiếp cận, dữ liệu mẫu.
+1. **Color and design tokens**: Brand (Primary, Secondary, Accent, each with default, hover, active, light background); Neutrals (page background, surface, border, text primary, text secondary, muted); Semantic (success, warning, danger, info and light backgrounds); Elevation (`shadow-sm/md/lg/xl`); Border radius (`none, sm, md, lg, xl, full`).
+2. **Typography**: font family; Display, H1–H6, Subtitle, Body Large/Regular/Small, Caption, Overline, each with sample text and `font-size / line-height / font-weight`.
+3. **Form controls**: Buttons (Primary, Secondary, Outline, Ghost, Link, Danger; sm, md, lg; Default, Hover, Active, Focus ring, Disabled, Loading with spinner); Inputs (text, textarea, select, search; Default, Hover, Focus, Disabled, Error with message); Input with (i) button and tooltip (hover/focus/touch, Esc closes, still visible when the options card is collapsed); Checkbox, Radio, Toggle (checked, unchecked, indeterminate, disabled).
+4. **Icons and avatars**: core icons at 16/20/24/32px; avatars XS 24, SM 32, MD 40, LG 48, XL 64, round and rounded-square, with online/offline/busy status dots.
+5. **Base components**: badge/tag (solid, soft, outline, removable); alert (success, warning, error, info) and toast; tabs (underline, pill), breadcrumb, pagination; modal, tooltip, dropdown menu; table (header, striped rows, hover, status badges, icon action buttons).
+6. **UI states**: skeleton (text, avatar, card, table row); empty state (icon, title, description, primary button); connection error.
+7. **Layout, spacing, motion**: spacing 4/8/12/16/24/32/48/64; breakpoints sm 640, md 768, lg 1024, xl 1280 and container; control heights; durations fast 150, base 250, slow 350ms and easing.
+8. **General rules**: language, date/number/currency formats, icons, interaction, dangerous actions, data states, accessibility, sample data.
 
-Bộ mẫu `templates/_gen/frag/system-design.html` đã có đủ 8 khối với giá trị trung tính; thay token trong `frame.html` theo theme hoặc sản phẩm, không bỏ khối nào. Khối không áp dụng cho sản phẩm (ví dụ không có avatar) vẫn giữ và ghi "không dùng" trong comment, không xóa.
+The sample `templates/_gen/frag/system-design.html` already has all 8 blocks with neutral values; replace the tokens in `frame.html` per theme or product, never drop a block. Blocks not applicable to the product (e.g. no avatars) stay, marked "không dùng" in a comment, never deleted.
 
-## Tương tác
+## Interaction
 
-Màn phải bấm được như component thật: hộp thoại, thông báo, xác nhận xóa, nút thao tác trong bảng có hành vi trong `actions.py` (khóa `"system-design"`); tab, phân trang, menu, xóa tag, nút loading chạy bằng script trong nguồn; nút chỉ minh họa trạng thái dùng `data-proto="skip"`. Project có `actions.py` riêng (bộ mẫu không được chép đè) thì thêm khóa `"system-design"` vào đó.
+The screen must be clickable like real components: dialogs, toasts, delete confirmation, table action buttons have behavior in `actions.py` (key `"system-design"`); tabs, pagination, menus, tag removal, loading buttons run via script in the source; state-illustration-only buttons use `data-proto="skip"`. If the project has its own `actions.py` (the sample must not be copied over it), add the `"system-design"` key there.
 
-## Quy tắc
+## Rules
 
-1. **Khởi tạo bộ** (hoặc bộ chưa có màn này): dựng `system-design` **trước** các màn khác, điền token thật của theme/khung đang dùng, khai báo trong `canvas.json`.
-2. **Bộ cũ có màn `blank`** (tên cũ trước 3.1.0): hỏi user có gộp sang `system-design` không. Đồng ý thì chuyển nội dung `blank` (quy định chung, token) vào `system-design`, đổi mục trong `canvas.json`, xóa `blank` khỏi nguồn; không đồng ý thì giữ `blank` và vẫn tạo `system-design`. Chạy tự động thì tạo `system-design`, giữ `blank`, báo lại.
-3. **Đồng bộ tài liệu cho dev**: `docs/specs/ui-ux.md` (tạo thư mục nếu chưa có) có cùng nội dung dạng Markdown, kèm bảng token với giá trị thật. Bộ có màn ghi `<!--traces: ...-->` thì thêm mục `## Truy vết màn ↔ UC/AC`: bảng `Màn | File đầu ra | UC | AC`, mỗi màn một dòng, dựng lại từ dòng `traces` của mọi nguồn mỗi khi thêm, đổi hay bỏ màn. Thêm một dòng link tới file đó vào `CLAUDE.md` của project. `CLAUDE.md` chưa có thì hỏi trước khi tạo; đã có thì chỉ **thêm** dòng link.
-4. **Đổi theme hay token thì cập nhật cả ba nơi** trong cùng lượt: `frame.html` (token), màn `system-design` (nếu thêm/bớt token), `docs/specs/ui-ux.md`. Token xấp xỉ thì ghi "xấp xỉ" ở comment màn và trong tài liệu.
-5. Màn là tài liệu thiết kế, không thuộc sản phẩm của client: chữ giải thích được phép (`check.py` bỏ qua màn này khi quét UI sạch). Khi `--publish` mà user không muốn khách thấy thì hỏi một câu có đưa màn lên canvas không.
-6. Kiểm tra trước khi giao: responsive tới 375px không tràn ngang, dark mode đổi đúng token, mọi tương tác ở trên chạy được.
+1. **New set** (or set without this screen): build `system-design` **before** other screens, fill in the real tokens of the theme/frame in use, declare it in `canvas.json`.
+2. **Old set with a `blank` screen** (the name before 3.1.0): ask whether to merge it into `system-design`. If yes, move `blank`'s content (general rules, tokens) into `system-design`, update the `canvas.json` entry, remove `blank` from sources; if no, keep `blank` and still create `system-design`. In automated runs, create `system-design`, keep `blank`, report it.
+3. **Sync dev documentation**: `docs/specs/ui-ux.md` (create the folder if missing) has the same content in Markdown, plus a token table with real values. If screens carry `<!--traces: ...-->`, add a `## Truy vết màn ↔ UC/AC` section: table `Màn | File đầu ra | UC | AC`, one row per screen, rebuilt from every source's `traces` line whenever screens are added, changed or removed. Add one line linking that file into the project's `CLAUDE.md`. If `CLAUDE.md` does not exist, ask before creating it; if it exists, only **add** the link line. Write the document in the project's documentation language (default Vietnamese).
+4. **Theme or token changes update all three places** in the same turn: `frame.html` (tokens), the `system-design` screen (if tokens are added/removed), `docs/specs/ui-ux.md`. Approximate tokens are marked "xấp xỉ" in the screen comment and in the document.
+5. The screen is a design document, not part of the client's product: explanatory text is allowed (`check.py` skips this screen in the clean-UI scan). With `--publish`, if the user does not want clients to see it, ask once whether to put it on the canvas.
+6. Check before delivery: responsive down to 375px without horizontal overflow, dark mode switches tokens correctly, every interaction above works.

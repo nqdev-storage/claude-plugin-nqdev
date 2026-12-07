@@ -1,12 +1,12 @@
-# Ví dụ tham khảo — file plan mẫu
+# Reference examples — sample plan files
 
-Hai ví dụ hư cấu, không thuộc project cụ thể nào, minh hoạ đúng template trong `SKILL.md`: một plan **Pre** đang làm dở và một nhật ký **Post**. Dùng để hình dung mức chi tiết, không copy máy móc.
+Two fictional examples, not from any real project, illustrating the templates in `SKILL.md`: a **Pre** plan in progress and a **Post** log. Use them to gauge the level of detail; do not copy mechanically. The example bodies are Vietnamese output.
 
-Tên file đặt tại `plans/<stt>-<YYYY-MM-DD>-<slug>.md` của repo đang làm việc; `stt` = số lớn nhất đang có trong `plans/` cộng 1. Hai ví dụ dưới tương ứng `plans/012-2026-01-20-login-rate-limit.md` và `plans/007-2026-01-15-deploy-scripts-refactor.md`.
+File names live at `plans/<stt>-<YYYY-MM-DD>-<slug>.md` of the working repo; `stt` = highest existing number in `plans/` plus 1. The two examples correspond to `plans/012-2026-01-20-login-rate-limit.md` and `plans/007-2026-01-15-deploy-scripts-refactor.md`.
 
 ---
 
-## Ví dụ 1 — Pre (kế hoạch, đang làm)
+## Example 1 — Pre (plan, in progress)
 
 ```markdown
 ---
@@ -84,7 +84,7 @@ Log tuần trước có nhiều đợt thử mật khẩu hàng loạt vào `POS
 - 2026-01-21: bỏ bước 5 (log khi chặn) — middleware lỗi đã ghi log `429`, thêm nữa là trùng.
 ```
 
-File giao việc tương ứng, `.claude/assign-tasks/012-2026-01-20-login-rate-limit.jsonl` (không commit):
+Matching assignment file, `.claude/assign-tasks/012-2026-01-20-login-rate-limit.jsonl` (not committed):
 
 ```json
 {"plan":"plans/012-2026-01-20-login-rate-limit.md","step":0,"agent":"main","batch":1,"depends_on":[],"status":"done","started_at":"2026-01-20 08:15","ended_at":"2026-01-20 09:00"}
@@ -98,7 +98,7 @@ File giao việc tương ứng, `.claude/assign-tasks/012-2026-01-20-login-rate-
 
 ---
 
-## Ví dụ 2 — Post (nhật ký sau khi làm)
+## Example 2 — Post (log after the work)
 
 ```markdown
 ---
@@ -164,30 +164,30 @@ Hai script deploy được copy từ nhau rồi sửa tay nên lệch nhau: stag
 
 ---
 
-## Vì sao hai ví dụ "đúng chuẩn"
+## Why both examples are "by the book"
 
-**Chung**
-- Frontmatter đủ mọi trường; trường chưa có giá trị để trống, không xoá. Cả hai `status: in_progress` nên `completed_date` trống.
-- Delta ghi phút thô; chỉ hàng Tổng được đổi ra giờ và làm tròn 0.25, và số đó bằng `time_spent_hours`. MD tính từ số giờ đã làm tròn (÷ 8, làm tròn 0.125 gần nhất, đúng nửa bước thì lên), ghi cả ở frontmatter lẫn hàng Tổng. Khoảng nghỉ giữa các mốc (nghỉ trưa, chờ review) không được tính.
-- Mục **(Tùy chọn)** không có nội dung thì bỏ hẳn (ví dụ 1 bỏ mục 6, ví dụ 2 bỏ mục 6–7).
+**Common**
+- The frontmatter has every field; fields without values stay empty, never deleted. Both are `status: in_progress`, so `completed_date` is empty.
+- Delta holds raw minutes; only the Tổng row is converted to hours and rounded to 0.25, and that number equals `time_spent_hours`. MD comes from the rounded hours (÷ 8, rounded to the nearest 0.125, exact halves up), written both in the frontmatter and the Tổng row. Gaps between timestamps (lunch, waiting for review) are not counted.
+- **(Tùy chọn)** sections without content are dropped (example 1 drops section 6, example 2 drops sections 6–7).
 
-**Ví dụ 1 (Pre)**
-- H1 `# Kế hoạch:`; `estimated_hours: 6` làm tròn 0.5, là tổng end-to-end theo mô hình AI làm, DEV review; hàng Tổng ghi "Ước lượng: 6h (0.75 MD)". `time_spent_md: 0.375` vì 3.25 ÷ 8 = 0.406, gần 0.375 hơn 0.5.
-- Dòng 0 mở đầu bằng mốc ghi từ đầu phiên (08:15), kết thúc lúc plan được duyệt (09:00, trùng lúc bắt đầu bước 1). Dòng 6 (bàn giao) đứng cuối, chưa làm.
-- Ước lượng 6h là end-to-end, gồm cả phân tích và bàn giao.
-- Mục 2 tách rõ phương án đã loại và **quyết định đã chốt với người dùng**, để phiên sau không đề xuất lại việc khoá tài khoản.
-- Bảng Tiến độ dùng đủ 4 trạng thái; bước `bỏ` có lý do, có dòng tương ứng trong Nhật ký thay đổi plan, và 30 phút đã làm vẫn tính vào Tổng.
-- **Plan lớn:** chỉ có 5 bước và ước lượng 6h (chưa tới ngưỡng 10 bước, 40h), nhưng lô 2 chạy song song 3 bước (điều kiện 3), nên khi duyệt đã chốt `assign_tasks: true`. Plan nhỏ hơn, VD 3 bước, ước lượng 2h, các bước nối tiếp nhau, thì `assign_tasks: false`: không có bảng Giao việc, không có `.jsonl`, làm thẳng theo bảng Tiến độ.
-- **Giao OpenCode** (`assign_opencode: true`, chốt lúc duyệt): chỉ bước 3 thoả cả bốn điều kiện bước đơn giản (2 file, theo mẫu config có sẵn, không cần thiết kế, không đụng bảo mật/DB/kiến trúc/API), nên Assign là `opencode` và lý do ghi ở Ghi chú. Bước 1, 2 đụng luồng đăng nhập (bảo mật) nên giữ `claude`; bước 0 và bước bàn giao luôn `claude`. Cột Agent của bảng Giao việc và `agent` trong `.jsonl` cũng là `opencode`; agent điều phối in lệnh `opencode run` để người dùng chạy tay. Bước 4 giao subagent `qa` nhưng Assign vẫn là `claude`, vì `qa` là subagent của agent chính.
-- Bảng Giao việc là nguồn của file `.jsonl`: mỗi `#` một dòng, cùng agent, lô, phụ thuộc. Lô 2 có 3 bước (tối đa cho phép) và các bước này sửa các file khác nhau. Bước 4 (test) ở lô 3 vì phụ thuộc bước 2 và 3.
-- Bước 0 trong `.jsonl` đã `done` từ lúc sinh file; bước 6 (bàn giao) ở lô cuối, phụ thuộc mọi bước, và không được giao cho agent: nó được ghi khi người dùng commit, push, tạo MR.
-- `.jsonl` khớp bảng Tiến độ: bước 3 làm 2 lần nên chỉ có một dòng `doing`, `started_at` là mốc của lần đầu, `ended_at` là `null` vì lần thứ hai chưa xong. Bước 5 `bỏ` thành `skipped`, vẫn giữ mốc thời gian.
-- Bước 3 làm qua 2 lần: dòng thứ hai cùng `#`, cột Bước ghi "(tiếp)". Dòng đang làm chưa có mốc kết thúc nên chưa có Delta; thời gian chờ DEV từ 09:30 đến 14:00 không được tính.
+**Example 1 (Pre)**
+- H1 `# Kế hoạch:`; `estimated_hours: 6` rounded to 0.5, the end-to-end total under the AI-works, DEV-reviews model; the Tổng row says "Ước lượng: 6h (0.75 MD)". `time_spent_md: 0.375` because 3.25 ÷ 8 = 0.406, closer to 0.375 than 0.5.
+- Row 0 starts at the timestamp recorded at session start (08:15) and ends when the plan was approved (09:00, same as step 1's start). Row 6 (handover) is last, not done yet.
+- The 6h estimate is end-to-end, including analysis and handover.
+- Section 2 separates rejected options from **decisions agreed with the user**, so a later session does not propose account locking again.
+- The Tiến độ table uses all 4 statuses; the `bỏ` step has a reason and a matching line in Nhật ký thay đổi plan, and its 30 minutes still count in Tổng.
+- **Large plan:** only 5 steps and a 6h estimate (below the 10-step, 40h thresholds), but batch 2 runs 3 steps in parallel (condition 3), so `assign_tasks: true` was decided at approval. A smaller plan, e.g. 3 sequential steps with a 2h estimate, gets `assign_tasks: false`: no Giao việc table, no `.jsonl`, work straight from the Tiến độ table.
+- **OpenCode assignment** (`assign_opencode: true`, decided at approval): only step 3 meets all four simple-step conditions (2 files, follows an existing config pattern, no design needed, no security/DB/architecture/API), so its Assign is `opencode` with the reason in Ghi chú. Steps 1 and 2 touch the login flow (security), so they stay `claude`; step 0 and the handover step are always `claude`. The Giao việc Agent column and the `.jsonl` `agent` are also `opencode`; the orchestrator prints an `opencode run` command for the user to run by hand. Step 4 goes to the `qa` subagent but Assign stays `claude`, because `qa` is a subagent of the main agent.
+- The Giao việc table is the source of the `.jsonl`: one row per `#`, same agent, batch, dependencies. Batch 2 has 3 steps (the maximum) editing different files. Step 4 (test) is in batch 3 because it depends on steps 2 and 3.
+- Step 0 in the `.jsonl` is already `done` when the file is generated; step 6 (handover) is in the last batch, depends on every step, and is never assigned to an agent: it is recorded when the user commits, pushes, creates the MR.
+- The `.jsonl` matches the Tiến độ table: step 3 was worked twice, so it has a single `doing` row, `started_at` from the first session, `ended_at` `null` because the second session is not finished. Step 5 `bỏ` becomes `skipped`, timestamps kept.
+- Step 3 spans 2 sessions: the second row has the same `#`, Bước says "(tiếp)". The in-progress row has no end timestamp, so no Delta yet; DEV waiting time from 09:30 to 14:00 is not counted.
 
-**Ví dụ 2 (Post)**
-- Cột Assign đều `claude` vì agent chính làm hết. `assign_tasks` và `assign_opencode` để trống: nhật ký Post ghi lại việc đã làm, không dùng file giao việc.
-- H1 `# Nhật ký:`; `estimated_hours` và `estimated_md` trống vì việc đã làm xong mới ghi.
-- Dòng 0 không có mốc thật: người dùng cho "50 phút từ 08:20", mốc kết thúc suy ra 09:10 chồng bước 1 (09:00) nên cắt tại 09:00, Delta còn 40, ghi chú rõ. Không còn mốc chồng nhau.
-- Jira log 4h, plan giữ số thật 3.75h; phần chênh ghi ở hàng Tổng.
-- Mục 2 nêu cả "làm gì" lẫn "tại sao", kể cả lý do **giữ nguyên** bước seed dữ liệu.
-- Mục 3 có link tương đối tới từng file, file mới đánh dấu **Mới**; mục 4 nói rõ phần chưa làm; mục 5 chỉ gồm việc cố ý để sau.
+**Example 2 (Post)**
+- Assign is `claude` everywhere because the main agent did everything. `assign_tasks` and `assign_opencode` are empty: a Post log records finished work and uses no assignment file.
+- H1 `# Nhật ký:`; `estimated_hours` and `estimated_md` are empty because the log was written after the work.
+- Row 0 has no real timestamps: the user said "50 phút từ 08:20"; the inferred end 09:10 overlaps step 1 (09:00), so it is cut at 09:00, Delta becomes 40, noted clearly. No overlapping timestamps remain.
+- Jira logged 4h; the plan keeps the real 3.75h; the difference is noted in the Tổng row.
+- Section 2 states both "what" and "why", including the reason for **keeping** the data seed step.
+- Section 3 links each file relatively, new files marked **Mới**; section 4 states what is not done; section 5 lists only deliberately deferred work.

@@ -1,48 +1,50 @@
 ---
-description: Cập nhật trạng thái Jira theo công việc đã làm (chuyển trạng thái task, comment kết quả, tạo task cho việc chưa có task). Cần JIRA_BASE_URL, JIRA_EMAIL, JIRA_API_TOKEN
+description: Updates Jira from the work done (transition tasks, comment results, create tasks for untracked work). Needs JIRA_BASE_URL, JIRA_EMAIL, JIRA_API_TOKEN
 argument-hint: "[EPIC-KEY hoặc KEY,KEY | trống = suy ra từ plans/ và git log]"
 allowed-tools: Bash(curl:*), Bash(git:*), Bash(date:*), Bash(python3:*), Bash(printenv:*), Read, Grep
 model: haiku
 ---
 
-# Cập nhật trạng thái Jira
+# Update Jira status
 
-Đầu vào (có thể trống): `$ARGUMENTS`
+Input (may be empty): `$ARGUMENTS`
 
-## Quy tắc an toàn
-- Dùng biến môi trường `JIRA_BASE_URL`, `JIRA_EMAIL`, `JIRA_API_TOKEN`. Kiểm tra trước lần gọi API đầu tiên bằng `printenv JIRA_BASE_URL JIRA_EMAIL` và `printenv JIRA_API_TOKEN > /dev/null` (chỉ xem mã thoát, không in token). Thiếu biến nào thì dừng và nói rõ biến thiếu. **Không in, không ghi token ra chat hay file, không hỏi token qua chat.**
-- Chỉ chuyển trạng thái khi có **bằng chứng** (commit, test đạt, người dùng xác nhận). Không có bằng chứng thì chỉ comment hoặc để nguyên.
-- Việc cần người dùng làm (publish, chạy thử ở máy khác) không tự chuyển Done.
-- Tạo issue, chuyển trạng thái, comment, tạo version là thao tác ghi lên hệ thống ngoài: **luôn** trình bảng thay đổi dự kiến (Bước 2b) và chờ người dùng xác nhận rõ trước khi ghi, dù chỉ 1 issue. Chỉ làm các dòng được duyệt.
+## Safety rules
+- Use env vars `JIRA_BASE_URL`, `JIRA_EMAIL`, `JIRA_API_TOKEN`. Check before the first API call with `printenv JIRA_BASE_URL JIRA_EMAIL` and `printenv JIRA_API_TOKEN > /dev/null` (exit code only, never print the token). If any is missing, stop and name it. **Never print or write the token to chat or files, never ask for the token in chat.**
+- Transition only with **evidence** (commit, passing tests, user confirmation). Without evidence, only comment or leave as is.
+- Work the user must do (publish, test on another machine) is never moved to Done automatically.
+- Creating issues, transitioning, commenting and creating versions write to an external system: **always** present the planned change table (Step 2b) and wait for explicit user confirmation before writing, even for 1 issue. Do only the approved rows.
 
-## Bước 1. Xác định phạm vi
-1. `$ARGUMENTS` có `KEY` thì dùng; có `EPIC-KEY` thì lấy các issue con. Trống thì tìm mã dạng `[A-Z]+-\d+` trong `plans/*.md` và `git log -30 --format=%s%n%b`, đề xuất epic xuất hiện nhiều nhất kèm bằng chứng, và **hỏi người dùng xác nhận epic** trước khi đi tiếp.
-2. Lấy danh sách (API v3, endpoint `search/jql`, không dùng `/search` cũ đã bị gỡ):
+## Step 1. Determine scope
+1. `$ARGUMENTS` has a `KEY`: use it; an `EPIC-KEY`: take its child issues. Empty: find `[A-Z]+-\d+` keys in `plans/*.md` and `git log -30 --format=%s%n%b`, propose the most frequent epic with evidence, and **ask the user to confirm the epic** before going on.
+2. Fetch the list (API v3, endpoint `search/jql`, not the removed old `/search`):
 ```bash
 curl -s -u "$JIRA_EMAIL:$JIRA_API_TOKEN" -G "$JIRA_BASE_URL/rest/api/3/search/jql" \
   --data-urlencode 'jql=parent = EPIC OR key = EPIC ORDER BY key' --data-urlencode 'fields=summary,status,issuetype' --data-urlencode 'maxResults=50'
 ```
 
-## Bước 2. Đối chiếu công việc với issue
-- Gom việc đã làm từ `git log` (từ lần cập nhật Jira trước, hoặc 20 commit gần nhất), từ mục "Cập nhật" mới nhất trong `plans/`, và từ nội dung phiên làm việc.
-- Ghép từng việc với issue; việc **chưa có issue** thì đề xuất tạo mới (Bước 4).
-- Với mỗi issue ghi: trạng thái hiện tại, trạng thái nên có, bằng chứng, việc còn lại.
+## Step 2. Match work to issues
+- Collect work done from `git log` (since the last Jira update, or the last 20 commits), the latest "Cập nhật" section in `plans/`, and the session.
+- Match each item to an issue; items **without an issue** get a proposal to create one (Step 4).
+- Per issue record: current status, target status, evidence, remaining work.
 
-## Bước 2b. Xin duyệt trước khi ghi
-Trình bảng `Key (hoặc "mới") | Việc | Thay đổi dự kiến (tạo / chuyển A -> B / comment / tạo version) | Bằng chứng`, rồi dừng chờ người dùng duyệt. Người dùng bỏ dòng nào thì không làm dòng đó. Không có câu trả lời rõ thì không ghi gì.
+## Step 2b. Ask before writing
+Present a table `Key (hoặc "mới") | Việc | Thay đổi dự kiến (tạo / chuyển A -> B / comment / tạo version) | Bằng chứng`, then stop for user approval. Rows the user drops are not done. Without a clear answer, write nothing.
 
-## Bước 3. Chuyển trạng thái và comment
-- Lấy id transition thật của issue (id khác nhau giữa project, không đoán):
+## Step 3. Transition and comment
+- Get the issue's real transition id (ids differ per project, never guess):
 ```bash
 curl -s -u "$JIRA_EMAIL:$JIRA_API_TOKEN" "$JIRA_BASE_URL/rest/api/3/issue/KEY/transitions"
 curl -s -u "$JIRA_EMAIL:$JIRA_API_TOKEN" -H 'Content-Type: application/json' -X POST -d '{"transition":{"id":"<ID>"}}' "$JIRA_BASE_URL/rest/api/3/issue/KEY/transitions"
 ```
-- Comment dùng ADF (API v3 không nhận chuỗi thô): `{"body":{"type":"doc","version":1,"content":[{"type":"paragraph","content":[{"type":"text","text":"..."}]}]}}`, POST tới `/rest/api/3/issue/KEY/comment`.
-- Nội dung comment: đã làm gì, mã commit ngắn, kết quả kiểm thử, **việc còn lại và hạn chế**, không dán dữ liệu thật hay secret. Kiểm tra mã HTTP (201/204); lỗi thì báo, không coi là thành công.
-- Viết body bằng `python3` + `urllib` hoặc `curl --data @-` để tránh lỗi nháy/dấu ngoặc khi nội dung có tiếng Việt.
+- Comments use ADF (API v3 rejects raw strings): `{"body":{"type":"doc","version":1,"content":[{"type":"paragraph","content":[{"type":"text","text":"..."}]}]}}`, POST to `/rest/api/3/issue/KEY/comment`.
+- Comment content (in Vietnamese): what was done, short commit hash, test results, **remaining work and limitations**; no real data or secrets. Check the HTTP code (201/204); on error report it, never treat as success.
+- Build the body with `python3` + `urllib` or `curl --data @-` to avoid quoting issues with Vietnamese text.
 
-## Bước 4. Tạo issue cho việc chưa có
-Chỉ tạo các issue đã được duyệt ở Bước 2b. Theo quy ước của command `/nqdev:tracker-jira-nqdev` (mục `create`): loại `Task`, gắn Epic (project company-managed dùng field "Epic Link", tra id bằng `GET /rest/api/3/field`; team-managed dùng `parent`), **Sprint đang Active** (agile API `board/<id>/sprint?state=active`, field "Sprint" nhận id số) và fixVersion `Tháng MM/YYYY` của tháng hiện tại (`date +"Tháng %m/%Y"`; có bản không đệm số 0 thì dùng bản đó, đừng tạo trùng; chưa có version nào khớp thì hỏi người dùng trước khi tạo). Mô tả bằng ADF, ghi commit/plan liên quan. Chỉ chuyển Done khi có bằng chứng và dòng đó đã được duyệt.
+## Step 4. Create issues for untracked work
+Create only issues approved in Step 2b. Follow the conventions of `/nqdev:tracker-jira-nqdev` (`create` section): type `Task`, link the Epic (company-managed projects use the "Epic Link" field, id via `GET /rest/api/3/field`; team-managed use `parent`), the **active Sprint** (agile API `board/<id>/sprint?state=active`, the "Sprint" field takes a numeric id) and fixVersion `Tháng MM/YYYY` of the current month (`date +"Tháng %m/%Y"`; if an unpadded version exists use it, never create a duplicate; if no version matches, ask the user before creating). Description in ADF, citing related commits/plans. Move to Done only with evidence and an approved row.
 
-## Bước 5. Báo cáo
-Bảng `Key | Tóm tắt | Trạng thái cũ -> mới | Ghi chú`. Cuối cùng nêu: issue còn mở và vì sao (cần người dùng làm gì), epic nên đóng khi nào. Nếu có issue không đổi vì thiếu bằng chứng thì nói rõ.
+## Step 5. Report
+Table `Key | Tóm tắt | Trạng thái cũ -> mới | Ghi chú`. Finally state: issues still open and why (what the user must do), when the epic should close. Say clearly if any issue was unchanged for lack of evidence.
+
+Write all user-facing output in Vietnamese; keep technical terms in English.

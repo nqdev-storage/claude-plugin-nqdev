@@ -1,57 +1,57 @@
-# Publish, gỡ canvas và theo dõi phiên bản
+# Publishing, removing the canvas and version tracking
 
-Nạp khi có `--publish`, `--unpublish`, hoặc `--update`.
+Load with `--publish`, `--unpublish` or `--update`.
 
-## Dừng ở local (mặc định) hoặc publish (chỉ khi có `--publish`)
+## Stop locally (default) or publish (only with `--publish`)
 
-**Không có `--publish`:** kết thúc ở đây, **không gọi `Artifact`**. Đưa đường dẫn `project/<màn>.dc.html`, tóm tắt 1–2 câu, nhắc chỉnh tiếp hoặc chạy lại với `--publish`. Yêu cầu chỉnh thì quay lại sửa nguồn.
+**Without `--publish`:** stop here, **never call `Artifact`**. Give the `project/<màn>.dc.html` paths, a 1–2 sentence summary, and remind the user to keep editing or rerun with `--publish`. Edit requests go back to the source.
 
-**Có `--publish`** (là sự đồng ý của user, không hỏi lại). Màn phải đã dựng và qua kiểm tra (`check.py`, hoặc `interact.py --all --strict` sạch). Không có brief và không `--revert-design` thì publish những gì đã dựng sẵn; chưa có màn nào thì báo và gợi ý tạo trước.
+**With `--publish`** (that is the user's consent; do not ask again). Screens must be built and checked (`check.py`, or a clean `interact.py --all --strict`). Without a brief and without `--revert-design`, publish what is already built; if no screens exist, say so and suggest creating them first.
 
-1. **Xác định canvas đích:** `--update=<url>` → `url` đã lưu trong `.artifact.json` → chưa có.
-2. **Chưa có canvas (lần đầu):** gọi `Artifact` với `action: "quickstart"`, `intent: "design"`; chọn loại **Design** trong danh sách (`list`, `scope: "types"`); tạo bằng `type_url` + `title` (tên project) + `auto_open: "after_first_write"`; đọc hướng dẫn trả về (định dạng `.dc.html`, schema `canvas.json`, design system) và chỉnh nguồn/khung/`canvas.json` cho khớp nếu cần, dựng lại; rồi publish vào `url` vừa tạo với `file_path` = `<gốc>/project/canvas.json`, `root` = `<gốc>`, `files` = **tất cả** `project/*.dc.html`. Ghi `url` vào `.artifact.json`. Session không liệt kê loại Design thì nói rõ, dừng ở local và hỏi user có muốn một trang HTML tổng hợp các màn để publish như artifact thường không.
-3. **Đã có canvas (cập nhật từng phần):** nếu cuộc hội thoại này chưa đọc hay publish artifact đó thì `read` nó trước (công cụ bắt buộc). Lấy danh sách màn đã đổi bằng `python3 docs/prototype/_gen/interact.py --changed` (bộ dựng của project không có `--changed` thì so băm với `published` trong `.artifact.json`, hoặc dùng `git status` trên `project/`). Publish với:
+1. **Pick the target canvas:** `--update=<url>` → `url` saved in `.artifact.json` → none.
+2. **No canvas yet (first time):** call `Artifact` with `action: "quickstart"`, `intent: "design"`; pick the **Design** type from the list (`list`, `scope: "types"`); create it with `type_url` + `title` (project name) + `auto_open: "after_first_write"`; read the returned guide (`.dc.html` format, `canvas.json` schema, design system) and adjust sources/frame/`canvas.json` to match if needed, rebuild; then publish to the new `url` with `file_path` = `<gốc>/project/canvas.json`, `root` = `<gốc>`, `files` = **all** `project/*.dc.html`. Write `url` into `.artifact.json`. If the session does not list a Design type, say so, stop locally and ask whether the user wants a single HTML page combining the screens to publish as a regular artifact.
+3. **Canvas exists (incremental update):** if this conversation has not read or published that artifact yet, `read` it first (mandatory by the tool). Get the changed screens with `python3 docs/prototype/_gen/interact.py --changed` (if the project's builder has no `--changed`, compare hashes with `published` in `.artifact.json`, or use `git status` on `project/`). Publish with:
 
-| Tham số | Giá trị |
+| Parameter | Value |
 |---|---|
-| `url` | canvas hiện có |
+| `url` | the existing canvas |
 | `file_path` | `<gốc>/project/canvas.json` |
 | `root` | `<gốc>` |
-| `files` | **chỉ** các `project/*.dc.html` đã đổi (đường dẫn tương đối `root`, không có `/` đầu) |
+| `files` | **only** the changed `project/*.dc.html` (paths relative to `root`, no leading `/`) |
 
-   File không gửi giữ nguyên bản đang có trên máy chủ. Không bao giờ dùng `force`.
-4. **Xung đột:** máy chủ từ chối kèm bản hiện tại, hoặc HTML trên canvas khác bản đã đọc. `read` bản hiện tại, so với bản dựng. Phân biệt **khác biệt do bộ dựng sinh ra** (khối giữa `<!--proto:begin-->` và `<!--proto:end-->`, bỏ qua) với **chỉnh sửa thật của người dùng trên canvas** (đưa ngược vào nguồn `_gen/` rồi dựng lại, không để bị ghi đè). Không chắc là gì thì hỏi user. Xử lý xong mới publish lại.
-5. **Lỗi `page must be .html`** (hoặc bị từ chối kiểu publish của Design): thường do phiên đang đăng nhập khác tài khoản sở hữu canvas, nên công cụ coi canvas thuộc tài khoản/tổ chức khác. Kiểm tra tài khoản đang đăng nhập và quyền truy cập canvas, đăng nhập đúng tài khoản sở hữu rồi publish lại như bình thường. **Không tự tạo canvas mới** và không gợi ý cách host ở nơi khác. Phân biệt với lỗi xung đột phiên bản (mục 4).
-6. **Sau khi publish xong:**
-   - `python3 docs/prototype/_gen/interact.py --record` để ghi băm các màn đã đăng.
-   - Ghi `version` (lấy từ kết quả publish nếu có) và `updated` vào `.artifact.json`.
-   - Project có tài liệu theo dõi phiên bản prototype (vd `docs/CONTEXT.md`, kế hoạch UX/UI) thì cập nhật số phiên bản ở chỗ đã có mục ghi; không thấy thì bỏ qua, không tự tạo file.
-   - Kiểm tra trên bản đã đăng: mở artifact và thử các luồng tương tác bằng công cụ trình duyệt nếu có.
-7. **Mặc định private:** không chia sẻ, không pin nếu user chưa yêu cầu.
-8. Báo một câu: gửi bao nhiêu màn, **tạo mới** hay **cập nhật canvas đã có**, phiên bản. Không dán lại URL vì thẻ artifact đã có link.
+   Files not sent keep their current server version. Never use `force`.
+4. **Conflicts:** the server rejects with the current version, or the canvas HTML differs from what was read. `read` the current version and compare with the build. Distinguish **builder-generated differences** (the block between `<!--proto:begin-->` and `<!--proto:end-->`, ignore) from **real user edits on the canvas** (bring them back into the `_gen/` source and rebuild, so they are not overwritten). If unsure which, ask the user. Republish only after resolving.
+5. **Error `page must be .html`** (or Design-style publishing rejected): usually the session is logged into a different account than the canvas owner, so the tool treats the canvas as another account's/organization's. Check the logged-in account and canvas access, log into the owning account and publish again as usual. **Never create a new canvas yourself** and never suggest hosting elsewhere. Distinguish from version conflicts (item 4).
+6. **After publishing:**
+   - `python3 docs/prototype/_gen/interact.py --record` to record hashes of published screens.
+   - Write `version` (from the publish result if any) and `updated` into `.artifact.json`.
+   - If the project has a prototype version-tracking document (e.g. `docs/CONTEXT.md`, a UX/UI plan), update the version where a section already exists; otherwise skip, never create files.
+   - Check the published version: open the artifact and try the interactive flows with a browser tool if available.
+7. **Private by default:** never share or pin unless the user asks.
+8. Report in one sentence: how many screens were sent, **created** or **updated an existing canvas**, version. Do not paste the URL again; the artifact card already links it.
 
-**Fallback:** không có `Artifact` tool (OpenCode, hoặc session không bật) thì nói "chưa publish được ở đây", giao thư mục `project/` và hướng dẫn đưa lên khi có công cụ. Publish bị từ chối vì lý do khác thì báo lý do chính xác.
+**Fallback:** without the `Artifact` tool (OpenCode, or the session has it disabled), say "chưa publish được ở đây", hand over the `project/` folder and explain how to publish when the tool is available. If publishing is rejected for another reason, report the exact reason.
 
-### Checklist mỗi lần cập nhật prototype
-- [ ] Sửa nguồn trong `_gen/` (không sửa tay `project/` hay canvas)
-- [ ] Cập nhật hành vi trong `actions.py`, nhãn nút khớp khóa
-- [ ] Chạy bộ dựng, `--strict` sạch cảnh báo
-- [ ] Cập nhật `canvas.json` (bắt buộc khi thêm màn mới)
-- [ ] Đổi theme/token thì cập nhật `frame.html`, màn `system-design` và `docs/specs/ui-ux.md`, chạy `lint_theme.py`
-- [ ] Kiểm tra HTML đầu ra và UI sạch
-- [ ] Publish đúng canvas: đúng `url`, `root`, `canvas.json`, chỉ file đã đổi
-- [ ] Xử lý xung đột nếu có
-- [ ] Kiểm tra kết quả trên canvas, các tương tác chạy đúng
-- [ ] Ghi băm, phiên bản và tài liệu theo dõi
+### Checklist for each prototype update
+- [ ] Edit sources in `_gen/` (never hand-edit `project/` or the canvas)
+- [ ] Update behavior in `actions.py`, button labels matching keys
+- [ ] Run the builder, `--strict` clean of warnings
+- [ ] Update `canvas.json` (mandatory when adding screens)
+- [ ] Theme/token changes: update `frame.html`, the `system-design` screen and `docs/specs/ui-ux.md`, run `lint_theme.py`
+- [ ] Check output HTML and the clean UI
+- [ ] Publish to the right canvas: correct `url`, `root`, `canvas.json`, changed files only
+- [ ] Resolve conflicts if any
+- [ ] Check the result on the canvas, interactions work
+- [ ] Record hashes, version and tracking docs
 
-## Chế độ `--unpublish` (gỡ canvas đã publish)
+## `--unpublish` mode (remove a published canvas)
 
-Dùng khi user muốn gỡ canvas khỏi Artifact. Nguồn vẫn còn nên có thể publish lại sau.
+Used when the user wants the canvas removed from Artifact. Sources remain, so it can be republished later.
 
-1. Đọc `docs/prototype/.artifact.json` lấy `url`. Không có `url` thì báo "chưa publish gì để gỡ" và dừng. Đi cùng `--publish` thì hỏi user muốn làm cái nào, không làm cả hai.
-2. **Xác nhận trước** (dùng `AskUserQuestion` nếu có, không thì hỏi một câu): gỡ vĩnh viễn, link ngừng hoạt động với mọi người đã được chia sẻ; nguồn `_gen/` và `project/` được giữ. Chạy tự động (không hỏi được) thì **không gỡ**, báo lại và dừng, vì không hoàn tác được.
-3. Gọi `Artifact` với `action: "delete"` và `url`. Lỗi (không có quyền, đã bị xóa) thì báo đúng lý do, không sửa `.artifact.json`.
-4. Ghi `.artifact.json` thành `{"published": {}, "unpublished": "YYYY-MM-DD"}` (bỏ `url`, `version` vì canvas không còn; lần `--publish` sau sẽ tạo canvas mới theo mục publish ở trên).
-5. **Giữ nguyên** `_gen/`, `project/`, `canvas.json`, `.theme.json`; không xóa file nào.
-6. Cập nhật tài liệu của project có nhắc link canvas (README, `plans/`, `docs/`): `Grep` tìm `url` cũ, gỡ link hoặc đổi thành "đã gỡ ngày YYYY-MM-DD", chỉ sửa đúng dòng nhắc link. Liệt kê các file đã sửa.
-7. Báo một câu: đã gỡ canvas, nguồn còn nguyên, `--publish` để đưa lên lại.
+1. Read `docs/prototype/.artifact.json` for `url`. Without `url`, report "chưa publish gì để gỡ" and stop. Together with `--publish`, ask which to do; never do both.
+2. **Confirm first** (with `AskUserQuestion` if available, otherwise one question): removal is permanent, the link stops working for everyone it was shared with; `_gen/` and `project/` sources are kept. In automated runs (cannot ask), **do not remove**; report and stop, since it cannot be undone.
+3. Call `Artifact` with `action: "delete"` and `url`. On error (no permission, already deleted), report the exact reason and leave `.artifact.json` unchanged.
+4. Write `.artifact.json` as `{"published": {}, "unpublished": "YYYY-MM-DD"}` (drop `url`, `version` since the canvas is gone; the next `--publish` creates a new canvas per the publish section above).
+5. **Keep** `_gen/`, `project/`, `canvas.json`, `.theme.json`; delete no files.
+6. Update project docs mentioning the canvas link (README, `plans/`, `docs/`): `Grep` for the old `url`, remove the link or change it to "đã gỡ ngày YYYY-MM-DD", editing only the lines with the link. List the files changed.
+7. Report in one sentence: canvas removed, sources intact, `--publish` to put it back.

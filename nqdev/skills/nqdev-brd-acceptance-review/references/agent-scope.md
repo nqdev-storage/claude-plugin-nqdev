@@ -1,53 +1,53 @@
-# Phạm vi agent: kiểm được gì, phần nào cần người
+# Agent scope: what it can check, what needs a human
 
-Agent chỉ đọc code và tài liệu, không chạy ứng dụng. Bảng dưới chia từng mục của [criteria-v3.md](criteria-v3.md) thành:
+The agent only reads code and documents; it does not run the application. The table splits each item of [criteria-v3.md](criteria-v3.md) into:
 
-- **Agent kiểm**: kết luận được từ code + tài liệu, ghi kết quả theo thang 7.1.
-- **Một phần**: agent kiểm phần đọc được, phần còn lại đưa vào mục *Việc cần người kiểm* của báo cáo.
-- **Cần người**: agent không kết luận; chỉ liệt kê để người kiểm, kèm gợi ý cần kiểm gì.
+- **Agent**: concludable from code + documents; record the result per scale 7.1.
+- **Partial**: the agent checks the readable part; the rest goes into the report's *Việc cần người kiểm* section.
+- **Human**: the agent does not conclude; it only lists the item for a human, with hints on what to check.
 
-## Tiêu chí R01–R17
+## Criteria R01–R17
 
-| Mã | Phạm vi | Agent kiểm từ đâu | Phần để người kiểm |
+| Code | Scope | What the agent checks | Left for a human |
 |---|---|---|---|
-| R01 Truy xuất BRD | Agent kiểm | Mỗi BR/AC có nơi hiện thực (file/hàm/endpoint/màn hình); code mới không thuộc BR nào | |
-| R02 Phạm vi | Agent kiểm | BR trong scope chưa có code (thiếu); code làm thêm ngoài BRD (ghi CR) | |
-| R03 Mục tiêu nghiệp vụ | Một phần | Luồng có phục vụ đúng mục tiêu ghi trong BRD không | Xác nhận qua demo với PO/BA |
-| R04 Luồng nghiệp vụ | Agent kiểm | Luồng chính, thay thế, ngoại lệ trong code so với UC/AC | |
-| R05 Business rules | Agent kiểm | Công thức, điều kiện, chuyển trạng thái, thứ tự xử lý, hằng số SLA | Đối chiếu số liệu thật nếu công thức phụ thuộc dữ liệu |
-| R06 Phân quyền | Agent kiểm | Check role/permission ở controller/service, lọc dữ liệu theo chủ sở hữu/đơn vị | Test thật theo từng role |
-| R07 Dữ liệu | Agent kiểm | Validate đầu vào, ràng buộc schema, kiểu dữ liệu, transaction | |
-| R08 Dữ liệu lịch sử | Một phần | Có migration không; field mới có default/nullable; code xử lý bản ghi cũ thiếu field; có script rollback | Chạy migration trên backup thật, đo thời gian, đối soát báo cáo cũ, rollback data plan |
-| R09 Báo cáo/thông báo | Một phần | Nội dung, điều kiện và thời điểm gửi trong code | Kiểm file xuất, nội dung thực nhận |
-| R10 Tích hợp/API | Agent kiểm | Contract (route, DTO, mã lỗi), auth, xử lý lỗi/timeout, retry, idempotency | Test tích hợp với hệ thống thật |
-| R11 UX/UI | Cần người | | Demo + checklist UI; agent chỉ ghi chú nếu thông báo lỗi/nhãn trái BRD |
-| R12 Phi chức năng | Cần người | Chỉ ghi dấu hiệu rõ (N+1, tải hết bảng, thiếu phân trang) | Test perf, thiết bị, trình duyệt |
-| R13 Bảo mật & privacy | Một phần | Checklist 4.2 kiểm tĩnh: authn, authz/IDOR, validate/escape, log dữ liệu nhạy cảm, audit log, rate limit | Pentest, test bypass thật |
-| R14 Chất lượng kỹ thuật | Agent kiểm | Có unit/integration test cho AC; logging; cấu hình CI có chạy test | Xem kết quả pipeline thật |
-| R15 Tài liệu | Agent kiểm | API docs, README, release note, BRD/traceability có cập nhật theo thay đổi | |
-| R16 Vận hành | Một phần | Cấu hình môi trường mới đã khai báo, script deploy/rollback, runbook | Backup, monitoring, chạy thử rollback |
-| R17 Nghiệm thu | Cần người | Tổng hợp kết quả AC làm đầu vào | UAT, known issues, sign-off |
+| R01 Truy xuất BRD | Agent | Each BR/AC has an implementation (file/function/endpoint/screen); new code not belonging to any BR | |
+| R02 Phạm vi | Agent | In-scope BRs without code (missing); code doing extra beyond the BRD (record CR) | |
+| R03 Mục tiêu nghiệp vụ | Partial | Whether the flow serves the goal stated in the BRD | Confirm via demo with PO/BA |
+| R04 Luồng nghiệp vụ | Agent | Main, alternate and exception flows in code vs. UC/AC | |
+| R05 Business rules | Agent | Formulas, conditions, state transitions, processing order, SLA constants | Reconcile with real figures if formulas depend on data |
+| R06 Phân quyền | Agent | Role/permission checks in controller/service, data filtered by owner/unit | Real tests per role |
+| R07 Dữ liệu | Agent | Input validation, schema constraints, data types, transactions | |
+| R08 Dữ liệu lịch sử | Partial | Migration present; new fields have default/nullable; code handles old records missing fields; rollback script present | Run migration on a real backup, measure time, reconcile old reports, rollback data plan |
+| R09 Báo cáo/thông báo | Partial | Content, conditions and send timing in code | Check exported files, content actually received |
+| R10 Tích hợp/API | Agent | Contract (route, DTO, error codes), auth, error/timeout handling, retry, idempotency | Integration tests with the real system |
+| R11 UX/UI | Human | | Demo + UI checklist; the agent only notes error messages/labels contradicting the BRD |
+| R12 Phi chức năng | Human | Only note clear signals (N+1, loading whole tables, missing pagination) | Perf, device, browser tests |
+| R13 Bảo mật & privacy | Partial | Static checklist 4.2: authn, authz/IDOR, validate/escape, logging sensitive data, audit log, rate limit | Pentest, real bypass tests |
+| R14 Chất lượng kỹ thuật | Agent | Unit/integration tests for ACs; logging; CI config runs tests | Review real pipeline results |
+| R15 Tài liệu | Agent | API docs, README, release notes, BRD/traceability updated for the change | |
+| R16 Vận hành | Partial | New environment config declared, deploy/rollback scripts, runbook | Backup, monitoring, rollback trial |
+| R17 Nghiệm thu | Human | Summarize AC results as input | UAT, known issues, sign-off |
 
-## Ngoài R01–R17
+## Beyond R01–R17
 
-| Mục v3.0 | Phạm vi | Ghi chú |
+| v3.0 item | Scope | Notes |
 |---|---|---|
-| Entry Criteria E1–E7 (3.1) | Cần người | Agent chỉ ghi nhận E1 nếu BRD có version/ngày, E6 vì báo cáo có bảng Traceability. Các mục khác liệt kê để người xác nhận |
-| Code Freeze Window (3.2) | Cần người | Không liệt kê chi tiết, chỉ nhắc nếu báo cáo dùng cho buổi review chính thức |
-| Checklist từng tính năng (5) | Agent kiểm | Dùng làm câu hỏi khi đánh giá từng tính năng |
-| Red-flag Probes (5.1) | Một phần | Kiểm tĩnh theo [static-probes.md](static-probes.md); chạy thật là việc của người |
-| Triage, park-it (6) | Một phần | Agent ghi NC kèm 2 cách hiểu + impact; chốt phương án là BA/PO |
-| Thang đánh giá, severity, SLA (7) | Agent kiểm | Áp dụng như văn bản |
-| Evidence DoD (9) | Agent kiểm | Bản rút gọn cho code trong SKILL.md |
-| Re-review (10.1) | Agent kiểm | Chế độ `--rereview` |
-| Regression (10.2), rollback demo (10.4) | Cần người | Liệt kê phạm vi regression gợi ý theo module bị ảnh hưởng |
-| Sign-off, waiver, Form A/B (11) | Cần người | Agent chỉ gợi ý dùng Form A (Must không đạt) hoặc Form B (còn Major) trong kết luận |
-| Metrics (13) | Một phần | Báo cáo ghi các số tính được trong đợt: độ phủ, defect density, tỷ lệ NC, tỷ lệ CR, tỷ lệ probe phát hiện dấu hiệu |
-| Sau Go-live (14) | Cần người | Không đưa vào báo cáo, trừ khi có migration (nhắc 14.2) |
+| Entry Criteria E1–E7 (3.1) | Human | The agent only records E1 if the BRD has a version/date, E6 because the report has a Traceability table. List the rest for human confirmation |
+| Code Freeze Window (3.2) | Human | No detail; only remind if the report is for an official review session |
+| Per-feature checklist (5) | Agent | Use as questions when rating each feature |
+| Red-flag Probes (5.1) | Partial | Static check per [static-probes.md](static-probes.md); running them for real is human work |
+| Triage, park-it (6) | Partial | The agent records NC with 2 readings + impact; BA/PO decide |
+| Rating scale, severity, SLA (7) | Agent | Apply as written |
+| Evidence DoD (9) | Agent | Code-condensed version in SKILL.md |
+| Re-review (10.1) | Agent | `--rereview` mode |
+| Regression (10.2), rollback demo (10.4) | Human | List suggested regression scope by affected module |
+| Sign-off, waiver, Form A/B (11) | Human | The agent only suggests Form A (Must not met) or Form B (Major remaining) in the verdict |
+| Metrics (13) | Partial | The report records numbers computable within the round: coverage, defect density, NC rate, CR rate, probe signal rate |
+| After Go-live (14) | Human | Not in the report, except with migrations (remind 14.2) |
 
-## Quy tắc ghi kết quả
+## Recording results (values stay in Vietnamese)
 
-- Tiêu chí **Agent kiểm** có đủ căn cứ → Đạt / Đạt có điều kiện / Không đạt.
-- Thiếu căn cứ trong BRD → NC. Thiếu căn cứ trong code (chưa đọc được, phụ thuộc cấu hình) → "Không kết luận được" + đưa vào Việc cần người kiểm.
-- Tiêu chí không áp dụng (vd R10 khi không có API) → N/A, ghi lý do.
-- Tiêu chí **Cần người** → không ghi Đạt/Không đạt; ghi "Cần người kiểm".
+- **Agent** criterion with enough grounds → Đạt / Đạt có điều kiện / Không đạt.
+- Missing grounds in the BRD → NC. Missing grounds in code (not readable, config-dependent) → "Không kết luận được" + add to Việc cần người kiểm.
+- Criterion not applicable (e.g. R10 with no API) → N/A, with reason.
+- **Human** criterion → never Đạt/Không đạt; record "Cần người kiểm".

@@ -2,7 +2,7 @@
 
 Sinh test case thủ công từ tiêu chí nghiệm thu (AC dạng Cho/Khi/Thì) trong BRD hoặc từ tài liệu luồng nghiệp vụ. Mỗi test case có mã `TC` và ghi mã AC/BR mà nó kiểm.
 
-- **Phiên bản:** 1.0.0 · **Tác giả:** QuyIT Platform · **License:** MIT
+- **Phiên bản:** 1.1.0 · **Tác giả:** QuyIT Platform · **License:** MIT
 - **Hỗ trợ:** Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
 
 ## Dùng khi nào

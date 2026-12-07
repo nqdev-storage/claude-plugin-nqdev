@@ -2,6 +2,11 @@
 
 Định dạng theo Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [2.3.0] — 2026-12-07
+
+### Changed
+- `SKILL.md`, `SYSTEM_PROMPT.md` và `references/edge-cases.md` viết lại bằng tiếng Anh để giảm token khi nạp skill; nội dung, quy tắc và hành vi không đổi. Khuôn `brd-template.md`, `prd-template.md`, `erd-template.md` giữ tiếng Việt (là output, có thể được lưu thành `docs/brd/_TEMPLATE.md`); `USER_PROMPT.md`, README, EXAMPLES, CHANGELOG giữ tiếng Việt; cụm trigger tiếng Việt trong `description` giữ nguyên.
+
 ## [2.2.0] - 2026-12-01
 ### Added
 - Cờ `--erd`: sinh tài liệu kiến trúc database `docs/brd/<module>.erd.md` từ BRD đã có (thực thể, cột, quan hệ, index, sơ đồ Mermaid), mỗi thành phần trỏ về BR; ghép được với `--prd`.

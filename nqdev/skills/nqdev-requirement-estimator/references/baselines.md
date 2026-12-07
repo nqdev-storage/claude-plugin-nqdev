@@ -1,50 +1,50 @@
-# Baselines & Hệ số điều chỉnh
+# Baselines & Adjustment factors
 
-Nguồn số duy nhất cho estimate. Đơn vị: **giờ, làm tròn đến 0.5 (30 phút)**. Con số là điểm xuất phát dựa trên kinh nghiệm, không phải số đo; hiệu chỉnh bằng dữ liệu thực tế của team (xem "Hiệu chỉnh").
+The only source of numbers for estimates. Unit: **hours, rounded to 0.5 (30 minutes)**. Numbers are experience-based starting points, not measurements; calibrate with the team's real data (see "Calibration").
 
-## Mô hình estimate
+## Estimate model
 
-**AI là người làm, DEV là người review và góp ý.** Mỗi dòng có 3 cột, tất cả là thời gian end-to-end để một hạng mục sẵn sàng merge:
+**AI does the work, DEV reviews and gives feedback.** Each row has 3 columns, all end-to-end time until an item is ready to merge:
 
-| Cột | Gồm |
+| Column | Includes |
 |---|---|
-| **AI** | AI đọc ngữ cảnh, viết code, test, tài liệu, chạy build/test, tự sửa lỗi, và sửa lại theo từng vòng góp ý |
-| **DEV review** | DEV đọc diff, chạy thử, góp ý, duyệt lại sau mỗi vòng sửa |
+| **AI** | AI reads context, writes code, tests, docs, runs build/tests, fixes its own errors, and reworks per each feedback round |
+| **DEV review** | DEV reads the diff, tries it, comments, re-approves after each fix round |
 | **Tổng** | AI + DEV review |
 
-Giả định chuẩn (nêu lại trong mục Assumptions của mỗi bản estimate, đổi khi khác):
-- AI là coding agent chạy trong repo có build và test chạy được; giờ AI là thời gian chờ thực tế (wall-clock), không phải thời gian tính toán.
-- DEV senior, quen codebase, review từng thay đổi nhỏ; thời gian DEV chờ AI chạy không tính vào cột DEV.
-- BRD/PRD và tiêu chí chấp nhận đã duyệt.
-- Trung bình 1 vòng góp ý cho hạng mục thường, 2 vòng cho logic nghiệp vụ hoặc tích hợp; mỗi vòng đã nằm trong con số.
-- AI chạy tuần tự; các module độc lập có thể chạy song song bằng nhiều agent, nhưng DEV vẫn là người review từng phần.
+Standard assumptions (restate in each estimate's Assumptions; change when different):
+- The AI is a coding agent running in a repo with working build and tests; AI hours are real wall-clock waiting time, not compute time.
+- DEV is senior, knows the codebase, reviews each small change; DEV time spent waiting for the AI is not counted in the DEV column.
+- BRD/PRD and acceptance criteria are approved.
+- On average 1 feedback round for regular items, 2 rounds for business logic or integrations; each round is already in the numbers.
+- The AI runs sequentially; independent modules can run in parallel with several agents, but DEV still reviews each part.
 
-Bảng dưới là baseline trước khi áp hệ số context.
+The tables below are baselines before context factors.
 
 ## Setup & Auth
 
 | Task | AI | DEV review | Tổng |
 |---|---|---|---|
-| Setup greenfield: repo, CI/CD cơ bản, DB schema + migrations, Docker + deploy script, JWT login đơn giản | 3–6 | 3–5 | 6–11 |
-| JWT login đơn giản (đứng riêng, không nằm trong setup) | 1.5–3 | 2–3 | 3.5–6 |
-| SSO + phân quyền theo role | 4–8 | 5–8 | 9–16 |
+| Greenfield setup: repo, basic CI/CD, DB schema + migrations, Docker + deploy script, simple JWT login | 3–6 | 3–5 | 6–11 |
+| Simple JWT login (standalone, not part of setup) | 1.5–3 | 2–3 | 3.5–6 |
+| SSO + role-based permissions | 4–8 | 5–8 | 9–16 |
 
-Tránh tính đôi: nếu đã dùng dòng "Setup greenfield" thì không cộng thêm JWT login.
+Avoid double counting: if the "Greenfield setup" row is used, do not add JWT login.
 
-## Tính năng dữ liệu (CRUD và add-on)
+## Data features (CRUD and add-ons)
 
 | Task | AI | DEV review | Tổng |
 |---|---|---|---|
-| CRUD đơn giản (1 entity, list/detail/form) | 1.5–2.5 | 1.5–2.5 | 3–5 |
+| Simple CRUD (1 entity, list/detail/form) | 1.5–2.5 | 1.5–2.5 | 3–5 |
 | CRUD + validation + business logic | 3–5 | 3–4 | 6–9 |
 | CRUD + search/filter/sort + pagination | 3–5 | 2.5–4 | 5.5–9 |
-| Add-on: search/filter/sort ở mức DB (trên CRUD có sẵn) | 1.5–3 | 1.5–2.5 | 3–5.5 |
-| Add-on: search engine riêng (Elasticsearch...) | 4–7 | 3–5 | 7–12 |
-| Add-on: file upload (ảnh, PDF) | 2–3.5 | 2–3 | 4–6.5 |
-| Add-on: import/export CSV hoặc Excel | 2–4 | 2–3.5 | 4–7.5 |
-| Add-on: import/export XML | 2.5–4.5 | 2.5–4 | 5–8.5 |
+| Add-on: DB-level search/filter/sort (on existing CRUD) | 1.5–3 | 1.5–2.5 | 3–5.5 |
+| Add-on: dedicated search engine (Elasticsearch...) | 4–7 | 3–5 | 7–12 |
+| Add-on: file upload (images, PDF) | 2–3.5 | 2–3 | 4–6.5 |
+| Add-on: CSV or Excel import/export | 2–4 | 2–3.5 | 4–7.5 |
+| Add-on: XML import/export | 2.5–4.5 | 2.5–4 | 5–8.5 |
 | Add-on: audit log + history | 2.5–4 | 2.5–4 | 5–8 |
-| Add-on: rollback/restore (trên audit log) | 1.5–2.5 | 1.5–2.5 | 3–5 |
+| Add-on: rollback/restore (on audit log) | 1.5–2.5 | 1.5–2.5 | 3–5 |
 
 ## UI
 
@@ -56,81 +56,81 @@ Tránh tính đôi: nếu đã dùng dòng "Setup greenfield" thì không cộng
 | Diff viewer (side-by-side) | 3–5 | 3–4.5 | 6–9.5 |
 | Rich text editor | 2–3.5 | 2–3.5 | 4–7 |
 | Drag-and-drop | 2.5–4 | 2.5–4 | 5–8 |
-| Responsive mobile (không được plan từ đầu) | +20% phần FE | +20% phần FE | |
-| Đa ngôn ngữ (i18n) | +10–15% phần FE | +10–15% phần FE | |
+| Responsive mobile (not planned from the start) | +20% of FE | +20% of FE | |
+| Multi-language (i18n) | +10–15% of FE | +10–15% of FE | |
 
-## Tích hợp & nâng cao
+## Integrations & advanced
 
 | Task | AI | DEV review | Tổng |
 |---|---|---|---|
-| REST integration với dịch vụ ngoài | 3–6 | 3–5 | 6–11 |
-| WebSocket / real-time (kèm reconnect, conflict, fallback polling) | 6–10 | 5–8 | 11–18 |
+| REST integration with an external service | 3–6 | 3–5 | 6–11 |
+| WebSocket / real-time (with reconnect, conflict, fallback polling) | 6–10 | 5–8 | 11–18 |
 | Email notification | 2–3.5 | 2–3 | 4–6.5 |
 | Push notification | 2.5–4.5 | 2.5–4 | 5–8.5 |
 | Slack / Teams webhook | 1.5–2.5 | 1.5–2 | 3–4.5 |
-| Notification đa kênh (email + push + chat) | 3–5 | 3–4.5 | 6–9.5 |
-| Report PDF | 3–5 | 3–4 | 6–9 |
+| Multi-channel notification (email + push + chat) | 3–5 | 3–4.5 | 6–9.5 |
+| PDF report | 3–5 | 3–4 | 6–9 |
 | Background jobs / queue | 3–5.5 | 3–5 | 6–10.5 |
 | Git integration | 4–7 | 4–6 | 8–13 |
-| Payment gateway (gợi ý, cần xác nhận theo nhà cung cấp; DEV review kỹ, dùng sandbox) | 6–10 | 6–10 | 12–20 |
+| Payment gateway (indicative, confirm per provider; DEV reviews closely, use sandbox) | 6–10 | 6–10 | 12–20 |
 
-AI/ML: không có baseline. Xem như R&D, estimate riêng bằng range rộng và nêu rõ.
+AI/ML: no baseline. Treat as R&D, estimate separately with a wide range and say so.
 
 ## QA
 
-| Hạng mục | Cách tính |
+| Item | How to compute |
 |---|---|
-| QA + UAT mặc định (người kiểm thử chấp nhận; test tự động do AI viết đã nằm trong cột AI) | 15–20% Dev, **một dòng** |
-| Yêu cầu coverage > 80% | +15% Dev |
-| E2E test (Cypress/Playwright) | +10–15% Dev |
-| Performance testing | AI 2–4, DEV review 3–5, Tổng 5–9 giờ |
+| Default QA + UAT (acceptance testers; automated tests written by AI are already in the AI column) | 15–20% of Dev, **one row** |
+| Coverage requirement > 80% | +15% of Dev |
+| E2E tests (Cypress/Playwright) | +10–15% of Dev |
+| Performance testing | AI 2–4, DEV review 3–5, Total 5–9 hours |
 
-## Hệ số context (áp lên đúng cột nêu)
+## Context factors (apply to the stated column)
 
-| Tình huống | Điều chỉnh |
+| Situation | Adjustment |
 |---|---|
-| DEV review là junior hoặc chưa quen codebase | × 1.3–1.5 cột DEV |
-| BRD/AC mơ hồ hoặc hay đổi (thêm vòng sửa) | + 30% cả hai cột |
-| Tích hợp legacy không có docs | + 40–60% cột AI, + 30% cột DEV |
-| Security cao | + 30–50% cột DEV |
-| Backward compatibility | + 10–15% cả hai cột |
-| Không có môi trường chạy thử cho AI tự kiểm | + 50% cột DEV |
-| Nhiều môi trường (Dev/Test/Staging/Prod) | + 1–3 giờ cột DEV |
+| Reviewing DEV is junior or new to the codebase | × 1.3–1.5 DEV column |
+| BRD/AC vague or changing often (extra fix rounds) | + 30% both columns |
+| Undocumented legacy integration | + 40–60% AI column, + 30% DEV column |
+| High security | + 30–50% DEV column |
+| Backward compatibility | + 10–15% both columns |
+| No environment where the AI can self-test | + 50% DEV column |
+| Multiple environments (Dev/Test/Staging/Prod) | + 1–3 hours DEV column |
 
-## Công thức
+## Formula
 
-- Dev = Σ module (đã áp hệ số). Cộng riêng cột AI và cột DEV review, Tổng = AI + DEV review.
-- QA/UAT = 15–20% × Dev (một dòng).
-- Tổng = Dev + QA/UAT. Làm tròn mỗi con số đến 0.5 gần nhất.
-- Không có dòng PM và không quy ra số tuần.
-- Kiểm tra khả thi (khi có deadline hoặc team cố định): giờ DEV cần = Σ cột DEV review + QA/UAT; quỹ giờ DEV = số DEV × 24 giờ/tuần × số tuần đến deadline (24 là mặc định cho thời gian review, còn lại là họp và việc khác; đổi theo team và nêu trong Assumptions). Giờ DEV cần lớn hơn quỹ giờ thì không khả thi. Cột AI không vào phép so này, vì AI chạy song song được; chỉ cảnh báo khi giờ AI vượt xa thời gian lịch có sẵn.
+- Dev = Σ modules (factors applied). Sum the AI and DEV review columns separately, Tổng = AI + DEV review.
+- QA/UAT = 15–20% × Dev (one row).
+- Total = Dev + QA/UAT. Round every number to the nearest 0.5.
+- No PM row, no conversion to weeks.
+- Feasibility check (with a deadline or fixed team): DEV hours needed = Σ DEV review column + QA/UAT; DEV hour budget = number of DEVs × 24 hours/week × weeks until the deadline (24 is the default review time, the rest is meetings and other work; adjust per team and state it in Assumptions). If DEV hours needed exceed the budget, it is not feasible. The AI column is not part of this comparison, since AI can run in parallel; only warn when AI hours far exceed the available calendar time.
 
-## Ví dụ tính
+## Worked example
 
-Web app kho nội bộ, 2 DEV senior review, greenfield:
+Internal warehouse web app, 2 senior reviewing DEVs, greenfield:
 
 | Module | AI | DEV review | Tổng |
 |---|---|---|---|
-| Setup (đã gồm JWT) | 3–6 | 3–5 | 6–11 |
-| CRUD sản phẩm có validation | 3–5 | 3–4 | 6–9 |
-| Import CSV | 2–4 | 2–3.5 | 4–7.5 |
+| Setup (includes JWT) | 3–6 | 3–5 | 6–11 |
+| Product CRUD with validation | 3–5 | 3–4 | 6–9 |
+| CSV import | 2–4 | 2–3.5 | 4–7.5 |
 | Dashboard stats cards | 1.5–3 | 1.5–2.5 | 3–5.5 |
 | **Dev** | **9.5–18** | **9.5–15** | **19–33** |
 
-QA/UAT 15–20%: thấp = 19 × 0.15 ≈ 3; cao = 33 × 0.20 ≈ 6.5. **Tổng 22–39.5 giờ.**
+QA/UAT 15–20%: low = 19 × 0.15 ≈ 3; high = 33 × 0.20 ≈ 6.5. **Total 22–39.5 hours.**
 
-Khả thi (nếu deadline 1 tuần): giờ DEV cần = 9.5–15 + 3–6.5 = 12.5–21.5; quỹ giờ DEV = 2 × 24 × 1 = 48. Khả thi.
+Feasibility (if deadline is 1 week): DEV hours needed = 9.5–15 + 3–6.5 = 12.5–21.5; DEV budget = 2 × 24 × 1 = 48. Feasible.
 
-## Hiệu chỉnh
+## Calibration
 
-Con số trên là điểm xuất phát. Sau mỗi plan hoàn thành, so `estimated_hours` với `time_spent_hours` (skill `nqdev-write-plan`) và điều chỉnh baseline cho khớp tốc độ thật của team và công cụ AI đang dùng.
+These numbers are starting points. After each finished plan, compare `estimated_hours` with `time_spent_hours` (skill `nqdev-write-plan`) and adjust baselines to match the real speed of the team and the AI tools in use.
 
-## Bẫy hay bị underestimate
+## Commonly underestimated traps
 
-- "Login đơn giản": thêm forgot password, session, remember me, security headers; DEV phải soi kỹ phần bảo mật.
-- "Hiển thị data từ API": thêm error/loading/empty state, pagination, caching.
-- "Real-time": thêm reconnect, conflict resolution, fallback.
-- "Permission": mỗi role mới kéo theo thêm test, edge case và thời gian DEV review.
-- "Export Excel/PDF": thêm định dạng, phân trang, hiệu năng tập dữ liệu lớn.
-- AI viết nhanh nhưng DEV review không nhanh theo: logic nghiệp vụ, migration dữ liệu, tích hợp bên thứ ba và phần bảo mật cần soi kỹ nên cột DEV khó giảm nhiều.
-- AI không tự kiểm được khi thiếu môi trường chạy thử hoặc tài liệu API: DEV phải thử tay, nên cộng hệ số tương ứng.
+- "Simple login": add forgot password, session, remember me, security headers; DEV must scrutinize the security part.
+- "Show data from an API": add error/loading/empty states, pagination, caching.
+- "Real-time": add reconnect, conflict resolution, fallback.
+- "Permissions": each new role brings more tests, edge cases and DEV review time.
+- "Export Excel/PDF": add formatting, pagination, performance on large datasets.
+- AI writes fast but DEV review does not speed up as much: business logic, data migration, third-party integrations and security need close review, so the DEV column hardly shrinks.
+- The AI cannot self-verify without a test environment or API docs: DEV must test by hand, so add the matching factor.

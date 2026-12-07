@@ -1,54 +1,54 @@
-# Kiểm tra, bàn giao, đối chiếu với code thật
+# Checking, handover, comparing with real code
 
-Nạp khi có `--check`, hoặc khi user nhắc bàn giao, đối chiếu UI thật, hay sửa repo thật.
+Load with `--check`, or when the user mentions handover, comparing with the real UI, or editing the real repo.
 
-## Chế độ `--check` (kiểm tra bộ prototype, chỉ đọc)
+## `--check` mode (read-only prototype check)
 
-Dùng để biết bộ prototype đang có vấn đề gì mà **không sửa, không dựng lại, không publish, không chạy app**.
+Used to find out what is wrong with the prototype set **without editing, rebuilding, publishing or running the app**.
 
-1. Không có `docs/prototype/_gen/` (và project không có `_gen/interact.py`) thì báo "chưa có bộ prototype để kiểm tra" và dừng. Không scaffold, không tạo file.
-2. Chạy `python3 docs/prototype/_gen/check.py` (project có bộ dựng riêng không kèm `check.py` thì chạy lần lượt `interact.py --all --dry`, `lint_theme.py` nếu có, và tự quét như dưới). Bộ này gồm:
-   - **Nút, hành vi, canvas, đầu ra**: nút chưa có hành vi, hành vi không khớp nút, `goto`/`toggle` trỏ sai, màn chưa khai báo trong `canvas.json`, `project/*.dc.html` thiếu hoặc **cũ so với nguồn** (`--dry` so với bản dựng mới mà không ghi);
-   - **Lệch theme**: gradient, bóng đổ có màu, bo góc, trọng số chữ, màu ngoài token (`lint_theme.py`); token xấp xỉ thì nhắc cần chủ sản phẩm xác nhận;
-   - **UI sạch**: đoạn chữ dài hiển thị trên giao diện, `Lorem`, `TODO` (bỏ qua comment, script, style và màn `system-design`);
-   - **Publish** (thông tin): màn đã đổi so với bản đã publish, hoặc "chưa publish".
-3. Đọc thêm bằng mắt những gì script không thấy: màn `system-design` và `docs/specs/ui-ux.md` còn khớp token trong `frame.html` không, bộ có đủ 8 khối của System Design không, `.theme.json` có khớp theme trong nguồn không.
-   - **Truy vết** (chỉ khi repo có `docs/brd/`): màn nghiệp vụ thiếu dòng `<!--traces: ...-->`; mã trong `traces` không có trong BRD (đã đổi hay đã bỏ); bảng "Truy vết màn ↔ UC/AC" trong `docs/specs/ui-ux.md` lệch với nguồn. Màn `system-design` không cần `traces`. Màn làm trước 3.4.0 hoặc không theo BRD nào thì báo ở mức thông tin (liệt kê để user gắn mã nếu muốn), không tính là lỗi.
-4. Báo cáo tóm tắt: số vấn đề theo từng nhóm, mỗi vấn đề kèm file và dòng, sau đó **gợi ý cách sửa** (vd "dựng lại: `interact.py <màn>`", "thêm hành vi cho nút X trong `actions.py`"). Không tự sửa; user muốn thì làm ở lượt sau.
-5. `--check` đi cùng `--publish`, `--unpublish` hoặc `--revert-design` thì hỏi một câu muốn làm cái nào, không làm cả hai. Đi cùng brief thì bỏ qua brief và báo đã bỏ qua.
-6. Không kiểm tra giao diện app thật; việc đó là "Đối chiếu UI thật với prototype" và chỉ làm khi user yêu cầu.
+1. Without `docs/prototype/_gen/` (and no `_gen/interact.py` in the project), report "chưa có bộ prototype để kiểm tra" and stop. No scaffolding, no files.
+2. Run `python3 docs/prototype/_gen/check.py` (if the project's own builder has no `check.py`, run `interact.py --all --dry`, `lint_theme.py` if present, and scan manually as below). It covers:
+   - **Buttons, behavior, canvas, output**: buttons without behavior, behavior not matching any button, wrong `goto`/`toggle` targets, screens not declared in `canvas.json`, `project/*.dc.html` missing or **stale vs. source** (`--dry` compares with a fresh build without writing);
+   - **Theme drift**: gradients, colored shadows, radii, font weights, colors outside tokens (`lint_theme.py`); approximate tokens need product-owner confirmation;
+   - **Clean UI**: long text visible on the interface, `Lorem`, `TODO` (ignoring comments, scripts, styles and the `system-design` screen);
+   - **Publish** (informational): screens changed since the last publish, or "chưa publish".
+3. Also check by eye what the script cannot: do the `system-design` screen and `docs/specs/ui-ux.md` still match the tokens in `frame.html`, does the set have all 8 System Design blocks, does `.theme.json` match the theme in the sources.
+   - **Traceability** (only when the repo has `docs/brd/`): business screens missing the `<!--traces: ...-->` line; codes in `traces` not in the BRD (changed or dropped); the "Truy vết màn ↔ UC/AC" table in `docs/specs/ui-ux.md` out of sync with sources. The `system-design` screen needs no `traces`. Screens made before 3.4.0 or not based on any BRD are reported at info level (listed for the user to tag if wanted), not as errors.
+4. Summary report: issue count per group, each with file and line, then **fix suggestions** (e.g. "dựng lại: `interact.py <màn>`", "thêm hành vi cho nút X trong `actions.py`"). Never fix yourself; the user can ask in a later turn.
+5. `--check` with `--publish`, `--unpublish` or `--revert-design`: ask one question about which to do; never both. With a brief: ignore the brief and say so.
+6. Do not check the real app's UI; that is "Comparing the real UI with the prototype" and only on request.
 
-## Bàn giao sang code thật
+## Handover to real code
 
-Khi prototype xong (user nói chốt thiết kế, hoặc bạn vừa hoàn tất một đợt), **đề xuất** lập plan và Jira để cập nhật UI thật theo prototype. Chỉ đề xuất bằng một câu; **không tự tạo** khi user chưa đồng ý.
+When the prototype is done (the user says the design is final, or you just finished a round), **propose** a plan and Jira to update the real UI per the prototype. One sentence only; **never create them** without the user's consent.
 
-Nếu user đồng ý:
-1. **Plan** theo skill `nqdev-write-plan` (đi kèm plugin `nqdev`, nạp bằng `Skill`); không nạp được thì theo khuôn plan của `nqdev-task-flow` (`references/feature.md` của skill `nqdev-task-flow`, nằm cạnh skill này trong cùng thư mục `skills/`). Chia task theo lớp: token và font, `components/ui`, layout, từng nhóm màn, tài liệu, QA. Mỗi task có ước lượng giờ (bước 0.5, mô hình AI làm và DEV review như `nqdev-requirement-estimator`) và rủi ro.
-2. **Jira** (tuỳ chọn): có skill `jira-nqdev-insight-create-issue` thì dùng; không có thì dùng `/nqdev:tracker-jira-nqdev create` (cần `JIRA_BASE_URL`, `JIRA_EMAIL`, `JIRA_API_TOKEN`), thiếu cả hai thì bỏ qua bước này. Hỏi trước: một issue tổng hay tách nhiều issue, và sprint nào. Không tạo gì trước khi có câu trả lời.
-3. Phần chưa có prototype (ví dụ dark mode) tách thành plan và issue **riêng**, không nhồi vào issue chính.
-4. Không thấy skill nêu trên trong session thì nói rõ, soạn plan theo cấu trúc trên và hỏi user cách tạo issue.
+If the user agrees:
+1. **Plan** via the `nqdev-write-plan` skill (bundled with the `nqdev` plugin, loaded via `Skill`); if it cannot be loaded, use the plan template of `nqdev-task-flow` (`references/feature.md` of the `nqdev-task-flow` skill, next to this skill in the same `skills/` folder). Split tasks by layer: tokens and fonts, `components/ui`, layout, each screen group, docs, QA. Each task has an hour estimate (0.5 steps, AI-works/DEV-reviews model as in `nqdev-requirement-estimator`) and risks.
+2. **Jira** (optional): use the `jira-nqdev-insight-create-issue` skill if available; otherwise `/nqdev:tracker-jira-nqdev create` (needs `JIRA_BASE_URL`, `JIRA_EMAIL`, `JIRA_API_TOKEN`); if neither, skip this step. Ask first: one umbrella issue or several, and which sprint. Create nothing before getting answers.
+3. Parts without a prototype (e.g. dark mode) get a **separate** plan and issue, never crammed into the main issue.
+4. If none of the skills above is in the session, say so, draft the plan with the structure above and ask the user how to create issues.
 
-## Đối chiếu UI thật với prototype
+## Comparing the real UI with the prototype
 
-Chỉ làm khi user yêu cầu kiểm tra (khác với R7 của `--revert-design`, vốn đối chiếu bản khôi phục với sản phẩm).
+Only when the user asks for it (unlike R7 of `--revert-design`, which compares the restored UI with the product).
 
-1. **Chạy app thật bằng Playwright** (hoặc công cụ trình duyệt trong session), chỉ local/dev. Mock API theo envelope của project (ví dụ `{"success": true, "data": ...}`), đặt phiên đăng nhập qua `localStorage`. Nói rõ lệnh trước khi chạy; thiếu cấu hình thì hỏi, không tự sửa.
-2. **So pixel bằng `getBoundingClientRect`** (và computed style khi cần) giữa phần tử tương ứng của app và prototype. Prototype phục vụ qua `python3 -m http.server`, thêm query chống cache (ví dụ `?v=<timestamp>`). Lệch từ 1px trở lên thì ghi: phần tử, giá trị app, giá trị prototype.
-3. **Checklist** (mục nào không làm được thì ghi "chưa kiểm tra" kèm lý do):
-   - [ ] responsive dưới 768px (ví dụ 375px), tìm tràn ngang;
-   - [ ] hộp thoại;
-   - [ ] các màn chưa có prototype;
-   - [ ] dark mode (nếu app hỗ trợ);
-   - [ ] cổng API trong `.env.local` khớp với mock/server đang chạy;
-   - [ ] trạng thái đang tải, rỗng, lỗi.
-4. **Mock gây lỗi giả thì sửa mock trước**, chạy lại, rồi mới kết luận là lỗi code. Không báo lỗi code dựa trên kết quả khi mock còn sai.
-5. Kết quả: bảng lệch (màn, phần tử, app, prototype), danh sách "chưa kiểm tra". Sửa code app chỉ khi user yêu cầu, theo "Quy tắc làm việc với repo thật".
-6. Ảnh chụp và dữ liệu chạy thử lưu ở thư mục tạm, không đưa vào `docs/prototype/`. Tắt tiến trình đã chạy khi xong.
+1. **Run the real app with Playwright** (or the session's browser tool), local/dev only. Mock APIs per the project's envelope (e.g. `{"success": true, "data": ...}`), set the login session via `localStorage`. State the command before running; if config is missing, ask, never fix it yourself.
+2. **Compare pixels with `getBoundingClientRect`** (and computed style when needed) between matching elements of the app and the prototype. Serve the prototype via `python3 -m http.server`, with a cache-busting query (e.g. `?v=<timestamp>`). Differences of 1px or more are recorded: element, app value, prototype value.
+3. **Checklist** (items that cannot be done are recorded "chưa kiểm tra" with a reason):
+   - [ ] responsive below 768px (e.g. 375px), look for horizontal overflow;
+   - [ ] dialogs;
+   - [ ] screens without a prototype;
+   - [ ] dark mode (if the app supports it);
+   - [ ] API port in `.env.local` matches the running mock/server;
+   - [ ] loading, empty, error states.
+4. **If a mock causes false errors, fix the mock first**, rerun, then conclude it is a code bug. Never report code bugs while the mock is still wrong.
+5. Results: a mismatch table (screen, element, app, prototype), a "chưa kiểm tra" list. Edit app code only when the user asks, per "Rules for working with the real repo".
+6. Screenshots and test-run data go to a temp folder, never `docs/prototype/`. Stop started processes when done.
 
-## Quy tắc làm việc với repo thật
+## Rules for working with the real repo
 
-Áp dụng khi sửa code app, tài liệu hay Jira của project (bàn giao, đối chiếu, re-theme có đụng file ngoài `docs/prototype/`):
+Apply when editing the project's app code, docs or Jira (handover, comparison, re-theming touching files outside `docs/prototype/`):
 
-1. **Không tự commit.** Repo có submodule thì nêu rõ là có **hai commit riêng** (submodule và repo cha) và hỏi từng cái.
-2. **Sửa hàng loạt bằng script phải có kiểm chứng**: chạy thử không ghi (liệt kê thay đổi), xét ngữ cảnh nền trước khi đổi màu (ví dụ chữ `text-blue-100` trên nền xanh không được đổi thành primary mờ), chạy lại kiểm tra sau khi sửa. Không chắc ngữ cảnh thì bỏ qua chỗ đó và liệt kê để xem tay.
-3. **Cuối mỗi đợt**, cập nhật trạng thái plan và Jira (nếu có), và nói rõ **việc nào chưa xong**.
+1. **Never commit yourself.** If the repo has submodules, state there are **two separate commits** (submodule and parent repo) and ask for each.
+2. **Scripted bulk edits must be verified**: dry run first (list the changes), check background context before changing colors (e.g. `text-blue-100` on a blue background must not become a faded primary), rerun checks after editing. If unsure of context, skip that spot and list it for manual review.
+3. **At the end of each round**, update plan and Jira status (if any), and state clearly **what is not done**.

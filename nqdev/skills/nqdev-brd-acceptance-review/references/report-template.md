@@ -1,8 +1,8 @@
-# Khung báo cáo nghiệm thu
+# Acceptance report skeleton
 
-Lưu ở `docs/brd-review/<YYYY-MM-DD>-<module>.md` (re-review: hậu tố `-r2`, `-r3`). Dựa trên Mục 12 của [criteria-v3.md](criteria-v3.md), thêm phần R01–R17, Probes và Việc cần người kiểm. Giữ đủ 5 phần theo đúng thứ tự; phần không có nội dung ghi "Không có".
+Save to `docs/brd-review/<YYYY-MM-DD>-<module>.md` (re-review: suffix `-r2`, `-r3`). Based on section 12 of [criteria-v3.md](criteria-v3.md), adding R01–R17, Probes and Việc cần người kiểm. Keep all 5 parts in order (the template below is the Vietnamese output); an empty part gets "Không có".
 
-Đường dẫn trong báo cáo là markdown link tương đối tính từ file báo cáo (`../../src/...`).
+Paths in the report are markdown links relative to the report file (`../../src/...`).
 
 ```markdown
 # Báo cáo nghiệm thu: <module>
@@ -81,13 +81,13 @@ Re-review: finding cũ giữ ID cũ, Trạng thái Fixed (kèm bằng chứng co
 | 5 | Sign-off theo thẩm quyền 11.1 | R17 | |
 ```
 
-## Quy tắc tính
+## Computation rules
 
-- **Kết quả tính năng** (7.1), xét theo thứ tự, gặp điều kiện đầu tiên thì dừng:
-  1. Có AC chưa hiện thực hoặc finding Blocker/Critical → Không đạt.
-  2. Còn AC NC chưa chốt → NC.
-  3. Còn finding Major/Minor hoặc AC Đạt có điều kiện → Đạt có điều kiện (khớp Form B: còn Major vẫn có thể Go-live có điều kiện).
-  4. Mọi AC Đạt → Đạt.
-- **Kết luận đợt** (7.3, trên phần agent kiểm được): không còn Blocker/Critical, không có CR chặn, mọi tiêu chí Must agent kiểm được Đạt hoặc N/A → Đạt; chỉ còn Major/Minor → Đạt có điều kiện; còn lại → Không đạt.
-- **Độ phủ BRD** = số AC Đạt / tổng AC trong scope.
-- Không tính Metrics cần dữ liệu ngoài đợt (pass lần đầu, thời gian đóng finding).
+- **Feature result** (7.1), check in order, stop at the first match:
+  1. Any AC not implemented or a Blocker/Critical finding → Không đạt.
+  2. Any unresolved NC AC → NC.
+  3. Major/Minor findings remaining or an AC Đạt có điều kiện → Đạt có điều kiện (matches Form B: Go-live with conditions is still possible with Major remaining).
+  4. Every AC Đạt → Đạt.
+- **Round verdict** (7.3, on what the agent could check): no Blocker/Critical, no blocking CR, every Must criterion the agent checked is Đạt or N/A → Đạt; only Major/Minor remaining → Đạt có điều kiện; otherwise → Không đạt.
+- **BRD coverage** = ACs Đạt / total ACs in scope.
+- Skip metrics needing data outside the round (first-pass rate, finding close time).

@@ -1,23 +1,23 @@
-# Chế độ `release`: chuẩn bị phát hành
+# Mode `release`: release preparation
 
-Đầu vào: khoảng phát hành, ví dụ `v1.2.0..HEAD`. Không có thì lấy từ tag gần nhất tới `HEAD` (`git describe --tags --abbrev=0`) và hỏi xác nhận; repo chưa có tag thì hỏi mốc bắt đầu.
+Input: release range, e.g. `v1.2.0..HEAD`. If absent, use the latest tag to `HEAD` (`git describe --tags --abbrev=0`) and ask for confirmation; if the repo has no tags, ask for the start point.
 
-## Các bước
+## Steps
 
-Mỗi bước chạy xong đều dừng chờ duyệt (xem SKILL.md, mục "Điểm duyệt").
+Every step stops for approval when done (see SKILL.md, "Approval point").
 
-| Bước (`--from`) | Loại | Việc | Đầu ra | Cần duyệt gì |
+| Step (`--from`) | Type | Work | Output | Cần duyệt gì |
 |---|---|---|---|---|
-| `review` | Gọi skill `nqdev-code-review` | Review toàn bộ thay đổi trong khoảng, ưu tiên DB, phân quyền, API công khai | Bảng vấn đề | Bảng vấn đề. Còn mức Chặn thì đề xuất dừng phát hành. Không tự sửa code |
-| `notes` | Gọi skill `nqdev-release-note-writer` | Soạn release note và checklist deploy (migration, cấu hình, rollback) | Release note và checklist | Nội dung release note và checklist đủ chưa |
-| `ship` | Bàn giao `/nqdev:sync-status` | In lệnh chốt và dừng | Commit | Sau khi người dùng quay lại: commit đã có, workflow kết thúc |
+| `review` | Call skill `nqdev-code-review` | Review all changes in range, prioritizing DB, authorization, public APIs | Issue table | Issue table. If Chặn issues remain, propose stopping the release. Never edit code yourself |
+| `notes` | Call skill `nqdev-release-note-writer` | Draft release notes and deploy checklist (migrations, config, rollback) | Release notes and checklist | Are the release notes and checklist complete |
+| `ship` | Handover `/nqdev:sync-status` | Print the closing command and stop | Commit | After the user returns: commit exists, workflow ends |
 
-Lệnh bàn giao mẫu:
+Sample handover command:
 
 ```
 /nqdev:sync-status --no-push
 ```
 
-Không tạo tag, không deploy. Kết thúc bằng danh sách việc người dùng tự làm: tạo tag, chạy migration (DBA), deploy theo checklist.
+Never create tags or deploy. End with the list of tasks for the user: create the tag, run migrations (DBA), deploy per the checklist.
 
-Diff quá lớn để review một lần: review theo module, phần rủi ro cao trước, ghi rõ phần chưa review vào báo cáo.
+If the diff is too large for one review: review by module, high-risk parts first, and state what was not reviewed in the report.

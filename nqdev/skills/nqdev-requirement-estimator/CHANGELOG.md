@@ -2,6 +2,11 @@
 
 Định dạng theo [Semantic Versioning](https://semver.org/). Ngày theo ISO 8601.
 
+## [5.1.0] — 2026-12-07
+
+### Changed
+- `SKILL.md`, `SYSTEM_PROMPT.md` và `references/*.md` viết lại bằng tiếng Anh để giảm token khi nạp skill; nội dung, quy tắc và hành vi không đổi. Nhãn, tiêu đề và khuôn trong output vẫn tiếng Việt, cụm trigger tiếng Việt trong `description` giữ nguyên. README, EXAMPLES và CHANGELOG vẫn tiếng Việt.
+
 ## [5.0.0] - 2026-11-19
 
 ### Changed

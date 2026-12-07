@@ -1,6 +1,6 @@
 # nqdev-requirement-estimator
 
-**Version**: 5.0.0 · **Author**: QuyIT Platform · **Created**: 2026-10-27 · **Updated**: 2026-11-19
+**Version**: 5.1.0 · **Author**: QuyIT Platform · **Created**: 2026-10-27 · **Updated**: 2026-12-07
 
 ## Overview
 

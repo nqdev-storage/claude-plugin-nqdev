@@ -1,21 +1,21 @@
-# Visual Output (tùy chọn)
+# Visual Output (optional)
 
-Chỉ dùng khi môi trường có `show_widget` (claude.ai) và người dùng muốn bản trình bày trực quan. Nếu không, trình bày bằng Markdown theo "Đầu ra bắt buộc" trong SKILL.md. Nếu tool yêu cầu nạp module hướng dẫn thiết kế trước khi render thì làm theo.
+Use only when the environment has `show_widget` (claude.ai) and the user wants a visual presentation. Otherwise present in Markdown per "Required output" in SKILL.md. If the tool requires loading a design guidance module before rendering, do so.
 
-## Bố cục (từ trên xuống)
+## Layout (top to bottom)
 
-1. 4 metric: Tổng giờ (range) | Giờ DEV review (range) | Số module | Phạm vi MVP (giờ)
-2. Một card mỗi module: tên, badge loại việc, danh sách task, mức ưu tiên, estimate (range) với 3 giá trị AI | DEV review | Tổng
-3. Assumptions và Exclusions (danh sách ngắn)
-4. Rủi ro (icon theo mức độ) và câu hỏi clarify
+1. 4 metrics: Total hours (range) | DEV review hours (range) | Number of modules | MVP scope (hours)
+2. One card per module: name, work-type badge, task list, priority, estimate (range) with 3 values AI | DEV review | Tổng
+3. Assumptions and Exclusions (short lists)
+4. Risks (icon per severity) and clarifying questions
 5. Phase breakdown
-6. Thanh tổng: Dev, QA/UAT (một dòng), Tổng (giờ; không có PM và số tuần)
+6. Totals bar: Dev, QA/UAT (one row), Total (hours; no PM, no weeks)
 
-Nguồn là BRD/PRD: mỗi card module hiển thị mã BR/FR phủ; giai đoạn theo nguồn, đề xuất khác gắn nhãn "đề xuất đổi".
+If the source is a BRD/PRD: each module card shows the covered BR/FR codes; phases follow the source, different proposals labeled "đề xuất đổi".
 
-## CSS tối thiểu
+## Minimal CSS
 
-Dùng biến màu của môi trường (có fallback) để hỗ trợ dark mode; không hard-code nền sáng.
+Use the environment's color variables (with fallbacks) to support dark mode; never hard-code a light background.
 
 ```css
 .est-root{font-family:var(--font-sans,system-ui);padding:1rem 0}
@@ -29,9 +29,9 @@ Dùng biến màu của môi trường (có fallback) để hỗ trợ dark mode
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 ```
 
-## Quy ước nhãn
+## Label conventions (displayed in Vietnamese)
 
-- Loại việc: Frontend, Backend / API, Full-stack, DevOps / Setup, QA.
-- Ưu tiên: Bắt buộc (MVP), Quan trọng (post-MVP), Nice-to-have (Phase 2).
-- Rủi ro: `!` Cao, `~` Trung bình, `?` Cần clarify.
-- Mọi con số estimate hiển thị dạng range (low–high), đơn vị giờ, bước 0.5.
+- Work type: Frontend, Backend / API, Full-stack, DevOps / Setup, QA.
+- Priority: Bắt buộc (MVP), Quan trọng (post-MVP), Nice-to-have (Phase 2).
+- Risk: `!` Cao, `~` Trung bình, `?` Cần clarify.
+- Every estimate number is shown as a range (low–high), in hours, 0.5 steps.

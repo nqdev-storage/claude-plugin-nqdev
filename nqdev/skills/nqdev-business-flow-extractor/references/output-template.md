@@ -1,6 +1,6 @@
-# Khuôn tài liệu luồng nghiệp vụ
+# Business flow document template
 
-Lưu tại `docs/business-flows/<slug>.md` (hoặc `--out`). Giữ đúng thứ tự và tên mục; mục không có nội dung thì ghi "Không có" kèm lý do, không xoá mục.
+Save to `docs/business-flows/<slug>.md` (or `--out`). Keep section order and names exactly (the template below is the Vietnamese output); for an empty section write "Không có" with a reason, never delete it.
 
 ~~~markdown
 # Luồng nghiệp vụ: <tên luồng>

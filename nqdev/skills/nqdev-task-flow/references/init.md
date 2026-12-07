@@ -1,22 +1,22 @@
-# Chế độ `init`: khởi tạo dự án
+# Mode `init`: project setup
 
-Đầu vào (tuỳ chọn): mô tả dự án, ghi chú họp hoặc tài liệu yêu cầu ban đầu.
+Input (optional): project description, meeting notes or initial requirement documents.
 
-## Các bước
+## Steps
 
-Mỗi bước chạy xong đều dừng chờ duyệt (xem SKILL.md, mục "Điểm duyệt").
+Every step stops for approval when done (see SKILL.md, "Approval point").
 
-| Bước (`--from`) | Loại | Việc | Đầu ra | Cần duyệt gì |
+| Step (`--from`) | Type | Work | Output | Cần duyệt gì |
 |---|---|---|---|---|
-| `rules` | Gọi skill `nqdev-init-agents` | Tạo `CLAUDE.md`, `.claudeignore`, `.claude/rules/code-rules.md`; không ghi đè file đã có | Các file hướng dẫn cho AI | Quy tắc đúng với dự án chưa: tech stack, lệnh build/test, quy tắc DB và git |
-| `brd` | Gọi skill `nqdev-brd-prd-writer` | Viết BRD từng module một. Không có đầu vào thì hỏi có làm bước này không | `docs/brd/<module>.md` | Từng BRD: duyệt xong module này mới viết module kế |
-| `estimate` | Gọi skill `nqdev-requirement-estimator` | Ước lượng toàn dự án từ các BRD đã duyệt | Bảng estimate trong hội thoại | Chốt phase MVP |
+| `rules` | Call skill `nqdev-init-agents` | Create `CLAUDE.md`, `.claudeignore`, `.claude/rules/code-rules.md`; never overwrite existing files | AI guidance files | Do the rules fit the project: tech stack, build/test commands, DB and git rules |
+| `brd` | Call skill `nqdev-brd-prd-writer` | Write the BRD one module at a time. Without input, ask whether to do this step | `docs/brd/<module>.md` | Each BRD: approve one module before writing the next |
+| `estimate` | Call skill `nqdev-requirement-estimator` | Estimate the whole project from approved BRDs | Estimate table in the conversation | Settle the MVP phase |
 
 ## Dấu hiệu đã xong
 
-| Bước | Dấu hiệu |
+| Step | Signal |
 |---|---|
-| `rules` | Có `.claude/rules/code-rules.md` hoặc `CLAUDE.md` |
-| `brd` | Có file trong `docs/brd/` |
+| `rules` | `.claude/rules/code-rules.md` or `CLAUDE.md` exists |
+| `brd` | Files exist in `docs/brd/` |
 
-Kết thúc: gợi ý bắt đầu tính năng đầu tiên trong MVP bằng `/nqdev:nqdev-task-flow feature docs/brd/<module>.md --from=plan`.
+End: suggest starting the first MVP feature with `/nqdev:nqdev-task-flow feature docs/brd/<module>.md --from=plan`.

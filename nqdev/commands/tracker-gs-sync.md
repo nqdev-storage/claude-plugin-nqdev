@@ -1,14 +1,14 @@
 ---
-description: Đồng bộ & lọc issue từ Google Sheet tracker theo sprint — mỗi sprint có 1 link sheet riêng, lưu mapping sprint→link để dùng lại không phải dán link mỗi lần. Cần bật connector Google Drive của claude.ai
+description: Syncs and filters issues from a per-sprint Google Sheet tracker; each sprint has its own sheet link, and the sprint→link mapping is saved for reuse. Needs the claude.ai Google Drive connector
 argument-hint: "menu | add --sprint \"<name>\" --url \"<sheet_url>\" | sprints | sync [--sprint \"<name>\" | --url \"<sheet_url>\"] --dev \"<name>[,<name>...]\" [--save <path>]"
 allowed-tools: mcp__claude_ai_Google_Drive__read_file_content, mcp__claude_ai_Google_Drive__get_file_metadata, Read, Write, Edit, Bash(mkdir:*), Bash(echo:*), Bash(cygpath:*)
 ---
 
-# Tracker Google Sheet Sync (theo sprint) — $ARGUMENTS
+# Tracker Google Sheet Sync (per sprint) — $ARGUMENTS
 
-## Bước 0 — Nếu $ARGUMENTS rỗng hoặc là `menu`
+## Step 0 — If $ARGUMENTS is empty or `menu`
 
-Hiển thị NGAY khối menu bên dưới rồi DỪNG — không gọi tool nào.
+Show the menu block below (verbatim, Vietnamese) IMMEDIATELY, then STOP — call no tools.
 
 ```
 📊 /nqdev:tracker-gs-sync — Đồng bộ issue từ Google Sheet, mỗi sprint 1 link riêng
@@ -35,72 +35,75 @@ Ghi chú quan trọng:
     không theo repo cụ thể).
 ```
 
+
 ## Registry file
 
-Đường dẫn cố định: `$HOME/.claude/tracker-gs-sprints.json` (Windows: thường là `C:\Users\<user>\.claude\tracker-gs-sprints.json`). Read/Write cần đường dẫn tuyệt đối: lấy thư mục home bằng `echo $HOME`, không đoán. Trên Windows (Git Bash) kết quả có dạng `/c/Users/...`: đổi sang dạng `C:\Users\...` bằng `cygpath -w "$HOME"` trước khi đưa vào Read/Write.
+Fixed path: `$HOME/.claude/tracker-gs-sprints.json` (Windows: usually `C:\Users\<user>\.claude\tracker-gs-sprints.json`). Read/Write need an absolute path: get the home folder with `echo $HOME`, never guess. On Windows (Git Bash) it looks like `/c/Users/...`: convert to `C:\Users\...` with `cygpath -w "$HOME"` before passing to Read/Write.
 
-Cấu trúc:
+Structure:
 ```json
 {
   "<sprint name>": {
     "url": "<full sheet url as given by user>",
     "fileId": "<extracted file id>",
-    "addedAt": "<ISO date, dùng ngày hiện tại theo context>"
+    "addedAt": "<ISO date, current date from context>"
   }
 }
 ```
 
-Nếu file chưa tồn tại: coi như registry rỗng `{}` khi đọc; khi ghi lần đầu, tạo mới file này (không cần `mkdir` vì `.claude` đã tồn tại trong home directory).
+If the file does not exist: treat the registry as empty `{}` when reading; on first write, create it (no `mkdir` needed, `.claude` already exists in the home folder).
 
-Vì registry là global (dùng chung mọi project), tên sprint nên đủ để phân biệt project nếu người dùng làm nhiều dự án song song (vd `"<dự-án> Sprint 17/7-31/7"` thay vì chỉ `"Sprint 17/7-31/7"`) — nếu người dùng không tự phân biệt và có trùng tên sprint giữa các project, hỏi lại trước khi ghi đè.
+The registry is global (shared by every project), so sprint names should tell projects apart when the user works on several in parallel (e.g. `"<dự-án> Sprint 17/7-31/7"` rather than just `"Sprint 17/7-31/7"`). If the user does not and a sprint name collides across projects, ask before overwriting.
 
-## Trích `fileId` từ URL
+## Extracting `fileId` from the URL
 
-Từ mọi dạng link Google Sheets, lấy đoạn giữa `/d/` và `/` tiếp theo:
+From any Google Sheets link, take the part between `/d/` and the next `/`:
 `https://docs.google.com/spreadsheets/d/<fileId>/edit?gid=...` → `<fileId>`.
 
-`gid` (nếu có) chỉ để tham khảo tên tab — **không** dùng để lọc nội dung, vì `read_file_content` trả về **toàn bộ** nội dung spreadsheet (mọi tab/section) dưới dạng markdown, không tách theo gid.
+`gid` (if any) is only a hint for the tab name. **Never** filter by it: `read_file_content` returns the **whole** spreadsheet (every tab/section) as markdown, not split by gid.
 
-## Parse hành động từ $ARGUMENTS
+## Parsing the action from $ARGUMENTS
 
 ### `add --sprint "<name>" --url "<url>"`
-1. Trích `fileId` từ `<url>` theo quy tắc trên.
-2. Đọc registry (nếu có), set/ghi đè key `<name>` = `{url, fileId, addedAt}`, ghi lại file bằng Write/Edit.
-3. Xác nhận ngắn gọn: đã lưu sprint nào, fileId gì.
+1. Extract `fileId` from `<url>` per the rule above.
+2. Read the registry (if any), set/overwrite key `<name>` = `{url, fileId, addedAt}`, write the file back with Write/Edit.
+3. Confirm briefly: which sprint was saved, with which fileId.
 
 ### `sprints`
-Đọc registry, in bảng: `Sprint | fileId | Added at`. Nếu rỗng, báo "Chưa có sprint nào được lưu — dùng `add` trước."
+Read the registry, print a table `Sprint | fileId | Added at`. If empty, report "Chưa có sprint nào được lưu — dùng `add` trước."
 
 ### `sync --sprint "<name>" --dev "<...>" [--save <path>]`
-1. Đọc registry, tìm `<name>`. Không thấy → báo lỗi kèm gợi ý `sprints` để xem danh sách, hoặc `add` để tạo mới.
-2. Lấy `fileId`, chuyển sang nhánh xử lý chung bên dưới ("Xử lý chung sau khi có fileId").
+1. Read the registry, find `<name>`. Not found → report an error suggesting `sprints` to list, or `add` to create.
+2. Take the `fileId`, continue with "Common processing once fileId is known" below.
 
 ### `sync --url "<url>" --dev "<...>" [--save <path>]`
-1. Trích `fileId` từ `<url>`.
-2. Chuyển sang nhánh xử lý chung. Sau khi trả kết quả, gợi ý nhẹ (không bắt buộc): "Muốn lưu link này cho lần sau? Dùng `/nqdev:tracker-gs-sync add --sprint \"<name>\" --url \"<url>\"`".
+1. Extract `fileId` from `<url>`.
+2. Continue with the common processing. After returning results, lightly suggest (optional): "Muốn lưu link này cho lần sau? Dùng `/nqdev:tracker-gs-sync add --sprint \"<name>\" --url \"<url>\"`".
 
-Nếu thiếu `--dev`: dừng lại, báo `Thiếu --dev. Ví dụ: /nqdev:tracker-gs-sync sync --sprint "Sprint X" --dev "Quý"`.
+If `--dev` is missing: stop and report `Thiếu --dev. Ví dụ: /nqdev:tracker-gs-sync sync --sprint "Sprint X" --dev "Quý"`.
 
-## Xử lý chung sau khi có `fileId`
+## Common processing once `fileId` is known
 
-1. Gọi `mcp__claude_ai_Google_Drive__read_file_content` với `fileId`.
-   Tool này không có trong phiên (chưa bật connector Google Drive): dừng, báo người dùng bật connector Google Drive trong claude.ai (Settings → Connectors) rồi chạy lại. Không thay bằng cách đọc khác.
-2. Nếu lỗi (401 / "Requested entity was not found" / not found):
-   dừng lại, báo rõ: sheet chưa được share cho tài khoản Google đang kết nối với Drive integration.
-   Gợi ý: share sheet ở chế độ Viewer cho tài khoản đó, hoặc đổi sang "Anyone with the link", rồi chạy lại lệnh.
-   **Không** tự ý thử `search_files` để đoán fileId khác — nếu không tìm thấy đúng file nghĩa là chưa có quyền truy cập.
-3. Nội dung trả về là markdown gồm nhiều bảng (mỗi sprint/section 1 hoặc nhiều bảng). Tìm (các) bảng có header chứa đồng thời các cột kiểu `STT`, `Mô tả`, `DEV` (hoặc `Dev`), `Trạng thái` — đây là bảng issue/bug cần lọc. Bỏ qua các bảng task-tracking khác (cột `Developer`, `Testcase`, `Est (day)`...) trừ khi người dùng yêu cầu khác.
-4. Với mỗi tên trong `--dev "<name>[,<name>...]"` (tách theo dấu phẩy, trim khoảng trắng): giữ lại dòng nếu cột DEV **chứa** tên đó (so khớp substring, không phân biệt hoa/thường) — để bắt được cả các ô ghép kiểu `"Quý & Phúc"` khi lọc theo `Quý` hoặc `Phúc`.
-5. Bỏ qua các dòng trống (không có Mô tả và DEV).
+1. Call `mcp__claude_ai_Google_Drive__read_file_content` with `fileId`.
+   If the tool is not in the session (Google Drive connector off): stop and tell the user to enable the Google Drive connector in claude.ai (Settings → Connectors), then rerun. Never fall back to another way of reading.
+2. On error (401 / "Requested entity was not found" / not found):
+   stop and state clearly: the sheet is not shared with the Google account connected to the Drive integration.
+   Suggest: share the sheet as Viewer with that account, or switch to "Anyone with the link", then rerun.
+   **Never** try `search_files` to guess another fileId: not finding the right file means no access.
+3. The content is markdown with several tables (one or more per sprint/section). Find the table(s) whose header has columns like `STT`, `Mô tả`, `DEV` (or `Dev`), `Trạng thái` together: these are the issue/bug tables to filter. Skip other task-tracking tables (columns `Developer`, `Testcase`, `Est (day)`...) unless the user asks otherwise.
+4. For each name in `--dev "<name>[,<name>...]"` (split by comma, trim spaces): keep a row if the DEV column **contains** that name (case-insensitive substring), so combined cells like `"Quý & Phúc"` match when filtering by `Quý` or `Phúc`.
+5. Skip empty rows (no Mô tả and no DEV).
 
 ## Output
 
-- In bảng: `STT | Mô tả | DEV | Trạng thái` (thêm cột `Ghi chú`/`Dev note` nếu người dùng cần chi tiết thêm).
-- Cuối bảng: tổng số issue tìm được, và breakdown theo Trạng thái (vd: To do: 3, Test Environment: 17, Done: 3...).
-- Nếu không có issue nào khớp `--dev`: báo rõ "Không tìm thấy issue nào gán cho <dev>" — không im lặng trả bảng rỗng.
-- Nếu có `--save <path>`: ghi toàn bộ bảng + tổng kết ra file tại `<path>` (dùng Write), rồi xác nhận đã lưu.
+- Print a table `STT | Mô tả | DEV | Trạng thái` (add a `Ghi chú`/`Dev note` column if the user wants more detail).
+- Below the table: total issues found and a breakdown by Trạng thái (e.g. To do: 3, Test Environment: 17, Done: 3...).
+- No issue matches `--dev`: report clearly "Không tìm thấy issue nào gán cho <dev>"; never silently return an empty table.
+- With `--save <path>`: write the whole table + summary to `<path>` (Write), then confirm it was saved.
 
-## Ví dụ thực tế
+Write all user-facing output in Vietnamese; keep technical terms in English.
+
+## Examples
 
 ```
 /nqdev:tracker-gs-sync add --sprint "<dự-án> Sprint 17/7-31/7" --url "https://docs.google.com/spreadsheets/d/<fileId>/edit?gid=<gid>#gid=<gid>"

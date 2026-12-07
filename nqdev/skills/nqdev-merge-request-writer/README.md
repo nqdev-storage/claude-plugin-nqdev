@@ -2,7 +2,7 @@
 
 Viết commit message và mô tả merge request/pull request từ diff và lịch sử commit, theo quy ước và template của repo, kèm mã BR/AC liên quan và cách kiểm thử.
 
-- **Phiên bản:** 1.0.2 · **Tác giả:** QuyIT Platform · **License:** MIT
+- **Phiên bản:** 1.1.0 · **Tác giả:** QuyIT Platform · **License:** MIT
 - **Hỗ trợ:** Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
 
 ## Dùng khi nào

@@ -1,19 +1,19 @@
 ---
-description: "Gọi bằng: /nqdev:nqdev-cmd-plans-cleanup [file1 file2 ... | regex] — Quét toàn bộ plans/ hoặc chỉ các file được chỉ định (nhiều tên file hoặc 1 regex), phát hiện nội dung trùng lặp (nội bộ 1 file + chéo giữa nhiều file) và frontmatter mâu thuẫn với nội dung, hỏi xác nhận từng thay đổi trước khi sửa, rồi tạo báo cáo tổng hợp sau khi chạy"
+description: "Usage: /nqdev:nqdev-cmd-plans-cleanup [file1 file2 ... | regex] — Scans all of plans/ or only the given files (several file names or 1 regex), finds duplicate content (within 1 file and across files) and frontmatter that contradicts the content, asks to confirm each change before editing, then writes a summary report"
 argument-hint: "[file1.md file2.md ... | \"regex\"] (bỏ trống = quét toàn bộ plans/)"
 ---
 
-# Dọn dẹp & sửa lỗi Plans — $ARGUMENTS
+# Clean up and fix Plans — $ARGUMENTS
 
-Tham số là **tùy chọn**, dùng để giới hạn phạm vi file cần dọn trong `plans/`:
+The argument is **optional** and limits which files in `plans/` are processed:
 
-- **Bỏ trống** ($ARGUMENTS rỗng): quét & xử lý toàn bộ `plans/*.md` như mặc định.
-- **Danh sách tên/đường dẫn file** (2 token trở lên, phân tách bằng khoảng trắng hoặc dấu phẩy — VD: `001-2026-09-01-foo.md, 002-2026-09-05-bar.md`): chỉ xử lý đúng các file này.
-- **1 token duy nhất**: nếu khớp chính xác 1 file có thật trong `plans/` thì coi là tên file; ngược lại coi là **regex**, áp dụng match lên tên file (basename, không gồm đường dẫn) của toàn bộ file trong `plans/`.
+- **Empty** ($ARGUMENTS empty): scan and process all `plans/*.md` (default).
+- **List of file names/paths** (2+ tokens, separated by spaces or commas, e.g. `001-2026-09-01-foo.md, 002-2026-09-05-bar.md`): process exactly these files.
+- **A single token**: if it exactly matches a real file in `plans/`, treat it as a file name; otherwise treat it as a **regex** matched against the file names (basename, no path) of every file in `plans/`.
 
-## Bước 0 — Xác định phạm vi & kiểm tra `plans/`
+## Step 0 — Resolve scope and check `plans/`
 
-1. Nếu thư mục `plans/` không tồn tại, hoặc tồn tại nhưng không chứa file `.md` nào (không tính `cleanup-report-*.md`): hiển thị thông báo sau rồi **dừng ngay**, không thực hiện gì thêm.
+1. If `plans/` does not exist, or has no `.md` file (not counting `cleanup-report-*.md`): show this message and **stop immediately**, doing nothing else.
 
 ```
 📁 Không tìm thấy file plan nào trong plans/.
@@ -21,8 +21,8 @@ Tham số là **tùy chọn**, dùng để giới hạn phạm vi file cần d�
 Chưa có gì để dọn dẹp. Tạo plan bằng `/nqdev:nqdev-task-flow feature` (bước plan), hoặc skill `nqdev-write-plan`.
 ```
 
-2. Resolve **tập file target** theo $ARGUMENTS đúng quy tắc ở trên (danh sách file / regex / toàn bộ nếu bỏ trống). Loại `cleanup-report-*.md` khỏi mọi trường hợp resolve.
-3. Nếu có tham số nhưng tập target resolve ra **rỗng** (không file nào khớp tên đã liệt kê, hoặc regex không match file nào): hiển thị thông báo rồi **dừng ngay**, không tự ý fallback về quét toàn bộ.
+2. Resolve the **target file set** from $ARGUMENTS per the rules above (file list / regex / everything if empty). Always exclude `cleanup-report-*.md`.
+3. If an argument was given but the target set is **empty** (no listed name matches, or the regex matches nothing): show this message and **stop immediately**; never fall back to scanning everything.
 
 ```
 ⚠️ Không tìm thấy file nào khớp với "<tham số đã truyền>" trong plans/.
@@ -30,43 +30,43 @@ Chưa có gì để dọn dẹp. Tạo plan bằng `/nqdev:nqdev-task-flow featu
 Các file hiện có trong plans/: <liệt kê tên file, hoặc "(không có)">
 ```
 
-4. In ra danh sách file target sẽ xử lý trong lần chạy này trước khi sang Bước 1, để user biết rõ phạm vi.
+4. Print the list of target files for this run before Step 1, so the user knows the scope.
 
-## Bước 1 — Thu thập dữ liệu
+## Step 1 — Collect data
 
-- Với **tập file target** (đã resolve ở Bước 0): đọc đầy đủ frontmatter (`type`, `complexity`, `status`/`impact`, `related_issues`, `related_prs`, ...) và toàn bộ nội dung theo mục. Nhận dạng file thuộc khuôn nào theo các mục nó có:
-  - **Plan của `nqdev-task-flow`** (khuôn trong `${CLAUDE_PLUGIN_ROOT}/skills/nqdev-task-flow/references/feature.md`): Mục tiêu, Phạm vi, File dự kiến thay đổi, Các bước, Kiểm thử, Rủi ro và câu hỏi mở; frontmatter `status` là `todo` / `approved` / done
-  - **Pre-Execution Planning** (khuôn của skill `nqdev-write-plan`): mục 1–6 (Bối cảnh, Approach và quyết định đã chốt, Tiến độ, Risks và Unknowns, Tiêu chí hoàn thành, Câu hỏi / Phụ thuộc); plan cũ có thể dùng tên cũ (Phân tích/Bối cảnh, Approach/Strategy, Todo, Risks & Unknowns, Success Criteria, Questions/Dependencies)
-  - **Post-Execution Logging** (khuôn của skill `nqdev-write-plan`): mục 1–7 (Bối cảnh, Công việc đã thực hiện, Files đã thay đổi, Trạng thái hiện tại, Việc còn mở, Bài học rút ra, Tham khảo bên ngoài)
-- Nếu target chỉ là 1 phần của `plans/` (do có tham số lọc): vẫn đọc thêm phần "Bối cảnh"/"Công việc đã thực hiện" của các file **còn lại** trong `plans/` (ngoài target) — chỉ để làm dữ liệu đối chiếu ở Bước 3, không đưa các file này vào diện được sửa.
-- Nếu 1 file không khớp cả 2 template (thiếu frontmatter hoặc cấu trúc mục khác hẳn): vẫn đọc nội dung thô, nhưng ghi chú "không theo template chuẩn" khi báo cáo phát hiện ở file đó — không ép sửa cấu trúc file này trừ khi user xác nhận riêng.
+- For the **target set** (resolved in Step 0): read the full frontmatter (`type`, `complexity`, `status`/`impact`, `related_issues`, `related_prs`, ...) and all content by section. Identify each file's template by its sections:
+  - **`nqdev-task-flow` plan** (template in `${CLAUDE_PLUGIN_ROOT}/skills/nqdev-task-flow/references/feature.md`): Mục tiêu, Phạm vi, File dự kiến thay đổi, Các bước, Kiểm thử, Rủi ro và câu hỏi mở; frontmatter `status` is `todo` / `approved` / done
+  - **Pre-Execution Planning** (`nqdev-write-plan` template): sections 1–6 (Bối cảnh, Approach và quyết định đã chốt, Tiến độ, Risks và Unknowns, Tiêu chí hoàn thành, Câu hỏi / Phụ thuộc); older plans may use old names (Phân tích/Bối cảnh, Approach/Strategy, Todo, Risks & Unknowns, Success Criteria, Questions/Dependencies)
+  - **Post-Execution Logging** (`nqdev-write-plan` template): sections 1–7 (Bối cảnh, Công việc đã thực hiện, Files đã thay đổi, Trạng thái hiện tại, Việc còn mở, Bài học rút ra, Tham khảo bên ngoài)
+- If the target is only part of `plans/` (filtered by argument): also read the "Bối cảnh"/"Công việc đã thực hiện" sections of the **other** files in `plans/`, only as comparison data for Step 3; these files are never edited.
+- A file matching no template (missing frontmatter or very different sections): still read its raw content, but note "không theo template chuẩn" when reporting findings in it; never force a structural fix unless the user confirms separately.
 
-## Bước 2 — Phát hiện trùng lặp nội bộ (trong 1 file)
+## Step 2 — Find duplicates within a file
 
-- Chỉ áp dụng cho **file target**. Trong từng file, so sánh nội dung giữa các mục (không so heading, so nội dung thực chất) để tìm đoạn bị lặp lại — ví dụ cùng một mô tả rủi ro xuất hiện cả ở "Bối cảnh" lẫn "Risks & Unknowns", hoặc cùng một bước công việc bị liệt kê 2 lần trong "Công việc đã thực hiện".
-- Chỉ tính là trùng lặp khi nội dung **giống nhau về ý nghĩa** (paraphrase cũng tính), không phải cụm từ ngắn trùng ngẫu nhiên.
+- **Target files** only. In each file, compare the content of sections (not headings, the actual content) for repeated passages, e.g. the same risk described in both "Bối cảnh" and "Risks & Unknowns", or the same work step listed twice in "Công việc đã thực hiện".
+- Count as duplicate only when the content **means the same** (paraphrases count), not short phrases matching by chance.
 
-## Bước 3 — Phát hiện trùng lặp chéo (giữa nhiều file)
+## Step 3 — Find duplicates across files
 
-- So sánh nội dung "Bối cảnh"/"Phân tích"/"Công việc đã thực hiện" của **mỗi file target** với các file khác trong toàn bộ `plans/` (kể cả file ngoài target, dùng dữ liệu đối chiếu đã đọc ở Bước 1) để tìm 2+ file cùng ghi lại một quyết định/công việc giống nhau.
-- Ưu tiên so sánh các file có slug tên gần giống nhau hoặc cùng chủ đề rõ rệt trước, sau đó mới xét toàn bộ tập file nếu số lượng file còn ít (tránh so sánh chéo O(n²) tốn thời gian khi `plans/` có nhiều file).
-- Nếu phát hiện trùng lặp giữa 1 file target và 1 file **ngoài** target: chỉ đề xuất sửa ở phía file target (xóa/gộp phần trùng), không đụng vào file ngoài target dù nó cũng chứa nội dung trùng.
-- Nếu cả 2 file trùng lặp đều nằm trong target: đề xuất sửa như phát hiện trùng lặp chéo bình thường (có thể hỏi xác nhận sửa ở 1 hoặc cả 2 file, tùy đề xuất cụ thể).
+- Compare the "Bối cảnh"/"Phân tích"/"Công việc đã thực hiện" content of **each target file** with other files across `plans/` (including non-target files, using the comparison data from Step 1) to find 2+ files recording the same decision/work.
+- Compare files with similar slugs or an obvious shared topic first; consider the whole set only when there are few files (avoid O(n²) comparisons when `plans/` is large).
+- Duplicate between a target file and a **non-target** file: propose edits only on the target side (remove/merge the duplicate), never touch the non-target file even if it holds the same content.
+- Both files in the target: propose as a normal cross-file duplicate (may ask to edit one or both files, depending on the proposal).
 
-## Bước 4 — Phát hiện sai sót: frontmatter mâu thuẫn nội dung
+## Step 4 — Find errors: frontmatter contradicting content
 
-Chỉ áp dụng cho **file target**. Với mỗi file, kiểm tra các mâu thuẫn sau giữa frontmatter và nội dung thật:
+**Target files** only. For each file, check these contradictions between frontmatter and actual content:
 
-- `status: completed` (hoặc dòng `**Trạng thái:** ✅ Đã hoàn thành`) nhưng mục "Việc còn mở"/Todo vẫn còn ít nhất 1 dòng `- [ ]` chưa tick.
-- `status: in_progress`/`blocked` nhưng nội dung mục "Trạng thái hiện tại" mô tả rõ ràng là đã xong toàn bộ.
-- Dòng `> **Trạng thái:**` trong body ghi khác với `status` trong frontmatter (VD frontmatter `blocked` nhưng body ghi "🚧 Đang thực hiện").
-- `type`/`complexity`/`impact` rõ ràng không khớp với mô tả trong file (VD `type: bug-fix` nhưng nội dung mô tả toàn bộ là thêm tính năng mới).
+- `status: completed` (or the line `**Trạng thái:** ✅ Đã hoàn thành`) while "Việc còn mở"/Todo still has at least one unticked `- [ ]`.
+- `status: in_progress`/`blocked` while "Trạng thái hiện tại" clearly says everything is done.
+- The body's `> **Trạng thái:**` line differs from the frontmatter `status` (e.g. frontmatter `blocked` but body "🚧 Đang thực hiện").
+- `type`/`complexity`/`impact` clearly mismatch the file's description (e.g. `type: bug-fix` while the content is entirely a new feature).
 
-Không tự suy diễn mâu thuẫn ngoài 4 loại trên — nếu nghi ngờ nhưng không chắc, không liệt kê thành phát hiện.
+Never infer contradictions beyond these 4 kinds; if suspicious but unsure, do not list it as a finding.
 
-## Bước 5 — Trình bày từng phát hiện & xin xác nhận
+## Step 5 — Present each finding and ask for confirmation
 
-Với **mỗi** phát hiện (dedup nội bộ, dedup chéo, hoặc frontmatter mâu thuẫn), in theo format:
+For **each** finding (internal duplicate, cross-file duplicate, or frontmatter contradiction), print in this format (Vietnamese):
 
 ```
 🔎 Phát hiện #<n> — <loại: Trùng lặp nội bộ | Trùng lặp chéo | Frontmatter mâu thuẫn>
@@ -78,14 +78,14 @@ Vấn đề: <mô tả ngắn gọn>
 Áp dụng thay đổi này? (Y/N)
 ```
 
-- Hỏi xác nhận **từng phát hiện một**, không gộp nhiều phát hiện vào 1 lần hỏi.
-- Chỉ ghi đè file khi nhận được **Y** rõ ràng cho đúng phát hiện đó. Mọi câu trả lời khác (N, bỏ qua, không rõ) → giữ nguyên file, ghi nhận là "bỏ qua".
-- Khi sửa: chỉ xóa/gộp phần nội dung trùng lặp đã xác định, hoặc sửa đúng giá trị frontmatter/mục mâu thuẫn đã chỉ ra — không viết lại toàn bộ file, không thêm nội dung mới ngoài phạm vi đã đề xuất, giữ nguyên cấu trúc mục hiện có của file.
-- Không sửa bất kỳ file nào ngoài `plans/`, và trong phạm vi `plans/` cũng **không sửa file nào ngoài tập file target** đã resolve ở Bước 0 — kể cả khi file đó xuất hiện trong 1 phát hiện trùng lặp chéo (xem quy tắc ở Bước 3).
+- Ask about **one finding at a time**, never several in one question.
+- Overwrite a file only on an explicit **Y** for that finding. Any other answer (N, skip, unclear) → leave the file unchanged, record it as "bỏ qua".
+- When editing: only remove/merge the identified duplicate, or fix exactly the frontmatter value/section pointed out; never rewrite the whole file, never add content beyond the proposal, keep the file's existing section structure.
+- Never edit any file outside `plans/`, and within `plans/` **never edit files outside the target set** resolved in Step 0, even when such a file appears in a cross-file finding (see Step 3).
 
-## Bước 6 — Tạo báo cáo tổng hợp
+## Step 6 — Write the summary report
 
-Sau khi đã hỏi xác nhận hết toàn bộ phát hiện, tạo file `plans/cleanup-report-YYYY-MM-DD.md` (YYYY-MM-DD = ngày chạy lệnh) với nội dung:
+After asking about every finding, create `plans/cleanup-report-YYYY-MM-DD.md` (YYYY-MM-DD = run date) with this content (Vietnamese):
 
 ```markdown
 # Plans Cleanup Report — YYYY-MM-DD
@@ -110,4 +110,6 @@ Sau khi đã hỏi xác nhận hết toàn bộ phát hiện, tạo file `plans/
 - Bỏ qua: <n>
 ```
 
-Nếu không có phát hiện nào ở Bước 2–4 (plans/ đã sạch), vẫn tạo báo cáo với nội dung "Không phát hiện trùng lặp hoặc sai sót nào trong lần quét này." — không bỏ qua bước tạo báo cáo.
+If Steps 2–4 found nothing (plans/ is clean), still create the report with "Không phát hiện trùng lặp hoặc sai sót nào trong lần quét này."; never skip the report.
+
+Write all user-facing output in Vietnamese; keep technical terms in English.

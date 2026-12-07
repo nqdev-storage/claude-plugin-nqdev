@@ -2,6 +2,11 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/), phiên bản theo Semantic Versioning.
 
+## [1.1.0] — 2026-12-07
+
+### Changed
+- `SKILL.md`, `references/agent-scope.md`, `references/static-probes.md` và phần hướng dẫn của `references/report-template.md` viết lại bằng tiếng Anh để giảm token khi nạp skill; nội dung, quy tắc và hành vi không đổi. `references/criteria-v3.md` (toàn văn tiêu chí gốc, trích theo số mục) và thân khuôn báo cáo giữ tiếng Việt; nhãn kết quả (Đạt, Không đạt, Có xử lý...) giữ tiếng Việt; cụm trigger tiếng Việt trong `description` giữ nguyên.
+
 ## [1.0.0] — 2026-12-01
 
 ### Added

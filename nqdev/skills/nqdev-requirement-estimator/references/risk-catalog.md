@@ -1,57 +1,57 @@
 # Risk Catalog
 
-Chỉ chọn các mục liên quan đến spec đang phân tích. Với mỗi rủi ro nêu: mức độ (Cao/Trung bình/Thấp), tác động lên estimate, và câu hỏi cần clarify nếu có.
+Pick only items relevant to the spec under analysis. For each risk state: severity (Cao/Trung bình/Thấp), impact on the estimate, and a clarifying question if needed.
 
-## Luôn kiểm tra
+## Always check
 
-Có BRD/PRD: tra mục tương ứng trước (xem `brd-prd-input.md`), chỉ hỏi phần nguồn không trả lời được. Hợp đồng "Cần thêm" ở BRD mục 9 là rủi ro tích hợp.
+With a BRD/PRD: check the matching sections first (see `brd-prd-input.md`), ask only what the source does not answer. "Cần thêm" contracts in BRD section 9 are integration risks.
 
-- Tech stack đã chốt hay cần đề xuất?
-- Team size, seniority, deadline cứng hay mềm?
-- Ai dùng hệ thống (nội bộ hay khách bên ngoài)? Quy mô user, số record, đồng thời bao nhiêu?
-- Source of truth của dữ liệu ở đâu; khi xung đột thì bên nào thắng?
-- Có dữ liệu cũ cần migrate không?
-- Spec còn cụm mở ("và các tính năng khác", "tương tự app X")?
+- Is the tech stack decided or to be proposed?
+- Team size, seniority, hard or soft deadline?
+- Who uses the system (internal or external customers)? User scale, record count, concurrency?
+- Where is the data's source of truth; which side wins on conflict?
+- Is there legacy data to migrate?
+- Does the spec have open-ended phrases ("và các tính năng khác", "tương tự app X")?
 
-## Auth & phân quyền
+## Auth & permissions
 
-- Login đơn giản hay SSO, phân quyền theo role/môi trường/đối tượng?
-- Có audit trail cho thao tác nhạy cảm không?
+- Simple login or SSO; permissions by role/environment/object?
+- Audit trail for sensitive actions?
 
-## Tích hợp
+## Integrations
 
-- API không có docs, không có sandbox/test environment, thay đổi không báo trước.
-- Giới hạn rate limit, chi phí theo lượt gọi, SLA bên thứ ba.
-- Phụ thuộc phía khách hàng (cấp quyền, dữ liệu mẫu, thời gian phản hồi).
+- APIs without docs, without sandbox/test environment, changing without notice.
+- Rate limits, per-call cost, third-party SLA.
+- Customer-side dependencies (access grants, sample data, response time).
 
 ## Real-time / collaboration
 
-- Có nằm trong MVP không? Concurrent users bao nhiêu?
-- Conflict resolution, reconnect, fallback; chi phí hạ tầng.
+- Is it in the MVP? How many concurrent users?
+- Conflict resolution, reconnect, fallback; infrastructure cost.
 
-## Dữ liệu & file / cấu hình (chỉ khi spec thao tác file hoặc config)
+## Data & files / config (only when the spec handles files or config)
 
-- Encoding (UTF-8 vs UTF-16), BOM, trailing whitespace, line ending.
-- Quy ước đặt tên và phân biệt hoa/thường giữa các môi trường.
-- Quyền ghi file trên server production.
-- Xung đột giữa file system và database.
+- Encoding (UTF-8 vs UTF-16), BOM, trailing whitespace, line endings.
+- Naming conventions and case sensitivity across environments.
+- File write permissions on production servers.
+- Conflicts between file system and database.
 
-## UI / thiết bị
+## UI / devices
 
-- Responsive hay mobile native? Trình duyệt/thiết bị hỗ trợ?
-- Accessibility, đa ngôn ngữ, RTL.
+- Responsive or native mobile? Supported browsers/devices?
+- Accessibility, multi-language, RTL.
 
-## Compliance & bảo mật
+## Compliance & security
 
-- Dữ liệu cá nhân, GDPR/PDPA, lưu trữ dữ liệu theo vùng.
-- Yêu cầu pentest, audit, chứng chỉ.
+- Personal data, GDPR/PDPA, data residency.
+- Pentest, audit, certification requirements.
 
 ## AI / ML
 
-- Chất lượng mô hình không estimate được như dev thường: cần giai đoạn PoC, dữ liệu huấn luyện, tiêu chí chấp nhận.
-- Chi phí inference và độ trễ.
+- Model quality cannot be estimated like regular dev: needs a PoC phase, training data, acceptance criteria.
+- Inference cost and latency.
 
-## Hạ tầng & vận hành
+## Infrastructure & operations
 
-- Số môi trường, CI/CD, monitoring, backup.
-- Hạ tầng production (k8s, CDN, load balancer) thường nằm ngoài estimate nếu không nói rõ.
+- Number of environments, CI/CD, monitoring, backup.
+- Production infrastructure (k8s, CDN, load balancer) is usually outside the estimate unless stated.

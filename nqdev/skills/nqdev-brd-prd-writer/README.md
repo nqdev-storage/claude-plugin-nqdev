@@ -1,6 +1,6 @@
 # nqdev-brd-prd-writer
 
-- **Phiên bản:** 2.2.0 · **Tác giả:** QuyIT Platform · **License:** MIT
+- **Phiên bản:** 2.3.0 · **Tác giả:** QuyIT Platform · **License:** MIT
 - **Hỗ trợ:** Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
 
 ## Overview

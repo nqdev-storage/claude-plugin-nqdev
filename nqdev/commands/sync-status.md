@@ -1,22 +1,24 @@
 ---
-description: "Chạy trọn quy trình chốt công việc, theo thứ tự: cập nhật plan, cập nhật Jira, git commit và push"
+description: "Runs the full wrap-up flow in order: update plans, update Jira, git commit and push"
 argument-hint: "[EPIC-KEY hoặc KEY | --no-push | trống]"
 allowed-tools: Bash(git:*), Bash(curl:*), Bash(date:*), Bash(python3:*), Bash(ls:*), Bash(grep:*), Bash(sleep:*), Bash(printenv:*), Read, Edit, Write, Grep, Glob
 model: haiku
 ---
 
-# Chốt công việc: plan, Jira, git
+# Wrap up work: plan, Jira, git
 
-Đầu vào (có thể trống): `$ARGUMENTS`
+Input (may be empty): `$ARGUMENTS`
 
-Chạy lần lượt ba bước, mỗi bước theo đúng hướng dẫn của lệnh tương ứng; dừng và báo nếu một bước lỗi hoặc thiếu bằng chứng, **không** làm tiếp bước sau khi chưa xử lý được.
+Run three steps in order, each exactly per its command's instructions. If a step fails or lacks evidence, stop and report; **never** move on to the next step until it is resolved.
 
-Trước mỗi bước, **đọc toàn bộ file hướng dẫn của lệnh đó** rồi làm đúng theo, kể cả các quy tắc an toàn và điểm hỏi xác nhận (quét secret, không commit lên nhánh mặc định, duyệt trước khi ghi Jira). Không tự chế các bước. File nằm cạnh file này: `${CLAUDE_PLUGIN_ROOT}/commands/sync-plan-status.md`, `sync-jira-status.md`, `sync-git-ship.md` (cài rời thì tìm trong thư mục `commands/` chứa lệnh này). Không đọc được thì dừng và báo.
+Before each step, **read that command's whole instruction file** and follow it, including its safety rules and confirmation points (secret scan, no commits to the default branch, approval before writing to Jira). Never invent steps. The files sit next to this one: `${CLAUDE_PLUGIN_ROOT}/commands/sync-plan-status.md`, `sync-jira-status.md`, `sync-git-ship.md` (standalone install: look in the `commands/` folder holding this command). If unreadable, stop and report.
 
-1. **Plan** theo `/nqdev:sync-plan-status` (không truyền đối số, trừ khi người dùng chỉ định file).
-2. **Jira** theo `/nqdev:sync-jira-status` (truyền mã epic/issue nếu `$ARGUMENTS` có; thiếu biến môi trường Jira thì bỏ qua bước này, nói rõ và vẫn làm bước 3).
-3. **Git** theo `/nqdev:sync-git-ship` (truyền `--no-push` nếu có). Thay đổi của bước 1 nằm trong cùng lần commit; thông điệp commit nêu cả phần việc chính lẫn việc cập nhật plan.
+1. **Plan** per `/nqdev:sync-plan-status` (no arguments unless the user names a file).
+2. **Jira** per `/nqdev:sync-jira-status` (pass the epic/issue key if `$ARGUMENTS` has one; if Jira env vars are missing, skip this step, say so and still do step 3).
+3. **Git** per `/nqdev:sync-git-ship` (pass `--no-push` if given). Step 1's changes go into the same commit; the commit message covers both the main work and the plan update.
 
-Thứ tự này có lý do: plan cần ghi mã Jira và kết quả kiểm thử trước khi commit, còn Jira nên ghi mã commit sau khi push (nếu cần ghi hash thì comment Jira bổ sung sau bước 3, nhưng hỏi người dùng trước khi comment).
+Why this order: the plan must record the Jira key and test results before the commit, and Jira should record the commit after the push (if the hash must be recorded, add a Jira comment after step 3, but ask the user before commenting).
 
-Báo cáo cuối: ba dòng (plan, Jira, git) mỗi dòng nêu kết quả và việc còn mở, kèm danh sách việc người dùng phải tự làm.
+Final report: three lines (plan, Jira, git), each with the result and open items, plus a list of what the user must do themselves.
+
+Write all user-facing output in Vietnamese; keep technical terms in English.

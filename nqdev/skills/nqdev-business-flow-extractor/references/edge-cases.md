@@ -1,13 +1,13 @@
-# Trường hợp khó khi trích xuất luồng
+# Hard cases when extracting a flow
 
-| Tình huống | Cách xử lý |
+| Situation | Handling |
 |---|---|
-| Không tìm thấy entry point | Liệt kê tối đa 5 ứng viên gần nhất kèm `file:line`, hỏi người dùng chọn. Không tự chọn rồi viết như thể chắc chắn. |
-| Logic nằm ngoài source (stored procedure, trigger, cấu hình, rule engine, dịch vụ bên thứ ba) | Mô tả tới chỗ gọi ra ngoài; phần bên trong ghi `[cần xác nhận với BA/dev]` và đưa vào "Câu hỏi còn mở". Có file `.sql` trong repo thì đọc và truy vết như code. |
-| Feature flag, cấu hình theo môi trường | Ghi điều kiện bật/tắt thành nhánh trong sơ đồ; giá trị thật theo môi trường là câu hỏi còn mở. |
-| Code chết hoặc nhánh không ai gọi | Không đưa vào luồng chính. Ghi riêng ở Phụ lục với ghi chú "không thấy nơi gọi". |
-| Nhiều phiên bản cùng tồn tại (v1/v2, controller cũ và mới) | Hỏi phiên bản cần mô tả; không gộp hai phiên bản vào một luồng. |
-| Luồng đi qua nhiều service hoặc queue | Mỗi service là một làn trong sơ đồ (`subgraph`). Với `--depth=external`, đi tiếp qua queue tới consumer; thiếu source của service bên kia thì dừng ở ranh giới và ghi câu hỏi. |
-| Xử lý bất đồng bộ, retry, timeout | Ghi rõ trong luồng lỗi: số lần thử, thời gian chờ, trạng thái dữ liệu khi hết lượt thử (theo code, không theo giả định). |
-| Tài liệu cũ mâu thuẫn với code | Mô tả theo code; ghi mâu thuẫn vào "Câu hỏi còn mở" để BA quyết định. |
-| Yêu cầu quá rộng ("toàn bộ module đơn hàng") | Đề xuất danh sách luồng con, hỏi chọn một luồng chạy trước. |
+| No entry point found | List up to 5 nearest candidates with `file:line` and ask the user to choose. Never pick one yourself and write as if certain. |
+| Logic outside the source (stored procedure, trigger, config, rule engine, third-party service) | Describe up to the outbound call; mark the inside `[cần xác nhận với BA/dev]` and add it to "Câu hỏi còn mở". If `.sql` files exist in the repo, read and trace them like code. |
+| Feature flags, per-environment config | Draw the on/off condition as a branch in the diagram; real values per environment are open questions. |
+| Dead code or branches nobody calls | Keep out of the main flow. Note separately in the appendix as "không thấy nơi gọi". |
+| Several versions coexist (v1/v2, old and new controller) | Ask which version to describe; never merge two versions into one flow. |
+| Flow spans several services or queues | Each service is a lane in the diagram (`subgraph`). With `--depth=external`, follow the queue to the consumer; if the other service's source is missing, stop at the boundary and add a question. |
+| Async processing, retry, timeout | State in the error flow: number of attempts, wait time, data state when attempts run out (per code, not assumptions). |
+| Old docs contradict the code | Describe per code; record the contradiction in "Câu hỏi còn mở" for the BA to decide. |
+| Request too broad ("toàn bộ module đơn hàng") | Propose a list of sub-flows and ask which one to do first. |

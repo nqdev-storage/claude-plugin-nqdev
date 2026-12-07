@@ -1,61 +1,61 @@
-# Red-flag Probes kiểm tĩnh (P1–P8)
+# Static Red-flag Probes (P1–P8)
 
-Định nghĩa gốc ở Mục 5.1 của [criteria-v3.md](criteria-v3.md). Agent không bấm thử được, nên đọc code tìm **dấu hiệu** tính năng đã chống được tình huống bẫy hay chưa. Kết quả là dấu hiệu, không thay việc người chạy probe thật.
+Original definitions are in section 5.1 of [criteria-v3.md](criteria-v3.md). The agent cannot click through, so it reads code for **signals** that the feature defends against each trap. Results are signals, not a replacement for humans running the real probes.
 
-## Chọn probe
+## Choosing probes
 
-1. Xếp tính năng vào một hoặc nhiều loại trong bảng mapping (Mục 5.1). Thuộc nhiều loại thì lấy hợp các probe.
-2. P1–P3 luôn chạy với tính năng có thao tác ghi dữ liệu (tạo, sửa, xoá, duyệt, thanh toán).
-3. Probe không áp dụng ghi N/A kèm lý do một dòng.
+1. Classify the feature into one or more types from the mapping table (section 5.1). With several types, take the union of probes.
+2. P1–P3 always run for features that write data (create, edit, delete, approve, pay).
+3. Non-applicable probes get N/A with a one-line reason.
 
-## Kết quả mỗi probe
+## Result per probe (values stay in Vietnamese)
 
-| Kết quả | Khi nào |
+| Result | When |
 |---|---|
-| Có xử lý | Thấy cơ chế phòng vệ rõ ràng trong code, chỉ được `file:line` |
-| Không thấy xử lý | Đã đọc đủ luồng liên quan mà không thấy cơ chế → ghi finding |
-| Không kết luận được | Cơ chế có thể nằm ở tầng agent không đọc được (gateway, middleware ngoài repo, cấu hình DB) → đưa vào Việc cần người kiểm |
-| N/A | Probe không áp dụng cho loại tính năng này |
+| Có xử lý | A clear defense mechanism is visible in code, with `file:line` |
+| Không thấy xử lý | The related flow was fully read and no mechanism found → record a finding |
+| Không kết luận được | The mechanism may live where the agent cannot read (gateway, middleware outside the repo, DB config) → add to Việc cần người kiểm |
+| N/A | The probe does not apply to this feature type |
 
-Mọi probe "Có xử lý" và "Không thấy xử lý" đều đưa vào Việc cần người kiểm để chạy thật (Mục 5.1: kết quả probe phải ghi lại).
+Every "Có xử lý" and "Không thấy xử lý" probe also goes into Việc cần người kiểm for a real run (section 5.1: probe results must be recorded).
 
-## Dấu hiệu cần tìm
+## Signals to look for
 
 ### P1 — Double-submit
-- **Có xử lý**: idempotency key / request id được kiểm trùng; unique constraint trên khoá nghiệp vụ; kiểm trạng thái trước khi chuyển (`WHERE status = 'pending'`) trong cùng transaction; khoá nút submit phía client **kèm** chặn phía server.
-- **Không thấy xử lý**: tạo bản ghi/trừ tiền ngay khi nhận request, không kiểm trùng; chỉ disable nút ở client.
-- **Severity gợi ý**: Critical với tiền/giao dịch, Major với dữ liệu thường.
+- **Có xử lý**: idempotency key / request id checked for duplicates; unique constraint on the business key; state checked before transition (`WHERE status = 'pending'`) in the same transaction; client submit button disabled **plus** server-side blocking.
+- **Không thấy xử lý**: record created/money deducted on receipt without duplicate check; only the client button is disabled.
+- **Suggested severity**: Critical for money/transactions, Major for regular data.
 
-### P2 — Vượt quyền qua URL/API (IDOR)
-- **Có xử lý**: lấy bản ghi theo id **kèm** điều kiện chủ sở hữu/đơn vị/tenant; policy/guard kiểm quyền trên từng bản ghi; trả 403/404 khi không thuộc quyền.
-- **Không thấy xử lý**: `findById(id)` rồi trả thẳng; chỉ kiểm đăng nhập, không kiểm quyền trên bản ghi; id tuần tự lộ trên URL mà không kiểm.
-- **Severity gợi ý**: Blocker nếu đọc/ghi được dữ liệu người khác.
+### P2 — Privilege escalation via URL/API (IDOR)
+- **Có xử lý**: record fetched by id **with** owner/unit/tenant condition; policy/guard checks permission per record; returns 403/404 when not permitted.
+- **Không thấy xử lý**: `findById(id)` returned directly; only authentication checked, not per-record permission; sequential ids exposed in URLs without checks.
+- **Suggested severity**: Blocker if other users' data can be read/written.
 
-### P3 — Ngắt quãng giữa chừng
-- **Có xử lý**: các bước ghi nằm trong một transaction hoặc có bù trừ (saga, rollback); bước sau kiểm lại trạng thái hiện tại thay vì tin dữ liệu cũ ở client; trạng thái nháp tách khỏi trạng thái chính thức.
-- **Không thấy xử lý**: ghi nhiều bảng không có transaction; bước "Tiếp tục" dùng dữ liệu cũ từ client mà không đọc lại.
+### P3 — Interruption midway
+- **Có xử lý**: write steps in one transaction or with compensation (saga, rollback); later steps re-read current state instead of trusting stale client data; draft state separate from official state.
+- **Không thấy xử lý**: writes to several tables without a transaction; a "Continue" step uses stale client data without re-reading.
 
-### P4 — Dữ liệu biên & đặc biệt
-- **Có xử lý**: validate khoảng giá trị (0, âm, cực lớn) theo BRD; giới hạn độ dài; query tham số hoá/ORM; encode khi render; collation/encoding hỗ trợ Unicode.
-- **Không thấy xử lý**: nối chuỗi SQL; render HTML thô từ dữ liệu người dùng; kiểu số không chặn âm khi BRD không cho phép; cột chuỗi không hỗ trợ Unicode.
+### P4 — Boundary & special data
+- **Có xử lý**: value ranges (0, negative, huge) validated per BRD; length limits; parameterized queries/ORM; encoding on render; Unicode-capable collation/encoding.
+- **Không thấy xử lý**: string-concatenated SQL; raw HTML rendered from user data; numeric types not blocking negatives when the BRD forbids them; string columns without Unicode support.
 
-### P5 — Xoá/sửa dữ liệu đã dùng ở nơi khác
-- **Có xử lý**: foreign key với hành vi rõ (restrict/cascade đúng BRD); kiểm tham chiếu trước khi xoá; soft delete và các truy vấn lọc bản ghi đã xoá.
-- **Không thấy xử lý**: xoá cứng không kiểm tham chiếu; soft delete nhưng truy vấn khác vẫn trả bản ghi đã xoá.
+### P5 — Deleting/editing data used elsewhere
+- **Có xử lý**: foreign keys with explicit behavior (restrict/cascade per BRD); references checked before delete; soft delete with queries filtering deleted records.
+- **Không thấy xử lý**: hard delete without reference check; soft delete but other queries still return deleted records.
 
-### P6 — Timezone & format ngày tháng
-- **Có xử lý**: lưu UTC (hoặc kiểu có timezone) và đổi khi hiển thị; parse ngày theo format cố định; mốc "hôm nay/cuối tháng" tính theo timezone nghiệp vụ.
-- **Không thấy xử lý**: dùng giờ máy chủ cho mốc nghiệp vụ; parse chuỗi ngày không chỉ định format; so sánh ngày lẫn timezone.
+### P6 — Timezone & date formats
+- **Có xử lý**: stored in UTC (or a timezone-aware type) and converted on display; dates parsed with a fixed format; "today/end of month" computed in the business timezone.
+- **Không thấy xử lý**: server time used for business cutoffs; date strings parsed without a format; comparisons mixing timezones.
 
-### P7 — Session/token hết hạn
-- **Có xử lý**: token có hạn; refresh hoặc trả 401 rõ ràng và client xử lý; logout huỷ token phía server khi BRD yêu cầu; thao tác dở dang không mất dữ liệu khi phải đăng nhập lại.
-- **Không thấy xử lý**: token không hạn; lỗi 401 bị nuốt; logout chỉ xoá ở client trong khi BRD yêu cầu thu hồi.
+### P7 — Session/token expiry
+- **Có xử lý**: tokens expire; refresh or a clear 401 handled by the client; logout revokes the token server-side when the BRD requires; in-progress work not lost when re-login is needed.
+- **Không thấy xử lý**: non-expiring tokens; 401 swallowed; logout only clears the client while the BRD requires revocation.
 
-### P8 — Đồng thời (concurrency)
-- **Có xử lý**: optimistic locking (version/rowversion, ETag) hoặc khoá bi quan (`SELECT ... FOR UPDATE`); cập nhật có điều kiện; báo xung đột cho người dùng.
-- **Không thấy xử lý**: đọc rồi ghi đè toàn bộ bản ghi không kiểm phiên bản; cộng trừ số dư bằng giá trị đọc trước đó.
-- **Severity gợi ý**: Critical với tồn kho, số dư, đặt chỗ.
+### P8 — Concurrency
+- **Có xử lý**: optimistic locking (version/rowversion, ETag) or pessimistic locking (`SELECT ... FOR UPDATE`); conditional updates; conflicts reported to the user.
+- **Không thấy xử lý**: read then overwrite the whole record without version check; balances incremented/decremented from previously read values.
+- **Suggested severity**: Critical for inventory, balances, reservations.
 
-## Ghi vào báo cáo
+## Recording in the report
 
-Bảng Probes trong báo cáo: một dòng mỗi tính năng, cột P1–P8 ghi kết quả ở trên. Mỗi ô "Không thấy xử lý" có một finding tương ứng (loại Bug, mã Pxx trong cột BR/AC).
+The report's Probes table: one row per feature, columns P1–P8 with the results above. Each "Không thấy xử lý" cell has a matching finding (type Bug, code Pxx in the BR/AC column).

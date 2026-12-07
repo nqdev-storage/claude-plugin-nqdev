@@ -1,43 +1,43 @@
-# Đầu vào là BRD/PRD (từ nqdev-brd-prd-writer)
+# Input is a BRD/PRD (from nqdev-brd-prd-writer)
 
-Chỉ đọc file, không sửa. Khuôn BRD của repo (`docs/brd/_TEMPLATE.md`) thắng khuôn đóng kèm; nếu tên mục khác thì tra theo nghĩa.
+Read files only, never edit. The repo's BRD template (`docs/brd/_TEMPLATE.md`) beats the bundled template; if section names differ, match by meaning.
 
-## Đọc gì, ở đâu
+## What to read, where
 
-| Cần biết | Tra ở (BRD) |
+| Need | Look in (BRD) |
 |---|---|
-| Phạm vi, giai đoạn | Mục 1 và cột "Giai đoạn" của mục 4 |
-| Tác nhân, ai dùng | Mục 3 |
-| Đơn vị estimate | Mục 4 (BR); PRD mục 5 (FR, trỏ về BR) |
-| Tiêu chí nghiệm thu | Mục 7 (AC) |
-| Dữ liệu, PII, thời gian lưu | Mục 8 |
-| Tích hợp module khác | Mục 9 |
-| Hệ cũ cần đối chiếu/migrate | Mục 10 |
-| Sản lượng, độ trễ, bảo mật | Mục 11 |
-| Điểm còn mở | Mục 12 "Câu hỏi mở" (cột "Hỏi ai", "Chặn BR nào") |
+| Scope, phases | Section 1 and the "Giai đoạn" column of section 4 |
+| Actors, who uses it | Section 3 |
+| Estimate unit | Section 4 (BR); PRD section 5 (FR, pointing to BR) |
+| Acceptance criteria | Section 7 (AC) |
+| Data, PII, retention | Section 8 |
+| Integration with other modules | Section 9 |
+| Legacy system to compare/migrate | Section 10 |
+| Volume, latency, security | Section 11 |
+| Open points | Section 12 "Câu hỏi mở" (columns "Hỏi ai", "Chặn BR nào") |
 
-Tra các mục trên trước, chỉ hỏi người dùng phần BRD/PRD không trả lời được.
+Check these sections first; ask the user only what the BRD/PRD does not answer.
 
-## Quy tắc estimate
+## Estimate rules
 
-1. **Đơn vị là BR (PRD: FR).** Mỗi dòng estimate ghi mã phủ, ví dụ `BR-INVOICE-001, 002`. Được gom BR nhỏ cùng một tính năng thành một dòng nhưng phải liệt kê mã. BR không có dòng nào thì liệt kê riêng ở cuối. BR "Đã bỏ" không estimate, chỉ ghi chú đã bỏ qua.
-2. **Giai đoạn theo nguồn.** Dùng nguyên cột "Giai đoạn". BR không ghi giai đoạn thì xếp tạm theo ưu tiên và ghi "chưa có trong nguồn". Muốn đề xuất khác: gắn nhãn "đề xuất đổi" kèm lý do, không ghi đè.
-3. **`[cần xác nhận]` và "Câu hỏi mở".** BR bị chặn thì dùng range rộng và ghi câu hỏi chặn nó (số `#` trong mục 12). Câu hỏi clarify lấy từ "Câu hỏi mở" trước, tối đa 5, ưu tiên câu làm đổi estimate nhiều nhất; phần còn lại chỉ tham chiếu số `#`, không viết lại. NFR còn `[cần xác nhận]` (mục 11) thì không estimate như đã rõ.
-4. **Tích hợp.** Dòng "Cần thêm" ở mục 9 là rủi ro tích hợp: nêu trong Rủi ro và cộng hệ số tích hợp nếu hợp đồng chưa có docs/test env.
-5. **Hệ cũ.** Mục 10 có hành vi "Giữ/Đổi" kèm dữ liệu cần migrate thì nêu trong Exclusions hoặc estimate riêng nếu nguồn yêu cầu rõ; không tự cộng migrate.
+1. **The unit is the BR (PRD: FR).** Each estimate row lists the codes it covers, e.g. `BR-INVOICE-001, 002`. Small BRs of the same feature may be grouped into one row, but the codes must be listed. BRs with no row are listed separately at the end. BRs marked "Đã bỏ" are not estimated, only noted as skipped.
+2. **Phases follow the source.** Use the "Giai đoạn" column as is. BRs without a phase are placed tentatively by priority and marked "chưa có trong nguồn". To propose something different: label it "đề xuất đổi" with a reason; never override.
+3. **`[cần xác nhận]` and "Câu hỏi mở".** A blocked BR gets a wide range and the question blocking it (the `#` number in section 12). Clarifying questions come from "Câu hỏi mở" first, at most 5, prioritizing those that change the estimate most; the rest are referenced by `#` only, not rewritten. NFRs still tagged `[cần xác nhận]` (section 11) are not estimated as if settled.
+4. **Integrations.** "Cần thêm" rows in section 9 are integration risks: list them under Risks and add the integration factor if the contract has no docs/test env yet.
+5. **Legacy system.** If section 10 has "Giữ/Đổi" behavior with data to migrate, list it under Exclusions or estimate it separately if the source explicitly asks; never add migration on your own.
 
-## Nhiều file, nhiều module
+## Multiple files, multiple modules
 
-- Mỗi module một file BRD. Đọc từng file, estimate theo BR, tổng hợp một lần.
-- Tính năng vắt ngang module: module giữ logic chính tính đầy đủ; module kia chỉ tính phần của mình (BR trỏ mã BR của module chính). Không cộng hai lần.
-- Hợp đồng/sự kiện giữa hai module ghi ở mục 9 của cả hai file: tính một lần, nêu ở module cung cấp.
+- One BRD file per module. Read each, estimate by BR, summarize once.
+- Cross-module features: the module holding the main logic is estimated in full; the other module counts only its own part (its BR points to the main module's BR code). Never count twice.
+- Contracts/events between two modules recorded in section 9 of both files: count once, under the providing module.
 
-## Khi nguồn lệch nhau
+## When sources disagree
 
-BRD/PRD và mô tả của người dùng nói khác nhau: không tự chọn. Ghi mâu thuẫn vào câu hỏi clarify, estimate tạm theo BRD/PRD và nói rõ đã chọn như vậy.
+If the BRD/PRD and the user's description differ: do not choose yourself. Record the conflict as a clarifying question, estimate tentatively per the BRD/PRD and say that choice was made.
 
-## Không làm
+## Do not
 
-- Không ghi vào `docs/brd`, `docs/prd`; không sửa mã BR/AC/UC/FR.
-- Không viết thêm yêu cầu mới; yêu cầu thiếu thì nêu thành câu hỏi và gợi ý `nqdev-brd-prd-writer` cập nhật.
-- Không dựng ngược yêu cầu từ source code.
+- Write to `docs/brd`, `docs/prd`; edit BR/AC/UC/FR codes.
+- Add new requirements; raise missing ones as questions and suggest `nqdev-brd-prd-writer` update them.
+- Reverse-engineer requirements from source code.

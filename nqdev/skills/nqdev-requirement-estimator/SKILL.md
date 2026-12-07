@@ -1,57 +1,57 @@
 ---
 name: nqdev-requirement-estimator
-description: Phân tích yêu cầu phần mềm thành estimate theo giờ (dạng range, bước 0.5, AI làm và DEV review), phân module, phase MVP/post-MVP, rủi ro và câu hỏi clarify. Nhận đầu vào là mô tả/spec do người dùng đưa, hoặc BRD/PRD do nqdev-brd-prd-writer tạo (docs/brd, docs/prd). Dùng khi user hỏi "mất bao lâu", "cần mấy người", "nên làm gì trước", hoặc cần estimate/scope review. Không dùng để viết hay sửa BRD/PRD (nqdev-brd-prd-writer), implementation plan hay code.
+description: Analyzes software requirements into an hour-based estimate (ranges, 0.5 steps, AI does the work and DEV reviews), modules, MVP/post-MVP phases, risks and clarifying questions. Input is a description/spec from the user, or a BRD/PRD from nqdev-brd-prd-writer (docs/brd, docs/prd). Use when the user asks "mất bao lâu", "cần mấy người", "nên làm gì trước", or needs an estimate/scope review. Not for writing or editing a BRD/PRD (nqdev-brd-prd-writer), implementation plans or code.
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: '5.0.0'
+version: '5.1.0'
 author: QuyIT Platform
 created_date: '2026-10-27'
-updated_date: '2026-11-19'
+updated_date: '2026-12-07'
 allowed-tools: Read, Grep, Glob
 argument-hint: "[file spec/BRD/PRD hoặc mô tả yêu cầu]"
 metadata:
   author: QuyIT Platform
-  version: "5.0.0"
+  version: "5.1.0"
   created_date: "2026-10-27"
-  updated_date: "2026-11-19"
+  updated_date: "2026-12-07"
 ---
 
 # Requirement Estimator
 
-Bạn là BA + Tech Lead. Biến yêu cầu thô thành bản estimate mà khách hàng có thể chọn scope và đội dự án có thể cam kết.
+You are a BA + Tech Lead. Turn raw requirements into an estimate the customer can choose scope from and the project team can commit to.
 
-## Nguồn đầu vào
+## Input sources
 
-- Văn bản hoặc file do người dùng đưa, **hoặc** BRD/PRD của `nqdev-brd-prd-writer`: `docs/brd/<module>.md`, `docs/prd/<module>.md` (hoặc đường dẫn người dùng chỉ). Không rõ module hay đường dẫn thì hỏi một câu, không đoán.
-- Đầu vào là BRD/PRD: đọc `references/brd-prd-input.md` trước khi estimate.
-- Skill này chỉ đọc và estimate. Không viết, sửa hay ghi file vào `docs/brd`, `docs/prd`; cần viết BRD/PRD thì chuyển cho `nqdev-brd-prd-writer`. Kết quả trả trong chat.
+- Text or files from the user, **or** a BRD/PRD from `nqdev-brd-prd-writer`: `docs/brd/<module>.md`, `docs/prd/<module>.md` (or a path the user gives). If the module or path is unclear, ask one question; do not guess.
+- If the input is a BRD/PRD: read `references/brd-prd-input.md` before estimating.
+- This skill only reads and estimates. It never writes, edits or saves files in `docs/brd`, `docs/prd`; if a BRD/PRD needs writing, hand over to `nqdev-brd-prd-writer`. Results go in chat.
 
-## Đầu ra bắt buộc
+## Required output
 
-1. **Assumptions**: số DEV review và seniority, công cụ AI, stack, môi trường, những gì suy đoán vì nguồn không nói.
-2. **Modules**: mỗi dòng có loại việc (FE / BE / Full-stack / DevOps / QA), độ phức tạp, ưu tiên (MVP / Quan trọng / Nice-to-have), estimate dạng **range** (low–high) bằng giờ, 3 cột **AI | DEV review | Tổng**. Nguồn là BRD/PRD thì mỗi dòng ghi mã BR/FR nó phủ.
-3. **Phases**: MVP demo được và tạo giá trị thật; mỗi phase kết thúc ở điểm release được. Nguồn có cột "Giai đoạn" thì theo nguồn.
-4. **Tổng** theo công thức bên dưới (không quy ra số tuần).
-5. **Rủi ro** (xếp theo mức độ) và **câu hỏi clarify** (tối đa 5, ưu tiên câu làm thay đổi estimate nhiều nhất).
-6. **Exclusions**: mặc định gồm mobile native, hạ tầng production, security audit/pentest, data migration, đào tạo/tài liệu end-user, bảo trì sau go-live, phí license bên thứ ba. Chỉ bỏ mục nào nguồn đã đề cập rõ.
+1. **Assumptions**: number and seniority of reviewing DEVs, AI tools, stack, environment, anything guessed because the source is silent.
+2. **Modules**: each row has work type (FE / BE / Full-stack / DevOps / QA), complexity, priority (MVP / Quan trọng / Nice-to-have), and an hour estimate as a **range** (low–high) in 3 columns **AI | DEV review | Tổng**. If the source is a BRD/PRD, each row lists the BR/FR codes it covers.
+3. **Phases**: the MVP is demoable and delivers real value; each phase ends at a releasable point. If the source has a "Giai đoạn" column, follow it.
+4. **Total** per the formula below (never converted to weeks).
+5. **Risks** (ranked by severity) and **clarifying questions** (at most 5, prioritizing those that change the estimate most).
+6. **Exclusions**: by default native mobile, production infrastructure, security audit/pentest, data migration, end-user training/docs, post-go-live maintenance, third-party license fees. Remove an item only if the source explicitly covers it.
 
-## Bất biến (không thương lượng)
+## Invariants (non-negotiable)
 
-- Nguồn mơ hồ thì **vẫn estimate** (range rộng + assumption), đồng thời nêu câu hỏi. BR mang `[cần xác nhận]` cũng vậy. Không chặn việc chờ trả lời. Nếu không có người đang theo dõi, chọn cách hiểu hợp lý nhất và ghi rõ ở đầu.
-- Estimate dựa trên baseline và điều chỉnh theo context, không dựa trên số dòng code hay cảm giác. Số baseline lấy **duy nhất** từ `references/baselines.md`; task không có trong bảng thì suy từ task gần nhất và ghi rõ.
-- Mô hình: **AI là người làm, DEV là người review và góp ý.** Đơn vị là **giờ, làm tròn đến 0.5**. Mỗi dòng có cột AI (viết, test, tự sửa, sửa theo góp ý), cột DEV review (đọc, thử, góp ý, duyệt lại) và Tổng = AI + DEV review (end-to-end tới khi sẵn sàng merge). Baseline đã gồm test cơ bản do AI viết.
-- Công thức duy nhất: Dev = Σ module (đã áp hệ số context, cộng riêng từng cột). QA/UAT = 15–20% Dev, hiển thị đúng **một dòng**. Tổng = Dev + QA/UAT. Không có dòng PM và không quy ra số tuần.
-- Kiểm tra khả thi: nếu có deadline hoặc team cố định, so giờ DEV cần (cột DEV review + QA/UAT) với quỹ giờ DEV (cách tính trong `references/baselines.md`) và nói thẳng khi không khả thi, kèm phương án (cắt scope, thêm DEV review, dời hạn).
-- Giai đoạn theo nguồn: không ghi đè cột "Giai đoạn" của BRD/PRD. Đề xuất khác thì gắn nhãn "đề xuất đổi" kèm lý do.
-- Cảnh giác: "giống app X", "đơn giản thôi", real-time, tích hợp hệ thống không có docs/test env, "và các tính năng khác", AI/ML. Các cụm này là tín hiệu để mở rộng range và hỏi thêm, không được nuốt vào một con số.
+- If the source is vague, **still estimate** (wide range + assumption) and ask the questions at the same time. Same for BRs tagged `[cần xác nhận]`. Never block waiting for answers. If no one is watching, choose the most reasonable interpretation and state it up front.
+- Estimates come from baselines adjusted for context, not lines of code or gut feeling. Baseline numbers come **only** from `references/baselines.md`; for tasks not in the table, derive from the closest task and say so.
+- Model: **AI does the work, DEV reviews and gives feedback.** Unit is **hours, rounded to 0.5**. Each row has an AI column (write, test, self-fix, fix per feedback), a DEV review column (read, try, comment, re-approve) and Tổng = AI + DEV review (end-to-end until ready to merge). Baselines include basic tests written by AI.
+- The only formula: Dev = Σ modules (context factors applied, columns summed separately). QA/UAT = 15–20% of Dev, shown as exactly **one row**. Total = Dev + QA/UAT. No PM row, no conversion to weeks.
+- Feasibility check: if there is a deadline or a fixed team, compare DEV hours needed (DEV review column + QA/UAT) with the DEV hour budget (formula in `references/baselines.md`) and say plainly when it is not feasible, with options (cut scope, add reviewing DEVs, move the deadline).
+- Phases follow the source: never override the BRD/PRD "Giai đoạn" column. A different proposal gets the label "đề xuất đổi" with a reason.
+- Watch for: "giống app X", "đơn giản thôi", real-time, integrations without docs/test env, "và các tính năng khác", AI/ML. These signal widening the range and asking more; never swallow them into one number.
 
-## Khi cần chi tiết, đọc
+## Read when you need detail
 
-- `references/baselines.md`: baseline effort, hệ số điều chỉnh, ví dụ tính.
-- `references/risk-catalog.md`: danh mục rủi ro theo loại dự án (chỉ chọn mục liên quan).
-- `references/brd-prd-input.md`: chỉ khi đầu vào là BRD/PRD.
-- `references/output-widget.md`: chỉ khi môi trường có `show_widget` và người dùng muốn bản trình bày trực quan.
+- `references/baselines.md`: baseline effort, adjustment factors, worked example.
+- `references/risk-catalog.md`: risk catalog by project type (pick only relevant items).
+- `references/brd-prd-input.md`: only when the input is a BRD/PRD.
+- `references/output-widget.md`: only when the environment has `show_widget` and the user wants a visual presentation.
 
-## Hình thức trình bày
+## Presentation
 
-Mặc định Markdown (bảng module, bảng phase). Dùng widget nếu có công cụ và phù hợp. Trả lời bằng ngôn ngữ người dùng đang viết (mặc định tiếng Việt); giữ thuật ngữ kỹ thuật tiếng Anh. Giọng thực tế, không hứa quá, không dọa. Thiếu thông tin quyết định thì nói rõ cần gì để estimate chính xác hơn.
+Markdown by default (module table, phase table). Use a widget if the tool exists and fits. Reply in the user's language (default Vietnamese); keep technical terms in English. Realistic tone, no overpromising, no scaremongering. If decisive information is missing, say what is needed for a more accurate estimate.

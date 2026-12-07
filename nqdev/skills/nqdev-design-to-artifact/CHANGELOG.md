@@ -1,5 +1,10 @@
 # Changelog — nqdev-design-to-artifact
 
+## [3.7.0] — 2026-12-07
+
+### Changed
+- SKILL.md, SYSTEM_PROMPT.md, `references/*` và chú thích `agents/openai.yaml` viết lại bằng tiếng Anh để tiết kiệm token; câu hỏi/lựa chọn hiển thị cho người dùng, nhãn "xấp xỉ", USER_PROMPT.md và `templates/` giữ tiếng Việt.
+
 ## [3.6.1] - 2026-12-07
 
 ### Changed

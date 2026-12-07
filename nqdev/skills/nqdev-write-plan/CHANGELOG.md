@@ -2,6 +2,11 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/), phiên bản theo Semantic Versioning.
 
+## [1.12.0] — 2026-12-07
+
+### Changed
+- `SKILL.md` và phần giải thích ngoài khuôn của `references/example-plan.md` viết lại bằng tiếng Anh để giảm token khi nạp skill; nội dung, quy tắc và hành vi không đổi. Template Pre/Post, tên mục (*Ghi nhận thời gian*, *File giao việc*, *Giao việc cho OpenCode*...), tiêu đề cột, giá trị trạng thái và thân hai ví dụ giữ tiếng Việt vì là output và được `nqdev-task-flow` tham chiếu theo tên; cụm trigger tiếng Việt trong `description` giữ nguyên.
+
 ## [1.11.0] — 2026-12-07
 
 ### Added

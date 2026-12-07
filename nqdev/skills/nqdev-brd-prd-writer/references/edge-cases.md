@@ -1,19 +1,19 @@
 # Edge cases
 
-| Tình huống | Xử lý |
+| Situation | Handling |
 |---|---|
-| Không rõ module | Hỏi trước khi viết. Repo có bảng module trong `docs/brd/README.md` thì đưa danh sách đó làm lựa chọn |
-| Module không có trong bảng của README | Không tự thêm vào bảng. Hỏi người dùng tên file, rồi nhắc owner bổ sung bảng |
-| File `docs/brd/<module>.md` đã tồn tại | Cập nhật tại chỗ, giữ mã cũ, cấp số tiếp theo, thêm dòng "Lịch sử thay đổi". Không viết đè từ đầu |
-| Bỏ một yêu cầu đã phát hành | Giữ dòng và mã, ghi "Đã bỏ" + lý do ở cột Ghi chú; AC liên quan ghi "Đã bỏ" tương ứng |
-| Tính năng vắt ngang nhiều module | Module giữ logic chính viết BR đầy đủ; module kia viết phần của mình, trỏ mã BR module chính; ghi hợp đồng/sự kiện ở mục 9 cả hai file. Chỉ được giao một module thì viết module đó và liệt kê phần cần owner kia viết vào "Câu hỏi mở" |
-| Đầu vào quá mỏng (1–2 câu) | Hỏi 1 lượt tối đa 4 câu; không có người trả lời thì giữ đủ 13 mục, điền `[cần xác nhận]`, ghi "Độ đầy đủ: thấp" ở dòng Nguồn |
-| Hai yêu cầu mâu thuẫn | Không tự chọn. Ghi cả hai vào "Câu hỏi mở" kèm nguồn và người quyết định; BR liên quan gắn `[cần xác nhận]` |
-| Yêu cầu là giải pháp kỹ thuật ("dùng Redis") | BR nêu nhu cầu nghiệp vụ gốc; giải pháp ghi ở Ghi chú kèm `[cần xác nhận: lý do nghiệp vụ]` |
-| Yêu cầu không đo được ("nhanh", "dễ dùng") | Không đưa vào AC. Ghi `[cần xác nhận: ngưỡng đo được]` và thêm vào "Câu hỏi mở" |
-| Số liệu chỉ có ở hệ cũ, chưa ai chốt | Ghi ở mục 10 với nguồn; không chép sang mục 6 hay 11 như quy tắc mới khi chưa có căn cứ độc lập |
-| Dự án không có hệ cũ | Mục 10 giữ tiêu đề, ghi "Không áp dụng" + lý do |
-| Khuôn repo khác khuôn đóng kèm | Theo khuôn repo, không "sửa cho giống" khuôn đóng kèm |
-| Người dùng muốn PRD | Viết BRD trước (hoặc dùng BRD đã có), rồi PRD theo `prd-template.md`, FR trỏ về BR |
-| Đòi ước lượng | Không làm trong skill này; gợi ý `nqdev-requirement-estimator` |
-| Đưa source code | Nói rõ skill không dựng yêu cầu từ code; đề nghị người dùng đưa tài liệu hệ cũ hoặc mô tả hành vi cần giữ. Chỉ dùng code khi người dùng nói rõ là bối cảnh phụ: hành vi đọc từ code chỉ ghi ở mục 10 kèm nguồn (file) và `[cần xác nhận]`, không tính là căn cứ để "Giữ". Người dùng muốn tài liệu luồng nghiệp vụ dựng từ code thì gợi ý skill `nqdev-business-flow-extractor` (không tự chuyển) |
+| Module unclear | Ask before writing. If the repo has a module table in `docs/brd/README.md`, offer that list as choices |
+| Module not in the README table | Never add it to the table yourself. Ask the user for the file name, then remind the owner to update the table |
+| `docs/brd/<module>.md` already exists | Update in place, keep old codes, assign next numbers, add a "Lịch sử thay đổi" line. Never rewrite from scratch |
+| Dropping a released requirement | Keep the row and code, write "Đã bỏ" + reason in the Ghi chú column; related ACs marked "Đã bỏ" accordingly |
+| Feature spans several modules | The module with the main logic writes full BRs; the other writes its part, pointing to the main module's BR codes; record contracts/events in section 9 of both files. If only one module is assigned, write that one and list the part the other owner must write under "Câu hỏi mở" |
+| Input too thin (1–2 sentences) | Ask one round of at most 4 questions; if no one answers, keep all 13 sections, fill `[cần xác nhận]`, write "Độ đầy đủ: thấp" in the Nguồn line |
+| Two requirements conflict | Do not choose. Record both in "Câu hỏi mở" with sources and who decides; tag related BRs `[cần xác nhận]` |
+| Requirement is a technical solution ("dùng Redis") | The BR states the underlying business need; the solution goes in Ghi chú with `[cần xác nhận: lý do nghiệp vụ]` |
+| Unmeasurable requirement ("nhanh", "dễ dùng") | Keep it out of ACs. Write `[cần xác nhận: ngưỡng đo được]` and add to "Câu hỏi mở" |
+| Numbers exist only in the legacy system, not agreed | Record in section 10 with the source; never copy to section 6 or 11 as a new rule without independent grounds |
+| Project has no legacy system | Section 10 keeps its heading, write "Không áp dụng" + reason |
+| Repo template differs from the bundled one | Follow the repo template; never "fix" it to look like the bundled one |
+| User wants a PRD | Write the BRD first (or use the existing one), then the PRD per `prd-template.md`, FRs pointing to BRs |
+| Asks for an estimate | Not in this skill; suggest `nqdev-requirement-estimator` |
+| Gives source code | State that the skill does not build requirements from code; ask for legacy docs or a description of behavior to keep. Use code only when the user says it is secondary context: behavior read from code goes only in section 10 with its source (file) and `[cần xác nhận]`, and does not count as grounds for "Giữ". If the user wants a business flow document built from code, suggest `nqdev-business-flow-extractor` (do not switch yourself) |

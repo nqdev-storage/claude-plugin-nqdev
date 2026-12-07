@@ -4,6 +4,11 @@ Format: `## [version] — date`. Versions follow Semantic Versioning (MAJOR.MINO
 
 ---
 
+## [1.10.0] — 2026-12-07
+
+### Changed
+- SKILL.md viết lại bằng tiếng Anh để tiết kiệm token; khối policy code-rules.md nguyên văn và `templates/` giữ nguyên; `manifest.json` cập nhật version.
+
 ## [1.9.0] — 2026-12-05
 
 ### Added

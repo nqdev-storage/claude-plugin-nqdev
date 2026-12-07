@@ -1,14 +1,14 @@
 ---
-description: Truy vấn Jira (Atlassian) qua REST API — search theo JQL, list theo project, xem epic + subtasks, transition trạng thái, tạo issue mới (epic/sprint/fix-version/labels/estimate). Mặc định ẩn issue Done khỏi mọi kết quả liệt kê.
+description: Queries Jira (Atlassian) via REST API — JQL search, list by project, epic + subtasks, status transitions, create issues (epic/sprint/fix-version/labels/estimate). Hides Done issues from every list result by default.
 argument-hint: "menu | search --jql \"...\" [--status \"...\"] | list --project KEY [--status \"...\"] | epic --key KEY [--status \"...\"] | transition --key KEY --status \"...\" | estimate --key KEY --original \"...\" | create --project KEY --summary \"...\" [--type \"...\"] [--description \"...\"] [--epic KEY] [--sprint \"...\" | --no-sprint] [--fix-version \"...\" | --no-fix-version] [--labels \"...\"] [--original \"...\"]"
 allowed-tools: Bash(curl:*), Bash(date:*), Bash(printenv:*)
 ---
 
 # Jira Tracker (nqdev) — $ARGUMENTS
 
-## Bước 0 — Nếu $ARGUMENTS rỗng hoặc là `menu`
+## Step 0 — If $ARGUMENTS is empty or `menu`
 
-Hiển thị NGAY khối menu bên dưới rồi DỪNG — không gọi API, không cần kiểm tra credentials.
+Show the menu block below (verbatim, Vietnamese) IMMEDIATELY, then STOP — no API calls, no credential check.
 
 ```
 📋 /nqdev:tracker-jira-nqdev — Jira Cloud (<your-domain>.atlassian.net)
@@ -39,35 +39,30 @@ Ví dụ:
 Cần cấu hình trước: JIRA_BASE_URL, JIRA_EMAIL, JIRA_API_TOKEN (xem mục "Cấu hình bắt buộc" bên dưới)
 ```
 
-## Cấu hình bắt buộc (biến môi trường, KHÔNG hardcode, KHÔNG ghi vào file)
 
-- `JIRA_BASE_URL` — bắt buộc đặt, ví dụ `https://<your-domain>.atlassian.net` (không có giá trị mặc định)
-- `JIRA_EMAIL` — email tài khoản Atlassian gắn với token
-- `JIRA_API_TOKEN` — tạo tại https://id.atlassian.com/manage-profile/security/api-tokens
+## Cấu hình bắt buộc (required env vars; NEVER hardcode, NEVER write to files)
 
-Kiểm tra trước lần gọi API đầu tiên bằng `printenv JIRA_BASE_URL JIRA_EMAIL` và `printenv JIRA_API_TOKEN > /dev/null` (chỉ xem mã thoát, không in token). Nếu thiếu biến nào: dừng lại, yêu cầu người dùng `export JIRA_EMAIL=... JIRA_API_TOKEN=... JIRA_BASE_URL=...` trước khi chạy tiếp.
-**Không bao giờ hỏi xin token qua chat, không echo/log/ghi giá trị token ra bất kỳ file nào.**
+- `JIRA_BASE_URL` — required, e.g. `https://<your-domain>.atlassian.net` (no default)
+- `JIRA_EMAIL` — email of the Atlassian account owning the token
+- `JIRA_API_TOKEN` — create at https://id.atlassian.com/manage-profile/security/api-tokens
 
-## Parse hành động từ $ARGUMENTS
+Check before the first API call with `printenv JIRA_BASE_URL JIRA_EMAIL` and `printenv JIRA_API_TOKEN > /dev/null` (exit code only, never print the token). If any is missing: stop and ask the user to `export JIRA_EMAIL=... JIRA_API_TOKEN=... JIRA_BASE_URL=...` before continuing.
+**Never ask for the token in chat, never echo/log/write the token value to any file.**
 
-(Trường hợp `menu`/rỗng đã xử lý ở Bước 0 — các action dưới đây đều cần credentials.)
+## Parsing the action from $ARGUMENTS
 
-### Quy tắc lọc mặc định: ẩn issue Done (áp dụng cho `search`, `list`, `epic`)
+(`menu`/empty is handled in Step 0; every action below needs credentials.)
 
-Đây là hành vi mặc định của toàn bộ lệnh liệt kê, **không áp dụng** cho `transition`/`estimate`
-(không phải hành động liệt kê):
+### Default filter: hide Done issues (applies to `search`, `list`, `epic`)
 
-- Nếu người dùng **không** truyền `--status`: tự thêm mệnh đề `AND status != "Done"` vào JQL trước
-  khi gọi `search/jql`, để ẩn hẳn issue đã Done khỏi kết quả — tránh rác kết quả cũ đã xong việc.
-- Nếu người dùng **có** truyền `--status "<S1>[,<S2>,...]"` (1 hoặc nhiều trạng thái, phân tách bởi
-  dấu phẩy, có thể gồm cả `Done`): **bỏ** mệnh đề ẩn Done, thay bằng `AND status IN ("<S1>", "<S2>", ...)`.
-  Đây là cách duy nhất để issue Done xuất hiện lại trong kết quả — người dùng phải chủ động xin.
-- Nếu kết quả có issue bị ẩn bởi rule này (tức có filter Done đang áp dụng), ghi 1 dòng ghi chú ngắn ở
-  cuối bảng kết quả, ví dụ: `(Đã ẩn N issue Done — dùng --status "Done" để xem)`. Không cần đếm chính
-  xác N nếu tốn thêm 1 lượt gọi API chỉ để đếm — có thể bỏ qua con số, chỉ cần câu ghi chú chung.
+This is the default for every list command and **does not apply** to `transition`/`estimate` (not list actions):
+
+- User passes **no** `--status`: append `AND status != "Done"` to the JQL before calling `search/jql`, hiding finished issues from results.
+- User **passes** `--status "<S1>[,<S2>,...]"` (one or more comma-separated statuses, possibly including `Done`): **drop** the hide-Done clause and use `AND status IN ("<S1>", "<S2>", ...)`. This is the only way Done issues reappear; the user must ask for them.
+- When the hide-Done filter is active, add a short note below the result table, e.g. `(Đã ẩn N issue Done — dùng --status "Done" để xem)`. No need for an exact N if counting costs an extra API call; a general note is enough.
 
 ### `search --jql "<JQL>" [--status "<STATUS>[,...]"]`
-Ghép JQL người dùng đưa vào với mệnh đề status theo quy tắc ở trên rồi gọi:
+Combine the user's JQL with the status clause per the rule above, then call:
 ```bash
 curl -s -u "$JIRA_EMAIL:$JIRA_API_TOKEN" -H "Accept: application/json" \
   --data-urlencode "jql=<JQL> AND status != \"Done\" ORDER BY updated DESC" \
@@ -75,125 +70,100 @@ curl -s -u "$JIRA_EMAIL:$JIRA_API_TOKEN" -H "Accept: application/json" \
   --data-urlencode "maxResults=50" \
   -G "$JIRA_BASE_URL/rest/api/3/search/jql"
 ```
-(thay `AND status != "Done"` bằng `AND status IN (...)` nếu có `--status`). Lưu ý: endpoint cũ
-`/rest/api/3/search` đã bị Atlassian deprecate (trả `410 Gone`) — luôn dùng `/rest/api/3/search/jql`.
+(replace `AND status != "Done"` with `AND status IN (...)` when `--status` is given). Note: the old endpoint `/rest/api/3/search` is deprecated by Atlassian (returns `410 Gone`); always use `/rest/api/3/search/jql`.
 
 ### `list --project <KEY> [--status "<STATUS>[,...]"]`
-Build JQL: `project = <KEY>` + mệnh đề status theo quy tắc ở trên (mặc định `AND status != "Done"`;
-nếu có `--status` thì `AND status IN ("<S1>", "<S2>", ...)`), rồi gọi endpoint như trên.
+Build JQL `project = <KEY>` + the status clause per the rule above (default `AND status != "Done"`; with `--status`, `AND status IN ("<S1>", "<S2>", ...)`), then call the same endpoint.
 
 ### `epic --key <EPIC-KEY> [--status "<STATUS>[,...]"]`
-1. Lấy chi tiết epic (luôn hiển thị epic dù trạng thái epic là gì — rule ẩn Done chỉ áp dụng cho
-   danh sách children, không áp dụng cho chính issue epic):
+1. Get the epic's details (always show the epic whatever its status; the hide-Done rule applies only to the children list, not to the epic itself):
    ```bash
    curl -s -u "$JIRA_EMAIL:$JIRA_API_TOKEN" -H "Accept: application/json" \
      "$JIRA_BASE_URL/rest/api/3/issue/<EPIC-KEY>?fields=summary,status,issuetype"
    ```
-2. Lấy children bằng JQL `parent = <EPIC-KEY>` + mệnh đề status theo quy tắc ở trên (mặc định
-   `AND status != "Done"`), `ORDER BY status`, qua endpoint `search/jql` ở trên.
+2. Get children with JQL `parent = <EPIC-KEY>` + the status clause per the rule above (default `AND status != "Done"`), `ORDER BY status`, via the `search/jql` endpoint above.
 
 ### `transition --key <ISSUE-KEY> --status "<STATUS-NAME>"`
-1. `GET $JIRA_BASE_URL/rest/api/3/issue/<ISSUE-KEY>/transitions` — tìm phần tử có `name` khớp `<STATUS-NAME>`, lấy `id`.
-2. `POST $JIRA_BASE_URL/rest/api/3/issue/<ISSUE-KEY>/transitions` với body `{"transition": {"id": "<id>"}}`.
+1. `GET $JIRA_BASE_URL/rest/api/3/issue/<ISSUE-KEY>/transitions`: find the element whose `name` matches `<STATUS-NAME>`, take its `id`.
+2. `POST $JIRA_BASE_URL/rest/api/3/issue/<ISSUE-KEY>/transitions` with body `{"transition": {"id": "<id>"}}`.
 
 ### `estimate --key <ISSUE-KEY> --original "<DURATION>"`
-Ghi field Time Tracking → Original Estimate (đồng thời set luôn Remaining Estimate bằng giá trị này —
-hành vi mặc định của Jira khi PUT `originalEstimate` trên 1 issue chưa log time nào). `<DURATION>` là
-chuỗi duration chuẩn Jira: `"3h"`, `"1d"`, `"2h 30m"`, `"1d 4h"`... (đơn vị ngày quy đổi theo cấu hình
-time-tracking của site, thường 1d = 8h; không chắc thì hỏi người dùng).
+Writes Time Tracking → Original Estimate (also sets Remaining Estimate to the same value, Jira's default when PUTting `originalEstimate` on an issue with no logged time). `<DURATION>` is a standard Jira duration: `"3h"`, `"1d"`, `"2h 30m"`, `"1d 4h"`... (days convert per the site's time-tracking config, usually 1d = 8h; if unsure, ask the user).
 ```bash
 curl -s -o /dev/null -w "%{http_code}" -u "$JIRA_EMAIL:$JIRA_API_TOKEN" \
   -X PUT -H "Content-Type: application/json" \
   -d "{\"fields\":{\"timetracking\":{\"originalEstimate\":\"<DURATION>\"}}}" \
   "$JIRA_BASE_URL/rest/api/3/issue/<ISSUE-KEY>"
 ```
-Kỳ vọng HTTP `204` (không có response body). Nếu project/issue type không bật Time Tracking, Jira trả
-`400` kèm lỗi field không hợp lệ trong body — báo rõ lỗi đó cho người dùng thay vì coi là đã ghi thành
-công. Không tự suy ra `<DURATION>` nếu người dùng chỉ đưa "estimated_hours" dạng free-text nhiều phần
-(vd. `"~1 (điều tra) + ~2-3 (fix)"` từ frontmatter file `plans/*.md`) — cộng dồn thành 1 con số rõ ràng
-trước khi gọi (lấy trung điểm mỗi khoảng `~X-Y`), và nói rõ cách quy đổi đã dùng trong phần trình bày
-kết quả, không âm thầm làm tròn.
+Expect HTTP `204` (no body). If the project/issue type has Time Tracking off, Jira returns `400` with an invalid-field error; report that error to the user, never treat it as written. If the user only gives a multi-part free-text "estimated_hours" (e.g. `"~1 (điều tra) + ~2-3 (fix)"` from a `plans/*.md` frontmatter), sum it into one clear number before calling (midpoint of each `~X-Y` range) and state the conversion used in the result; never round silently.
 
 ### `create --project <KEY> --summary "<TEXT>" [--type "<ISSUE-TYPE>"] [--description "<TEXT>"] [--epic <EPIC-KEY>] [--sprint "<SPRINT-NAME>" | --no-sprint] [--fix-version "<VERSION-NAME>" | --no-fix-version] [--labels "<L1>,<L2>,..."] [--original "<DURATION>"]`
 
-Tạo issue mới. Không truyền `--sprint` → tự gắn **Sprint Active**; không truyền `--fix-version` → tự gắn version **`Tháng MM/YYYY`** của tháng hiện tại (xem mục 3, 4). `--type` mặc định `Task` nếu không truyền. Build JSON body cho `POST $JIRA_BASE_URL/rest/api/3/issue`
-theo từng field tuỳ chọn dưới đây — field nào không được truyền thì bỏ hẳn key đó khỏi body, không set giá trị rỗng:
+Creates an issue. No `--sprint` → attach the **active Sprint**; no `--fix-version` → attach version **`Tháng MM/YYYY`** of the current month (see items 3, 4). `--type` defaults to `Task`. Build the JSON body for `POST $JIRA_BASE_URL/rest/api/3/issue` from the optional fields below; omit the key entirely for any field not given, never set empty values:
 
-1. **`description`** (nếu có): API v3 yêu cầu ADF, không phải plain text — bọc tối thiểu:
+1. **`description`** (if given): API v3 requires ADF, not plain text; minimal wrapper:
    ```json
    {"type": "doc", "version": 1, "content": [{"type": "paragraph", "content": [{"type": "text", "text": "<TEXT>"}]}]}
    ```
 
-2. **`--epic <EPIC-KEY>`** (Epic Link): dự án Jira Cloud có 2 kiểu quản lý issue khác nhau, phải xác định trước:
+2. **`--epic <EPIC-KEY>`** (Epic Link): Jira Cloud projects come in 2 management styles; determine which first:
    ```bash
    curl -s -u "$JIRA_EMAIL:$JIRA_API_TOKEN" "$JIRA_BASE_URL/rest/api/3/project/<KEY>?fields=style"
    ```
    - `style` = `"next-gen"` (team-managed) → set `fields.parent = {"key": "<EPIC-KEY>"}`.
-   - `style` = `"classic"` (company-managed) → tìm id field "Epic Link":
+   - `style` = `"classic"` (company-managed) → find the "Epic Link" field id:
      ```bash
      curl -s -u "$JIRA_EMAIL:$JIRA_API_TOKEN" "$JIRA_BASE_URL/rest/api/3/field"
      ```
-     lọc phần tử có `name == "Epic Link"`, lấy `id` (dạng `customfield_XXXXX`), set `fields[<id>] = "<EPIC-KEY>"`.
+     filter `name == "Epic Link"`, take `id` (`customfield_XXXXX`), set `fields[<id>] = "<EPIC-KEY>"`.
 
-3. **`--sprint "<SPRINT-NAME>"`** — **mặc định là Sprint đang Active** khi KHÔNG truyền `--sprint` (muốn issue không thuộc sprint nào: truyền `--no-sprint`). Field Sprint luôn là custom field bất kể classic/next-gen, giá trị cần là **id số** của sprint, không phải tên:
+3. **`--sprint "<SPRINT-NAME>"`** — **defaults to the active Sprint** when `--sprint` is NOT given (for no sprint: pass `--no-sprint`). Sprint is always a custom field regardless of classic/next-gen, and takes the sprint's **numeric id**, not its name:
    ```bash
    curl -s -u "$JIRA_EMAIL:$JIRA_API_TOKEN" "$JIRA_BASE_URL/rest/agile/1.0/board?projectKeyOrId=<KEY>"
-   # lấy id board đầu tiên trong values[]
+   # take the first board id in values[]
    curl -s -u "$JIRA_EMAIL:$JIRA_API_TOKEN" "$JIRA_BASE_URL/rest/agile/1.0/board/<BOARD-ID>/sprint?state=active,future,closed"
-   # tìm phần tử values[].name == "<SPRINT-NAME>", lấy id
+   # find values[].name == "<SPRINT-NAME>", take id
    ```
-   Tìm id field "Sprint" qua `GET /rest/api/3/field` (lọc `name == "Sprint"`) như bước Epic Link, rồi
-   `fields[<sprint-field-id>] = <sprint-id>` (số nguyên, không phải chuỗi). Nếu Jira trả `400` nói field
-   cần dạng mảng, thử lại với `[<sprint-id>]`. Nếu không tìm thấy sprint tên khớp: dừng lại, báo lỗi rõ
-   ràng cho người dùng (tên sprint sai hoặc project không gắn board này) — không âm thầm tạo issue thiếu sprint.
+   Find the "Sprint" field id via `GET /rest/api/3/field` (filter `name == "Sprint"`) as for Epic Link, then `fields[<sprint-field-id>] = <sprint-id>` (integer, not string). If Jira returns `400` saying the field needs an array, retry with `[<sprint-id>]`. If no sprint name matches: stop with a clear error (wrong sprint name or project not on this board); never silently create the issue without a sprint.
 
-   **Khi không truyền `--sprint`:** lấy sprint Active thay vì tìm theo tên:
+   **Without `--sprint`:** take the active sprint instead of searching by name:
    ```bash
    curl -s -u "$JIRA_EMAIL:$JIRA_API_TOKEN" "$JIRA_BASE_URL/rest/agile/1.0/board/<BOARD-ID>/sprint?state=active"
    ```
-   Dùng `values[0].id` (nếu nhiều board hoặc nhiều sprint active, ưu tiên board có sprint active; còn nhiều
-   sprint active thì chọn sprint có `startDate` mới nhất và nói rõ đã chọn sprint nào). Nếu **không có sprint
-   Active nào**: vẫn tạo issue nhưng KHÔNG gắn sprint, và ghi rõ điều đó trong phần báo kết quả (không im lặng).
-   Luôn in ra tên sprint đã gắn (hoặc "không gắn sprint") ở kết quả.
+   Use `values[0].id` (with several boards or active sprints, prefer the board with an active sprint; with several active sprints pick the latest `startDate` and say which). If **no sprint is active**: still create the issue WITHOUT a sprint and state this in the result (never silently). Always print the attached sprint name (or "không gắn sprint").
 
-4. **`--fix-version "<VERSION-NAME>"`** — **mặc định là version của tháng hiện tại**, định dạng `Tháng MM/YYYY`
-   (MM luôn 2 chữ số, vd. `Tháng 09/2026`, `Tháng 10/2026`) khi KHÔNG truyền `--fix-version` (muốn bỏ: truyền
-   `--no-fix-version`). Lấy tháng/năm hiện tại bằng `date +"Tháng %m/%Y"` (giờ máy local). Tìm trong danh sách
-   version của project có `name` khớp chuỗi đó; với tháng 1–9, nếu không có `Tháng 09/2026` mà đã có bản không
-   đệm số 0 (`Tháng 9/2026`) thì dùng bản đã có, đừng tạo
-   trùng. Cả hai đều chưa có thì **hỏi người dùng** có tạo version mới (đúng định dạng `Tháng MM/YYYY`) không; đồng ý mới tạo theo bước bên dưới, không thì tạo issue không có fixVersion. Kiểm tra version đã tồn tại chưa:
+4. **`--fix-version "<VERSION-NAME>"`** — **defaults to the current month's version**, format `Tháng MM/YYYY` (MM always 2 digits, e.g. `Tháng 09/2026`, `Tháng 10/2026`) when `--fix-version` is NOT given (to omit: `--no-fix-version`). Get the current month/year with `date +"Tháng %m/%Y"` (local machine time). Look for a project version whose `name` matches; for months 1–9, if `Tháng 09/2026` is absent but an unpadded one (`Tháng 9/2026`) exists, use it, never create a duplicate. If neither exists, **ask the user** whether to create the new version (format `Tháng MM/YYYY`); create it per the step below only if they agree, otherwise create the issue without fixVersion. Check existing versions:
    ```bash
    curl -s -u "$JIRA_EMAIL:$JIRA_API_TOKEN" "$JIRA_BASE_URL/rest/api/3/project/<KEY>/versions"
    ```
-   Người dùng đồng ý tạo: tạo version trước khi tạo issue:
+   If the user agrees, create the version before the issue:
    ```bash
    curl -s -u "$JIRA_EMAIL:$JIRA_API_TOKEN" -H "Content-Type: application/json" -X POST \
      -d "{\"name\":\"<VERSION-NAME>\",\"project\":\"<KEY>\"}" "$JIRA_BASE_URL/rest/api/3/version"
    ```
    Set `fields.fixVersions = [{"name": "<VERSION-NAME>"}]`.
 
-5. **`--labels "<L1>,<L2>,..."`**: tách theo dấu phẩy, trim khoảng trắng, `fields.labels = ["<L1>", "<L2>", ...]`.
+5. **`--labels "<L1>,<L2>,..."`**: split by comma, trim spaces, `fields.labels = ["<L1>", "<L2>", ...]`.
 
-6. **`--original "<DURATION>"`**: giống action `estimate` — `fields.timetracking.originalEstimate = "<DURATION>"`.
+6. **`--original "<DURATION>"`**: same as the `estimate` action: `fields.timetracking.originalEstimate = "<DURATION>"`.
 
-7. Gọi tạo issue:
+7. Create the issue:
    ```bash
    curl -s -u "$JIRA_EMAIL:$JIRA_API_TOKEN" -H "Content-Type: application/json" -X POST \
      -d @- "$JIRA_BASE_URL/rest/api/3/issue" <<'EOF'
    {"fields": {"project": {"key": "<KEY>"}, "issuetype": {"name": "<TYPE>"}, "summary": "<TEXT>", ...}}
    EOF
    ```
-   Thành công trả `201` kèm `key` issue mới — in ra `<NEW-KEY>` và link `$JIRA_BASE_URL/browse/<NEW-KEY>`.
-   Nếu `400`: đọc `errors`/`errorMessages` trong response, báo rõ field nào bị từ chối (issue type không tồn
-   tại, sprint field sai id, không có quyền tạo version...) — không báo thành công khi chưa có `key` trả về.
+   Success returns `201` with the new issue `key`: print `<NEW-KEY>` and the link `$JIRA_BASE_URL/browse/<NEW-KEY>`.
+   On `400`: read `errors`/`errorMessages` in the response and state which field was rejected (issue type missing, wrong sprint field id, no permission to create versions...); never report success without a returned `key`.
 
 ## Output
 
-Trình bày kết quả dạng bảng: `Key | Summary | Status | Type`. Nếu không có issue nào khớp, báo rõ
-"Không tìm thấy issue nào khớp" thay vì im lặng bỏ qua. Nếu rule ẩn Done đang áp dụng (không có
-`--status`), thêm 1 dòng ghi chú cuối bảng theo mô tả ở mục "Quy tắc lọc mặc định" bên trên.
+Present results as a table `Key | Summary | Status | Type`. If nothing matches, report "Không tìm thấy issue nào khớp" instead of skipping silently. When the hide-Done rule is active (no `--status`), add the note line below the table as described in "Default filter" above.
 
-## Ví dụ thực tế (Dakia One / QuyIT Platform)
+Write all user-facing output in Vietnamese; keep technical terms in English.
+
+## Examples (Dakia One / QuyIT Platform)
 
 ```
 /nqdev:tracker-jira-nqdev search --jql 'text ~ "dakia"'

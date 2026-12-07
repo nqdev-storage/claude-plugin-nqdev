@@ -1,16 +1,16 @@
-# Gợi ý tìm entry point theo framework
+# Entry point hints by framework
 
-Xác định stack qua file dấu hiệu ở root (`*.csproj`, `package.json`, `pom.xml`, `go.mod`, `composer.json`, `pyproject.toml`...), rồi tìm điểm bắt đầu theo bảng. Đây là gợi ý để bắt đầu tìm, không phải bằng chứng; luôn mở file để xác nhận.
+Identify the stack from marker files at the root (`*.csproj`, `package.json`, `pom.xml`, `go.mod`, `composer.json`, `pyproject.toml`...), then look for the starting point per the table. These are hints for where to start, not evidence; always open the file to confirm.
 
-| Stack | Màn hình / API | Job, consumer, sự kiện | Truy cập dữ liệu |
+| Stack | Screen / API | Job, consumer, event | Data access |
 |---|---|---|---|
-| ASP.NET MVC / Web API | `Controllers/*Controller.cs`, attribute `[Route]`, `[Http*]`; view `Views/<Controller>/*.cshtml` | `IHostedService`, `BackgroundService`, Hangfire `RecurringJob`, Quartz `IJob`, MassTransit `IConsumer<T>` | `DbContext`, repository, Dapper, stored procedure (`CommandType.StoredProcedure`) |
-| ASP.NET Core Minimal API | `app.Map*` trong `Program.cs` | như trên | như trên |
-| Node.js (Express, NestJS, Fastify) | `router.get/post`, `app.use`, decorator `@Controller`, `@Get` | `@Cron`, BullMQ `Worker`, `@EventPattern`, `@MessagePattern` | Prisma, TypeORM, Sequelize, Mongoose |
-| Next.js / React | `app/**/page.tsx`, `pages/**`, `app/api/**/route.ts`; form `onSubmit` | — | gọi API qua `fetch`/axios, server action |
+| ASP.NET MVC / Web API | `Controllers/*Controller.cs`, attributes `[Route]`, `[Http*]`; views `Views/<Controller>/*.cshtml` | `IHostedService`, `BackgroundService`, Hangfire `RecurringJob`, Quartz `IJob`, MassTransit `IConsumer<T>` | `DbContext`, repository, Dapper, stored procedure (`CommandType.StoredProcedure`) |
+| ASP.NET Core Minimal API | `app.Map*` in `Program.cs` | same as above | same as above |
+| Node.js (Express, NestJS, Fastify) | `router.get/post`, `app.use`, decorators `@Controller`, `@Get` | `@Cron`, BullMQ `Worker`, `@EventPattern`, `@MessagePattern` | Prisma, TypeORM, Sequelize, Mongoose |
+| Next.js / React | `app/**/page.tsx`, `pages/**`, `app/api/**/route.ts`; form `onSubmit` | — | API calls via `fetch`/axios, server actions |
 | Java Spring | `@RestController`, `@RequestMapping`, `@GetMapping` | `@Scheduled`, `@KafkaListener`, `@RabbitListener` | `JpaRepository`, `@Query`, MyBatis mapper |
-| PHP Laravel | `routes/web.php`, `routes/api.php` → controller | `app/Console/Kernel.php`, `app/Jobs`, listener | Eloquent model, `DB::` |
+| PHP Laravel | `routes/web.php`, `routes/api.php` → controller | `app/Console/Kernel.php`, `app/Jobs`, listeners | Eloquent model, `DB::` |
 | Python (Django, FastAPI, Flask) | `urls.py`, `@app.get`, `@router.post`, `@app.route` | Celery `@shared_task`, APScheduler | Django ORM, SQLAlchemy |
-| Go | `http.HandleFunc`, `gin`/`echo`/`chi` router | goroutine worker, consumer Kafka/NATS | `database/sql`, GORM, sqlc |
+| Go | `http.HandleFunc`, `gin`/`echo`/`chi` router | goroutine workers, Kafka/NATS consumers | `database/sql`, GORM, sqlc |
 
-Khi người dùng chỉ đưa tên tính năng: tìm theo từ khoá nghiệp vụ trong tên route, tên màn hình, chuỗi hiển thị và resource đa ngôn ngữ (`*.resx`, `i18n/*.json`), rồi lần ngược về controller hoặc handler.
+When the user gives only a feature name: search business keywords in route names, screen names, display strings and localization resources (`*.resx`, `i18n/*.json`), then trace back to the controller or handler.

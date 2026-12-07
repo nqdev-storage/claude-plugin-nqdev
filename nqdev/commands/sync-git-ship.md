@@ -1,46 +1,48 @@
 ---
-description: Kiểm tra thay đổi, git add, commit (tiếng Anh, kiểu conventional) và push lên origin. Chặn commit dữ liệu thật/secret
+description: Checks changes, git add, commit (English, conventional style) and push to origin. Blocks committing real data/secrets
 argument-hint: "[thông điệp commit gợi ý | --no-push | trống = tự soạn từ diff]"
 allowed-tools: Bash(git:*), Bash(ls:*), Bash(grep:*), Bash(sleep:*), Read, Grep
 model: haiku
 ---
 
-# Git commit và push
+# Git commit and push
 
-Đầu vào (có thể trống): `$ARGUMENTS`  (`--no-push` thì chỉ commit)
+Input (may be empty): `$ARGUMENTS`  (`--no-push` commits only)
 
-## Bước 1. Xem trạng thái
+## Step 1. Check status
 ```bash
 git status -sb
 git diff --stat
 git log --oneline -5
 ```
-- Không có thay đổi: báo "không có gì để commit" và kiểm tra `git status -sb` xem nhánh có đi trước remote không (nếu có, hỏi có push không).
-- Đang ở nhánh mặc định (`main`/`master`) thì **không commit thẳng**: dừng và hỏi tạo nhánh mới.
+- No changes: report "không có gì để commit" and check `git status -sb` for whether the branch is ahead of the remote (if so, ask whether to push).
+- On the default branch (`main`/`master`): **never commit directly**; stop and ask to create a new branch.
 
-## Bước 2. Kiểm tra an toàn trước khi add
-Dừng và báo nếu danh sách thay đổi (`git status --short`) hoặc diff có:
-- File dữ liệu/bí mật: `.env*` (trừ `.env.example`), `*.db`, `*.sqlite*`, `*.xlsx`, `*.pem`, `*.key`, file mật khẩu, thư mục `data/`, `backups/`.
-- Chuỗi giống token/secret (`ghp_`, `github_pat_`, `AKIA`, `-----BEGIN`, `password=`, `api_key`): `git diff | grep -nE '...'` rồi xem ngữ cảnh.
-- File rác sinh ra khi chạy: `*.log`, `.next/`, `node_modules/`, file tạm trong thư mục làm việc, file Next tự sửa (`next-env.d.ts`, `tsconfig.json`) mà bạn không chủ ý đổi.
-Thấy gì thì **không add** file đó; nói rõ cho người dùng và chỉ commit phần an toàn (hoặc dừng nếu không tách được).
+## Step 2. Safety check before add
+Stop and report if the change list (`git status --short`) or diff contains:
+- Data/secret files: `.env*` (except `.env.example`), `*.db`, `*.sqlite*`, `*.xlsx`, `*.pem`, `*.key`, password files, `data/`, `backups/` folders.
+- Token/secret-like strings (`ghp_`, `github_pat_`, `AKIA`, `-----BEGIN`, `password=`, `api_key`): `git diff | grep -nE '...'` then look at the context.
+- Runtime junk: `*.log`, `.next/`, `node_modules/`, temp files in the working folder, files Next edits on its own (`next-env.d.ts`, `tsconfig.json`) that you did not mean to change.
+Anything found is **not added**; tell the user and commit only the safe part (or stop if it cannot be separated).
 
-## Bước 3. Add
-Đã kiểm tra ở Bước 2 thì `git add -A`; nếu có file cần bỏ ra thì add từng đường dẫn cụ thể. Kiểm tra lại bằng `git diff --cached --stat`.
+## Step 3. Add
+After Step 2, `git add -A`; if some files must be left out, add specific paths one by one. Recheck with `git diff --cached --stat`.
 
-## Bước 4. Commit
-- Thông điệp tiếng Anh, dòng đầu dạng `type(scope): mô tả ngắn` (feat, fix, docs, refactor, test, chore), dưới 72 ký tự; thân bài (nếu cần) liệt kê thay đổi chính bằng gạch đầu dòng, nêu **vì sao** chứ không chỉ liệt kê file. `$ARGUMENTS` có gợi ý thì dùng làm gốc.
-- Nhiều nhóm thay đổi không liên quan thì đề xuất tách commit; nếu các file đan xen nhau không tách sạch được thì gộp một commit và nói rõ.
-- Tên/email tác giả lấy từ `git config user.name/user.email` của repo; thiếu thì hỏi, không tự bịa. Kết thúc thông điệp bằng dòng ghi công (Co-Authored-By) theo hướng dẫn của hệ thống nếu có. Không ghi tên mô hình vào thông điệp commit.
-- Dùng HEREDOC: `git commit -F - <<'EOF' ... EOF`. **Không** dùng `--no-verify`, không `--amend` commit đã push.
-- Hook lỗi: đọc lỗi, sửa nguyên nhân, add lại và tạo commit mới.
+## Step 4. Commit
+- English message, first line `type(scope): short description` (feat, fix, docs, refactor, test, chore), under 72 chars; body (if needed) lists the main changes as bullets, stating **why**, not just files. Use `$ARGUMENTS` as the base if it has a suggestion.
+- Several unrelated change groups: propose splitting commits; if files are intertwined and cannot split cleanly, use one commit and say so.
+- Author name/email come from the repo's `git config user.name/user.email`; if missing, ask, never invent. End the message with the attribution line (Co-Authored-By) per the system's instructions if any. Never put the model name in the commit message.
+- Use a HEREDOC: `git commit -F - <<'EOF' ... EOF`. **Never** use `--no-verify`, never `--amend` a pushed commit.
+- Hook failure: read the error, fix the cause, re-add and create a new commit.
 
-## Bước 5. Push
+## Step 5. Push
 ```bash
 git push -u origin <nhánh hiện tại>
 ```
-- Chỉ retry khi lỗi mạng, tối đa 4 lần cách 2s, 4s, 8s, 16s. Bị từ chối vì remote đi trước thì `git fetch origin <nhánh>` rồi báo, **không** force push; hỏi người dùng muốn rebase hay merge.
-- Không tự tạo hay merge Pull Request, trừ khi người dùng yêu cầu rõ.
+- Retry only on network errors, at most 4 times with 2s, 4s, 8s, 16s waits. Rejected because the remote is ahead: `git fetch origin <nhánh>` and report, **never** force push; ask whether to rebase or merge.
+- Never create or merge a Pull Request unless the user explicitly asks.
 
-## Bước 6. Báo cáo
-Một đến hai câu: hash và tiêu đề commit, nhánh, `git status -sb` sau push (đã khớp remote chưa). Có file bị bỏ qua vì lý do an toàn thì liệt kê. Nhắc PR đang mở (nếu biết) sẽ tự nhận commit mới.
+## Step 6. Report
+One or two sentences: commit hash and title, branch, `git status -sb` after push (in sync with remote or not). List files skipped for safety reasons. Mention that an open PR (if known) picks up the new commit automatically.
+
+Write all user-facing output in Vietnamese; keep technical terms in English.

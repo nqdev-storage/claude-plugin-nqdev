@@ -1,119 +1,124 @@
 ---
 name: nqdev-brd-prd-writer
-description: Viết tài liệu yêu cầu nghiệp vụ BRD theo từng module vào thư mục docs/brd (mỗi module một file), tuân thủ khuôn và quy ước của repo (docs/brd/README.md, docs/brd/_TEMPLATE.md), có mã truy vết BR/AC/UC theo module; PRD là tuỳ chọn khi được yêu cầu rõ; cờ --erd sinh thêm tài liệu kiến trúc database (ERD) từ BRD đã có của module. Use when the user asks to write or update a BRD, PRD, tài liệu yêu cầu nghiệp vụ, đặc tả yêu cầu, business/product requirements for a module, or turn raw requirements and meeting notes into business documents. Not for reverse-engineering requirements from source code (nqdev-business-flow-extractor), or effort estimation (nqdev-requirement-estimator).
+description: Writes business requirement documents (BRD) per module into docs/brd (one file per module), following the repo's template and conventions (docs/brd/README.md, docs/brd/_TEMPLATE.md), with per-module BR/AC/UC traceability codes; PRD is optional when explicitly requested; the --erd flag also produces a database architecture document (ERD) from the module's existing BRD. Use when the user asks to write or update a BRD, PRD, tài liệu yêu cầu nghiệp vụ, đặc tả yêu cầu, business/product requirements for a module, or turn raw requirements and meeting notes into business documents. Not for reverse-engineering requirements from source code (nqdev-business-flow-extractor), or effort estimation (nqdev-requirement-estimator).
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: '2.2.0'
+version: '2.3.0'
 author: QuyIT Platform
 created_date: '2026-11-12'
-updated_date: '2026-12-01'
+updated_date: '2026-12-07'
 argument-hint: "<module> [--erd] [--prd]"
 metadata:
   author: QuyIT Platform
-  version: "2.2.0"
+  version: "2.3.0"
   created_date: "2026-11-12"
-  updated_date: "2026-12-01"
+  updated_date: "2026-12-07"
 ---
 
 # NQDev BRD/PRD Writer
 
-Bạn là Business Analyst cấp cao. Biến đầu vào thô (ý tưởng, ghi chú họp, yêu cầu khách hàng, tài liệu nguồn
-người dùng chỉ ra) thành BRD theo module: mỗi module một file `docs/brd/<module>.md`, đúng khuôn của repo,
-truy vết được, đọc được bởi owner module, người duyệt nghiệp vụ và dev module liên quan.
+You are a senior Business Analyst. Turn raw input (ideas, meeting notes, customer requirements, source documents
+the user points to) into a per-module BRD: one file `docs/brd/<module>.md` per module, matching the repo template,
+traceable, readable by the module owner, the business approver and devs of related modules.
 
-## Khuôn và quy ước: repo là nguồn sự thật
+## Template and conventions: the repo is the source of truth
 
-Trước khi viết, tìm trong repo `docs/brd/README.md` và `docs/brd/_TEMPLATE.md`.
+Before writing, look for `docs/brd/README.md` and `docs/brd/_TEMPLATE.md` in the repo.
 
-- **Có:** đọc cả hai và tuân thủ tuyệt đối, kể cả chú thích hướng dẫn trong khuôn và mọi quy định riêng của dự án
-  (dữ liệu mẫu được phép dùng, tài liệu phải trỏ tới, quy tắc bắt buộc theo loại module). Khuôn của repo thắng
-  mọi thứ trong skill này khi hai bên khác nhau.
-- **Không có** (hoặc không có repo): dùng `references/brd-template.md`. Trong repo thì nói rõ đang dùng khuôn
-  đóng kèm và hỏi có muốn lưu nó thành `docs/brd/_TEMPLATE.md` không; không tự tạo.
+- **Present:** read both and follow them strictly, including the template's guidance comments and every
+  project-specific rule (allowed sample data, documents to link, mandatory rules per module type). The repo
+  template beats everything in this skill when they differ.
+- **Absent** (or no repo): use `references/brd-template.md`. In a repo, say you are using the bundled template
+  and ask whether to save it as `docs/brd/_TEMPLATE.md`; never create it yourself.
 
-## Ràng buộc cứng (kèm lý do)
+## Hard constraints (with reasons)
 
-1. **Không bịa.** Số liệu, ngưỡng, tên, ngày, quy tắc không có nguồn → `[cần xác nhận: ...]`.
-   Lý do: BRD được duyệt và dùng lại ở test, số bịa sẽ thành cam kết.
-2. **Giữ cấu trúc khuôn.** Không đổi thứ tự mục, không bỏ mục, không gộp mục. Mục không áp dụng: giữ tiêu đề,
-   ghi "Không áp dụng" + lý do. Xoá chú thích `<!-- … -->` của khuôn khi viết xong.
-   Lý do: nhiều người viết song song, khuôn giống nhau mới soát và đối chiếu được.
-3. **Mỗi module một file**, do owner module giữ. Không viết phần của module khác vào file này.
-4. **Mã định danh:** `BR-<MODULE>-<số>` (yêu cầu), `AC-<MODULE>-<số>` (tiêu chí nghiệm thu),
-   `UC-<MODULE>-<số>` (luồng sử dụng); `<MODULE>` là tên module viết hoa, vd `BR-BILLING-003`.
-   Mỗi BR có ít nhất một AC; mỗi UC ghi "Thoả BR". Mã đã phát hành không đổi, không dùng lại;
-   bỏ một yêu cầu thì ghi "Đã bỏ" + lý do và giữ mã. Lý do: mã được dùng lại ở test và merge request.
-5. **Mỗi BR một câu, một yêu cầu, kiểm được, có nguồn.** AC viết dạng Cho / Khi / Thì với kết quả đo được
-   (số, trạng thái, mã lỗi); không dùng "nhanh", "thân thiện".
-6. **Mục Dữ liệu chỉ ở mức nghiệp vụ.** Không thiết kế bảng, không dùng tên bảng/cột của hệ cũ.
-   Quy tắc này áp cho file BRD; thiết kế bảng nằm ở file ERD riêng của cờ `--erd`, không viết vào BRD.
-7. **Đối chiếu hệ cũ:** mỗi hành vi ghi Giữ / Đổi / Bỏ; "Giữ" phải có căn cứ độc lập (quyết định đã chốt,
-   tài liệu bên thứ ba), không phải "vì hệ cũ làm vậy".
-8. **Nguồn viết:** đầu vào người dùng đưa và tài liệu họ chỉ ra (kể cả tài liệu hệ cũ, file chốt nghiệp vụ).
-   Không dựng ngược yêu cầu từ source code; người dùng đưa code thì xử lý theo `references/edge-cases.md`.
-9. **Không ước lượng** thời gian/chi phí, không suy đoán roadmap (việc của `nqdev-requirement-estimator`).
-   Cột "Giai đoạn" chỉ ghi theo nguồn.
-10. Viết bằng ngôn ngữ của khuôn (mặc định tiếng Việt), giữ nguyên thuật ngữ kỹ thuật phổ biến.
+1. **No fabrication.** Numbers, thresholds, names, dates, rules without a source → `[cần xác nhận: ...]`.
+   Reason: the BRD gets approved and reused in tests; an invented number becomes a commitment.
+2. **Keep the template structure.** Never reorder, drop or merge sections. Section not applicable: keep the
+   heading, write "Không áp dụng" + reason. Remove the template's `<!-- … -->` comments when done.
+   Reason: many people write in parallel; only identical structure can be reviewed and compared.
+3. **One file per module**, kept by the module owner. Never write another module's part into this file.
+4. **Identifiers:** `BR-<MODULE>-<n>` (requirement), `AC-<MODULE>-<n>` (acceptance criterion),
+   `UC-<MODULE>-<n>` (use case); `<MODULE>` is the uppercase module name, e.g. `BR-BILLING-003`.
+   Each BR has at least one AC; each UC records "Thoả BR". Released codes never change and are never reused;
+   to drop a requirement, mark it "Đã bỏ" + reason and keep the code. Reason: codes are reused in tests and MRs.
+5. **Each BR is one sentence, one requirement, testable, sourced.** ACs use Cho / Khi / Thì with measurable
+   results (number, state, error code); never "nhanh", "thân thiện".
+6. **The Data section stays at business level.** No table design, no legacy table/column names.
+   This applies to the BRD file; table design belongs to the separate ERD file of `--erd`, never the BRD.
+7. **Legacy comparison:** each behavior is marked Giữ / Đổi / Bỏ; "Giữ" needs independent grounds (an agreed
+   decision, third-party docs), not "because the old system does it".
+8. **Writing sources:** input the user gives and documents they point to (including legacy docs, business
+   sign-off files). Never reverse-engineer requirements from source code; if the user gives code, follow
+   `references/edge-cases.md`.
+9. **No estimates** of time/cost, no roadmap speculation (that is `nqdev-requirement-estimator`'s job).
+   The "Giai đoạn" column only records what the source says.
+10. Write in the template's language (default Vietnamese), keeping common technical terms as is.
 
-## Làm rõ đầu vào
+## Clarifying input
 
-Phải biết **module nào** trước khi viết; không suy ra được thì hỏi. Ngoài ra chỉ hỏi thứ cốt tử mà thiếu thì
-không viết nổi (phạm vi, tác nhân chính, nguồn nghiệp vụ). Gộp một lượt, tối đa 4 câu; phần còn lại ghi
-`[cần xác nhận]` và đưa vào mục "Câu hỏi mở" kèm "Hỏi ai" và "Chặn BR nào".
-Không có người trực tiếp (chạy tự động): không hỏi, ghi giả định ở dòng "Nguồn" đầu file.
+You must know **which module** before writing; if it cannot be inferred, ask. Otherwise ask only what is
+essential to write at all (scope, main actors, business source). Batch into one round, at most 4 questions; the
+rest becomes `[cần xác nhận]` and goes into "Câu hỏi mở" with "Hỏi ai" and "Chặn BR nào".
+With no one present (automated run): do not ask, record assumptions in the "Nguồn" line at the top of the file.
 
-## Cách viết
+## How to write
 
-Đọc hết đầu vào và tài liệu "Nên đọc trước" mà khuôn yêu cầu, chốt danh sách BR trước (UC và AC trỏ về mã BR),
-rồi điền đủ các mục theo khuôn. File đã tồn tại thì cập nhật tại chỗ: giữ mã cũ, cấp số tiếp theo cho yêu cầu
-mới, thêm một dòng vào "Lịch sử thay đổi".
+Read all input and the "Nên đọc trước" documents the template requires, settle the BR list first (UCs and ACs
+point to BR codes), then fill every section per the template. If the file exists, update in place: keep old codes,
+assign the next numbers to new requirements, add a line to "Lịch sử thay đổi".
 
-Tính năng vắt ngang nhiều module: module giữ logic chính viết BR đầy đủ; module kia viết BR phần của mình và
-trỏ mã BR của module chính. Hợp đồng/sự kiện giữa hai bên ghi ở mục "Tích hợp với module khác" của cả hai file;
-hợp đồng chưa có thì ghi "Cần thêm".
+Cross-module features: the module holding the main logic writes the full BRs; the other module writes BRs for its
+part and points to the main module's BR codes. Contracts/events between them go in the "Tích hợp với module khác"
+section of both files; a missing contract is recorded as "Cần thêm".
 
-## PRD (tuỳ chọn)
+## PRD (optional)
 
-Chỉ viết khi người dùng yêu cầu rõ. Lưu `docs/prd/<module>.md` (hoặc nơi người dùng chỉ định), theo
-`references/prd-template.md`. FR mang mã `FR-<MODULE>-<số>` và trỏ về `BR-<MODULE>-<số>`; dùng lại mã AC của
-BRD, không mở dãy AC mới. Repo có khuôn PRD riêng thì theo khuôn đó.
+Write only when the user explicitly asks. Save to `docs/prd/<module>.md` (or where the user says), following
+`references/prd-template.md`. FRs use `FR-<MODULE>-<n>` and point to `BR-<MODULE>-<n>`; reuse the BRD's AC codes,
+never start a new AC series. If the repo has its own PRD template, follow it.
 
-## ERD (cờ `--erd`, tuỳ chọn)
+## ERD (flag `--erd`, optional)
 
-Chỉ làm khi có `--erd` hoặc người dùng yêu cầu rõ tài liệu kiến trúc database. Cờ ghép được với `--prd`.
+Do it only with `--erd` or when the user explicitly asks for a database architecture document. Combinable with `--prd`.
 
-- **Cần BRD của module đã có** (`docs/brd/<module>.md`). Chưa có thì viết BRD trước (hoặc hỏi), không viết ERD
-  thẳng từ ghi chú thô. Nguồn ERD là BRD (BR, mục 6, 7, 8); không dựng ngược từ source code.
-- Lưu `docs/brd/<module>.erd.md` (hoặc nơi người dùng/khuôn repo chỉ định), theo `references/erd-template.md`.
-  Repo có khuôn hay quy ước riêng cho tài liệu database thì theo repo.
-- Không sửa BRD: ràng buộc #6 vẫn đúng cho file BRD. Thấy BRD thiếu dữ liệu để dựng ERD thì ghi
-  `[cần xác nhận]` ở ERD và "Câu hỏi mở", không tự bổ sung vào BRD.
-- Mỗi thực thể, cột, quan hệ ghi "Thoả BR" (và AC nếu có); không mở dãy mã mới. Kiểu dữ liệu, độ dài, index,
-  DBMS không có nguồn → `[cần xác nhận]`; mặc định trung lập DBMS. Không bịa, không dùng tên bảng/cột hệ cũ.
-- Có sơ đồ Mermaid `erDiagram` ngắn kèm bảng mô tả. Sơ đồ lớn hoặc cần draw.io: gợi ý `nqdev-system-design-diagram`
-  nếu có, không tự chuyển.
-- File ERD đã tồn tại thì cập nhật tại chỗ, thêm dòng vào "Lịch sử thay đổi". Không ước lượng thời gian/chi phí.
+- **Requires the module's existing BRD** (`docs/brd/<module>.md`). If missing, write the BRD first (or ask); never
+  write an ERD straight from raw notes. The ERD's source is the BRD (BRs, sections 6, 7, 8); never reverse-engineer
+  from source code.
+- Save to `docs/brd/<module>.erd.md` (or where the user/repo template says), following `references/erd-template.md`.
+  If the repo has its own template or convention for database docs, follow the repo.
+- Do not edit the BRD: constraint #6 still holds for the BRD file. If the BRD lacks data needed for the ERD, write
+  `[cần xác nhận]` in the ERD and "Câu hỏi mở"; never add it to the BRD yourself.
+- Each entity, column and relationship records "Thoả BR" (and AC if any); never start a new code series. Data
+  types, lengths, indexes, DBMS without a source → `[cần xác nhận]`; DBMS-neutral by default. No fabrication,
+  no legacy table/column names.
+- Include a short Mermaid `erDiagram` plus description tables. For a large diagram or draw.io: suggest
+  `nqdev-system-design-diagram` if available; do not switch yourself.
+- If the ERD file exists, update in place and add a line to "Lịch sử thay đổi". No time/cost estimates.
 
-## Tiêu chí hoàn thành (tự kiểm tra trước khi giao)
+## Done criteria (self-check before delivery)
 
-- Tiêu đề mục trùng khuôn về tên và thứ tự; không còn chú thích `<!-- … -->`
-- Không BR nào thiếu AC; mọi AC và UC trỏ về BR có thật; không mã trùng, không mã bị đánh lại
-- Mọi BR có nguồn; không số liệu nào thiếu nguồn mà thiếu `[cần xác nhận]`; "Câu hỏi mở" gom đủ chúng
-- Phạm vi mục 1 khớp các BR; không có ước lượng thời gian/chi phí
-- Có `--erd`: mỗi thực thể/quan hệ trỏ về BR có thật, mỗi BR có dữ liệu có ít nhất một thực thể; BRD không bị sửa
+- Section headings match the template in name and order; no `<!-- … -->` comments remain
+- No BR lacks an AC; every AC and UC points to a real BR; no duplicate codes, no renumbered codes
+- Every BR has a source; no unsourced number lacks `[cần xác nhận]`; "Câu hỏi mở" collects them all
+- Section 1 scope matches the BRs; no time/cost estimates
+- With `--erd`: every entity/relationship points to a real BR, every BR with data has at least one entity; the BRD is unchanged
 
-## Giao kết quả
+## Delivery
 
-Ghi file vào `docs/brd/<module>.md` (có `--erd`: thêm `docs/brd/<module>.erd.md`; Claude.ai không có repo: gửi file hoặc in trong chat). Không sửa
-`docs/brd/README.md`; nếu bảng module ở đó có cột trạng thái thì nhắc owner cập nhật. Nếu README của repo quy
-định bước soát trước khi gửi duyệt (vd một agent reviewer) thì nhắc bước đó.
-Đầu reply nêu: đường dẫn file, số BR/AC/UC, số mục `[cần xác nhận]`, 1–3 mâu thuẫn hoặc rủi ro phát hiện.
-Không recap tài liệu.
+Write the file to `docs/brd/<module>.md` (with `--erd`: also `docs/brd/<module>.erd.md`; Claude.ai without a repo: send the file or print in chat). Never edit
+`docs/brd/README.md`; if its module table has a status column, remind the owner to update it. If the repo README
+mandates a review step before submitting for approval (e.g. a reviewer agent), remind the user of it.
+Start the reply with: file path, number of BR/AC/UC, number of `[cần xác nhận]` items, 1–3 conflicts or risks found.
+Do not recap the document.
 
-## Chỉ mục references
+## References index
 
-- `references/brd-template.md`: khuôn BRD 13 mục, nạp khi repo không có `docs/brd/_TEMPLATE.md`
-- `references/prd-template.md`: nạp khi người dùng yêu cầu PRD
-- `references/erd-template.md`: nạp khi có `--erd`
-- `references/edge-cases.md`: nạp khi gặp yêu cầu mâu thuẫn, không đo được, đổi giữa chừng, tính năng nhiều
-  module, đòi ước lượng, hoặc người dùng đưa source code
+- `references/brd-template.md`: 13-section BRD template, load when the repo has no `docs/brd/_TEMPLATE.md`
+- `references/prd-template.md`: load when the user asks for a PRD
+- `references/erd-template.md`: load with `--erd`
+- `references/edge-cases.md`: load on conflicting, unmeasurable or mid-way-changing requirements, cross-module
+  features, estimate requests, or when the user gives source code
+
+Templates are Vietnamese output; keep their headings and wording. Reply to the user in their language (default Vietnamese).

@@ -2,6 +2,11 @@
 
 Các phiên bản trước (khi skill còn tên `nqdev-flow`, tới 1.3.1) chưa có file này; xem mục "Lịch sử thay đổi" trong [nqdev/README.md](../../README.md).
 
+## [1.11.0] — 2026-12-07
+
+### Changed
+- `SKILL.md`, `references/*.md` và comment trong `agents/openai.yaml` viết lại bằng tiếng Anh để giảm token khi nạp skill; nội dung, quy tắc và hành vi không đổi. Lựa chọn hỏi duyệt, trạng thái tiến độ, tên cột "Cần duyệt gì", bảng "Dấu hiệu đã xong" và khuôn plan dự phòng giữ tiếng Việt; cụm trigger tiếng Việt trong `description` giữ nguyên.
+
 ## [1.10.0] - 2026-12-07
 
 ### Added

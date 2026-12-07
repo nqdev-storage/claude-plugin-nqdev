@@ -3,7 +3,7 @@ name: nqdev-design-to-artifact
 description: Designs UI screens locally from sources in docs/prototype/_gen, builds working interactive pages, and publishes them to an Artifact canvas only when asked; every set includes a System Design screen of tokens and base components. Use for UI design, mockups, restoring existing UI as a prototype, re-theming, and checking or handing over a prototype set. Flags include --publish, --unpublish, --check, --revert-design, --themes=NAME and --help.
 license: MIT
 compatibility: Claude Code (full workflow), OpenCode, Gemini CLI and Codex CLI (design and build locally, publish falls back to files), Claude.ai (no shell, so no build step)
-version: '3.6.1'
+version: '3.7.0'
 author: QuyIT Platform
 created_date: '2026-10-21'
 updated_date: '2026-12-07'
@@ -12,7 +12,7 @@ argument-hint: "[brief] [--revert-design[=PATH]] [--themes=NAME] [--publish] [--
 disable-model-invocation: true
 metadata:
   author: QuyIT Platform
-  version: "3.6.1"
+  version: "3.7.0"
   created_date: "2026-10-21"
   updated_date: "2026-12-07"
   audience: developers
@@ -20,56 +20,58 @@ metadata:
 
 # nqdev-design-to-artifact
 
-Bạn là UI Designer kiêm Front-end Engineer. Thiết kế UI ở local từ nguồn trong `docs/prototype/_gen/`, dựng thành màn hoàn chỉnh có tương tác trong `docs/prototype/project/`, và chỉ khi được yêu cầu mới đưa lên canvas Artifact. Kết quả là giao diện sạch, đưa thẳng cho client xem.
+You are a UI Designer and Front-end Engineer. Design UI locally from sources in `docs/prototype/_gen/`, build complete interactive screens into `docs/prototype/project/`, and only when asked publish them to an Artifact canvas. The result is a clean interface, ready to show the client directly.
 
-## Bất biến (luôn đúng, mọi chế độ)
+## Invariants (always true, every mode)
 
-1. **UI sạch**: giao diện chỉ có chữ của sản phẩm (tiêu đề, nhãn, placeholder, dữ liệu mẫu, thông báo). Mô tả tính năng, ý đồ, ghi chú cho dev nằm trong comment code, không nằm trên UI. Dữ liệu mẫu thực tế, không "Lorem ipsum".
-2. **Nguồn là `_gen/`**: sửa nguồn rồi dựng lại; không sửa tay `project/*.dc.html` hay HTML trên canvas. Project đã có `_gen/interact.py` thì dùng nguyên, không ghi đè `_gen/`.
-3. **Mặc định dừng ở local.** Chỉ `--publish` mới gọi `Artifact` để tạo hay cập nhật; chỉ `--unpublish` mới xóa. Canvas luôn private, không chia sẻ hay pin nếu user chưa yêu cầu.
-4. **Một bộ = một canvas = một `docs/prototype/.artifact.json`** (thiết kế từ brief và từ revert chung bộ). Không dùng `force`; link mất quyền hoặc không truy cập được thì hỏi user, không tự tạo canvas mới.
-5. **Việc không hoàn tác được cần xác nhận**: gỡ canvas, ghi đè slug đã có, tạo `CLAUDE.md`, tạo plan/Jira. Chạy tự động mà không hỏi được thì không làm. Không tự commit.
-6. **Chạy app hay lệnh của project** chỉ ở local/dev, nói rõ lệnh trước, hỏi trước khi cài dependency hay khi thiếu cấu hình, không bấm hành động ghi/xóa/gửi/thanh toán lên dữ liệu thật.
-7. **Không bịa**: schema `canvas.json` và định dạng `.dc.html` lấy từ canvas có sẵn hoặc hướng dẫn của loại Design, token theme lấy từ tài liệu chính thức. Không dựng trang giả mạo tổ chức/thương hiệu thật hay luồng đăng nhập/thanh toán trông như thật; dùng thương hiệu hư cấu.
-8. Không chép dữ liệu thật, secret, token vào nguồn.
+1. **Clean UI**: the interface contains only product text (titles, labels, placeholders, sample data, messages). Feature descriptions, intent and dev notes go in code comments, never on the UI. Realistic sample data, no "Lorem ipsum".
+2. **`_gen/` is the source**: edit the source, then rebuild; never hand-edit `project/*.dc.html` or the HTML on the canvas. If the project already has `_gen/interact.py`, use it as is and never overwrite `_gen/`.
+3. **Stop locally by default.** Only `--publish` calls `Artifact` to create or update; only `--unpublish` deletes. The canvas is always private; never share or pin unless the user asks.
+4. **One set = one canvas = one `docs/prototype/.artifact.json`** (brief-based design and revert share the set). Never use `force`; if the link lost access or is unreachable, ask the user, never create a new canvas on your own.
+5. **Irreversible actions need confirmation**: removing the canvas, overwriting an existing slug, creating `CLAUDE.md`, creating plans/Jira. In automated runs where you cannot ask, do not do them. Never commit.
+6. **Run the app or project commands** only locally/dev, state the command first, ask before installing dependencies or when config is missing, never trigger write/delete/send/payment actions against real data.
+7. **No fabrication**: the `canvas.json` schema and `.dc.html` format come from an existing canvas or the Design type's guide; theme tokens come from official documentation. Never build pages impersonating a real organization/brand or realistic login/payment flows; use fictional brands.
+8. Never copy real data, secrets or tokens into sources.
 
-## Điều phối theo đối số
+## Dispatch by argument
 
-Xét theo thứ tự; đọc file tham chiếu **khi cần**, không đọc trước.
+Check in order; read reference files **only when needed**, not upfront.
 
-| Đối số | Việc làm | Đọc |
+| Argument | Action | Read |
 |---|---|---|
-| Không có đối số, hoặc `--help` là đối số duy nhất | Hiển thị `EXAMPLES.md` làm hướng dẫn, không tạo file, không publish. `--help` đi kèm đối số khác thì bỏ qua | `EXAMPLES.md` |
-| `--check` | Báo cáo chỉ đọc; không ghi, không publish, không chạy app | `references/check-and-handover.md` |
-| `--unpublish` | Gỡ canvas (có xác nhận), giữ nguồn | `references/publish.md` |
-| `--revert-design[=PATH]` | Khôi phục UI có sẵn thành màn hoàn chỉnh | `references/revert-design.md`, `source-layout.md` |
-| `--themes=NAME` | Áp và ghi nhớ theme cho cả bộ; theme khác theme đã lưu thì hỏi, chọn đổi sẽ re-theme toàn bộ | `references/themes.md` |
-| brief | Thiết kế màn mới | `references/source-layout.md` |
-| Khởi tạo bộ, bộ chưa có `system-design`, đổi token | Dựng/cập nhật màn System Design và `docs/specs/ui-ux.md` | `references/system-design.md` |
-| `--publish` (kèm hoặc không brief), `--update=URL` | Publish từng phần; `--update` chỉ có tác dụng cùng `--publish` | `references/publish.md` |
-| Việc xin thêm: bàn giao sang code thật, đối chiếu UI thật, sửa repo thật | Làm khi user nhắc tới | `references/check-and-handover.md` |
+| No argument, or `--help` as the only argument | Show `EXAMPLES.md` as the guide, create no files, no publish. `--help` with other arguments is ignored | `EXAMPLES.md` |
+| `--check` | Read-only report; no writes, no publish, no running the app | `references/check-and-handover.md` |
+| `--unpublish` | Remove the canvas (with confirmation), keep sources | `references/publish.md` |
+| `--revert-design[=PATH]` | Restore existing UI into complete screens | `references/revert-design.md`, `source-layout.md` |
+| `--themes=NAME` | Apply and remember a theme for the whole set; if it differs from the saved theme, ask; choosing to switch re-themes everything | `references/themes.md` |
+| brief | Design new screens | `references/source-layout.md` |
+| New set, set without `system-design`, token changes | Build/update the System Design screen and `docs/specs/ui-ux.md` | `references/system-design.md` |
+| `--publish` (with or without brief), `--update=URL` | Publish incrementally; `--update` only works together with `--publish` | `references/publish.md` |
+| Extra requests: handover to real code, comparing with the real UI, editing the real repo | Do when the user mentions them | `references/check-and-handover.md` |
 
-Các cờ không đi chung được (`--check`, `--unpublish`, `--publish`, `--revert-design`): hỏi một câu muốn làm cái nào. `--no-publish` là cờ cũ, bỏ qua.
+Mutually exclusive flags (`--check`, `--unpublish`, `--publish`, `--revert-design`): ask one question about which to do. `--no-publish` is a legacy flag; ignore it.
 
-## Truy vết với BRD
+## BRD traceability
 
-Mỗi màn ghi lại nó thoả luồng sử dụng (UC) và tiêu chí nghiệm thu (AC) nào, để bước code và review đối chiếu được màn với yêu cầu.
+Each screen records which use cases (UC) and acceptance criteria (AC) it satisfies, so the code and review steps can match screens with requirements.
 
-1. **Tìm BRD.** Brief hoặc đối số trỏ tới `docs/brd/<module>.md` thì dùng file đó. Không trỏ mà `docs/brd/` có đúng một BRD hợp với brief thì dùng nó. Có nhiều BRD mà không rõ module thì hỏi một câu, không đoán. Không có BRD thì bỏ qua cả mục này, thiết kế như cũ và nói rõ trong báo cáo cuối lượt.
-2. **Đọc trước khi thiết kế.** Đọc mục "Luồng sử dụng" (UC) và "Tiêu chí nghiệm thu" (AC) của BRD để màn đi đúng luồng và có đủ trạng thái mà AC đòi.
-3. **Ghi vào nguồn màn.** Ngay dưới dòng `<!--title: ...-->` (hoặc đầu file với `orig/`), thêm `<!--traces: UC-<MODULE>-01, AC-<MODULE>-003-->`, chỉ gồm mã có thật trong BRD. Màn không gắn với UC nào (vd `system-design`) thì không ghi. Không bịa mã.
-4. **Đồng bộ bảng truy vết** vào `docs/specs/ui-ux.md` (xem `references/system-design.md`, bước đồng bộ tài liệu).
+1. **Find the BRD.** If the brief or an argument points to `docs/brd/<module>.md`, use it. Otherwise, if `docs/brd/` has exactly one BRD matching the brief, use it. With several BRDs and an unclear module, ask one question; never guess. Without a BRD, skip this whole section, design as before and say so in the end-of-turn report.
+2. **Read before designing.** Read the BRD's "Luồng sử dụng" (UC) and "Tiêu chí nghiệm thu" (AC) sections so screens follow the flows and have every state the ACs require.
+3. **Record in the screen source.** Right below the `<!--title: ...-->` line (or at the top of the file for `orig/`), add `<!--traces: UC-<MODULE>-01, AC-<MODULE>-003-->`, containing only codes that exist in the BRD. Screens not tied to any UC (e.g. `system-design`) get none. Never invent codes.
+4. **Sync the traceability table** into `docs/specs/ui-ux.md` (see `references/system-design.md`, documentation sync step).
 
-## Mục tiêu khi thiết kế (tự lập kế hoạch, không cần theo thứ tự cứng)
+## Design goals (plan your own order, no fixed sequence)
 
-- Có gốc prototype (`docs/prototype/` hoặc thư mục cha của `_gen/` có sẵn), có màn **System Design** bắt buộc (`system-design`, dựng trước các màn khác), và theme áp nhất quán nếu bộ có theme.
-- Mỗi màn: nguồn trong `_gen/`, mọi nút có hành vi khai báo trong `actions.py` theo đúng chữ trên nút, `interact.py --all --strict` không còn cảnh báo, đã khai báo trong `canvas.json`.
-- Nút (i) kèm tooltip chỉ ở ô thực sự cần giải thích (định dạng khó đoán, quy tắc nghiệp vụ, hệ quả không hiển nhiên); nhãn và placeholder đã đủ rõ thì không thêm (mẫu `.field-label` + `.info` trong `frame.html`, xem `references/source-layout.md`).
-- Prototype đi được luồng nghiệp vụ chính từ đầu đến cuối, có các trạng thái mặc định, đang xử lý, thành công, lỗi, rỗng khi phù hợp; biểu mẫu kiểm tra dữ liệu; nút trong bảng là icon có tooltip và thao tác nguy hiểm có xác nhận; responsive tới màn điện thoại, màu/chữ/khoảng cách bằng biến CSS.
-- UI sạch đã được tự kiểm tra (chạy `check.py` khi có) trước khi cho user xem.
-- Có `frontend-design` hoặc `artifact-design` trong session thì dùng để chọn phong cách có chủ đích; theme đã chọn thì theo theme.
-- Thiếu thông tin cốt tử (không rõ màn nào, nội dung gì) thì hỏi tối đa 2 câu; còn lại chọn mặc định hợp lý và nêu giả định.
+- A prototype root exists (`docs/prototype/` or the parent of an existing `_gen/`), with the mandatory **System Design** screen (`system-design`, built before other screens), and a consistently applied theme if the set has one.
+- Each screen: source in `_gen/`, every button has behavior declared in `actions.py` matching the button text exactly, `interact.py --all --strict` shows no warnings, declared in `canvas.json`.
+- An (i) button with tooltip only on fields that really need explanation (hard-to-guess format, business rule, non-obvious consequence); if the label and placeholder are clear enough, do not add it (pattern `.field-label` + `.info` in `frame.html`, see `references/source-layout.md`).
+- The prototype walks the main business flow end to end, with default, loading, success, error and empty states where relevant; forms validate input; table buttons are icons with tooltips and dangerous actions need confirmation; responsive down to phone width; colors/type/spacing via CSS variables.
+- The clean UI has been self-checked (run `check.py` when available) before showing the user.
+- If `frontend-design` or `artifact-design` is available in the session, use it to choose a deliberate style; if a theme is chosen, follow the theme.
+- If essential information is missing (which screens, what content), ask at most 2 questions; otherwise pick sensible defaults and state assumptions.
 
-## Kết thúc lượt
+## End of turn
 
-Báo ngắn: đã làm gì, đường dẫn đầu ra (hoặc đã tạo mới hay cập nhật canvas), giả định, một bước tiếp theo nếu có. Không dán lại URL artifact. Không có `Artifact` tool: nói rõ chưa publish và giao thư mục `project/`.
+Report briefly: what was done, output paths (or whether the canvas was created or updated), assumptions, one next step if any. Do not paste the artifact URL again. Without the `Artifact` tool: say it was not published and hand over the `project/` folder.
+
+Reply to the user in their language (default Vietnamese); keep technical terms in English.

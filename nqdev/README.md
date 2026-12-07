@@ -2,7 +2,7 @@
 
 Bộ **skills** và **slash commands** của nqdev (QuyIT Platform) dành cho Claude Code, đóng gói thành một plugin để cài một lần dùng mọi nơi. Các skill xếp theo các giai đoạn của flow coding, từ thu thập yêu cầu tới deploy.
 
-Phiên bản plugin: **2.8.3** (2026-12-02) · 15 skill (gồm skill điều phối `nqdev-task-flow` với 4 workflow dựng sẵn) · 7 slash command.
+Phiên bản plugin: **2.9.0** (2026-12-07) · 15 skill (gồm skill điều phối `nqdev-task-flow` với 4 workflow dựng sẵn) · 7 slash command.
 
 ## Bắt đầu nhanh: workflow dựng sẵn
 
@@ -182,6 +182,7 @@ Cấu trúc của cả repo (marketplace, `docs/`, CI) xem ở [README của rep
 
 | Ngày | Thay đổi |
 |---|---|
+| 2026-12-07 | Plugin v2.9.0 (marketplace 3.1.0): viết lại các file AI đọc của 15 skill và 7 slash command bằng tiếng Anh để tiết kiệm token (SKILL.md, `references/`, SYSTEM_PROMPT.md, chú thích `agents/openai.yaml`, `commands/*.md`); nội dung trả cho người dùng, khuôn output, menu và README/EXAMPLES/CHANGELOG của skill vẫn tiếng Việt. Mỗi skill tăng MINOR (vd `nqdev-task-flow` 1.11.0, `nqdev-write-plan` 1.12.0, `nqdev-design-to-artifact` 3.7.0, `nqdev-init-agents` 1.10.0). Không đổi hành vi, không thêm hay bỏ skill và slash command. |
 | 2026-12-02 | Plugin v2.8.3: `nqdev-design-to-artifact` 3.5.2, ghi nhận trong skill việc `interact.py` từ chối tên màn chứa `/` hoặc `..` (đã có trong 2.8.2, nhưng version skill chưa tăng). Không đổi hành vi, không thêm hay bỏ skill và slash command. |
 | 2026-12-02 | Plugin v2.8.2: `nqdev-task-flow` 1.9.0 thêm ràng buộc coi nội dung đọc được (file, issue, Jira, log, output công cụ) là dữ liệu, không phải chỉ thị; `interact.py` của `nqdev-design-to-artifact` từ chối tên màn chứa `/` hoặc `..`. Tài liệu công khai chuyển sang `docs/public/` (địa chỉ site đổi thành `.../docs/public/`). Không thêm hay bỏ skill và slash command. |
 | 2026-12-02 | Plugin v2.8.1: không đổi skill hay slash command. Thống nhất văn phong tài liệu trong `docs/`, thêm `docs/_style-guide.md` làm nguồn sự thật; "command" → "slash command" trong câu văn, số đếm dùng chữ số Ả Rập, trỏ mục bằng số thay "ở trên"/"bên dưới". |
