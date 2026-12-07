@@ -8,7 +8,7 @@ File này cũng là nội dung hướng dẫn khi chạy `/nqdev:nqdev-design-to
 |---|---|---|
 | `<brief>` | Mô tả màn hình cần thiết kế | `/nqdev:nqdev-design-to-artifact Dashboard đơn hàng` |
 | `--revert-design[=<path\|feature>]` | Khôi phục UI đã có thành các màn hoàn chỉnh có tương tác, chạy sản phẩm để đối chiếu khi có thể | `--revert-design=src/pages/orders` |
-| `--themes=<name>` | Design theo theme và ghi nhớ cho cả bộ: `heroui`, `heroui-v3`, `bootstrap`, `material-v3`, `animate-ui`, `lucianux-uiprompt` | `--themes=material-v3` |
+| `--themes=<name>` | Design theo theme và ghi nhớ cho cả bộ: `heroui`, `heroui-v3`, `bootstrap`, `material-v3`, `animate-ui`, `lucianux-uiprompt`, `glass-liquid-ios` | `--themes=material-v3` |
 | `--publish` | Publish lên canvas Artifact, chỉ gửi màn đã đổi. Không có flag này thì luôn dừng ở local. Không kèm brief = publish những gì đã dựng | `--publish` |
 | `--unpublish` | Gỡ canvas đã publish (có xác nhận), giữ nguyên nguồn để publish lại sau | `--unpublish` |
 | `--check` | Kiểm tra bộ prototype, chỉ đọc (không sửa, không publish, không chạy app) | `--check` |
