@@ -3,16 +3,16 @@ name: nqdev-write-plan
 description: "Writes an execution plan (before the work) or a work log (after the work) as a markdown file in plans/ at the repo root, following plans/<stt>-<YYYY-MM-DD>-<slug>.md and a frontmatter template, with a mandatory time estimate, start/end timestamps per task, and plan status updates when work continues or finishes. Use when the user says \"viết execution plan\", \"lên kế hoạch rồi ghi vào plans\", \"ghi lại kế hoạch\", \"cập nhật trạng thái plan\", \"ghi nhận thời gian làm vào plan\", \"log công việc vừa làm\", \"viết nhật ký công việc\", \"lưu lại những gì vừa làm\", \"save work log\", \"record decision\", \"write execution plan\", or when another process (e.g. the Development Workflow Policy of nqdev-init-agents) requires a plan before coding. May proactively suggest one after a notable series of changes, but writes the file only with the user's consent. Not for when the user only wants to discuss a plan in chat, writing a BRD/PRD (nqdev-brd-prd-writer) or estimating (nqdev-requirement-estimator)."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: '1.12.0'
+version: '1.13.0'
 author: QuyIT Platform
 created_date: '2026-11-17'
-updated_date: '2026-12-07'
+updated_date: '2026-12-08'
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(git rev-parse:*), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(mkdir:*)
 metadata:
   author: QuyIT Platform
-  version: "1.12.0"
+  version: "1.13.0"
   created_date: "2026-11-17"
-  updated_date: "2026-12-07"
+  updated_date: "2026-12-08"
   audience: developers
 ---
 
@@ -172,13 +172,15 @@ Dispatch list to assign each plan step to an agent and run in batches (the batch
 
 ### Giao việc cho OpenCode
 
-Applies only to plans with `assign_tasks: true` **and** `assign_opencode: true`. Purpose: simple steps go to OpenCode, complex steps stay with the main agent.
+Applies only to plans with `assign_tasks: true` **and** `assign_opencode: true`. Purpose: only simple **backend** steps with clear business rules go to OpenCode; frontend and complex steps stay with the main agent.
 
 - **Who decides:** when approving a large plan, ask once "Giao bước đơn giản cho OpenCode?". The user decides; record it in `assign_opencode`. Plans without this field count as `false`.
 - **Simple step** when **all four** hold: (1) edits ≤ 2 files; (2) follows an existing pattern or code; (3) needs no design decision; (4) does not touch security, DB, architecture or public APIs. Missing one makes it a **complex step**, kept for the main agent. Step 0 and the handover step always stay with the main agent.
-- **Propose, then decide:** fill proposals into the Assign column; each `opencode` step gets a short reason in Ghi chú (e.g. "đơn giản: 1 file, theo mẫu"). The user may change any row before approving.
+- **Frontend always stays with `claude`:** a step touching UI (views/templates, CSS, client-side JS, components) is never `opencode`, even if it meets all four conditions. A step mixing frontend and backend is split into two steps, or kept `claude` if it cannot be split.
+- **Clear business rules:** a backend step goes to `opencode` only when it points to BR/AC/UC codes in `docs/brd/` or a business rule the user already confirmed. Otherwise keep it `claude`.
+- **Propose, then decide:** fill proposals into the Assign column; each `opencode` step gets in Ghi chú a short reason **and** a verifiable completion condition: `đơn giản: 1 file, theo mẫu; xong khi: <điều kiện>` (e.g. build passes, test X passes, endpoint returns what AC-xx says, method Z exists in file Y). A step without a verifiable condition stays `claude`. The user may change any row before approving.
 - **Where it is recorded:** the Tiến độ Assign column says `opencode`; the Agent column of the Giao việc table and the `agent` field in `.jsonl` also say `opencode`. All three must match; the plan is authoritative.
-- **How it runs:** the orchestrator **never runs** OpenCode itself. It prints a command for the user to run by hand, then waits for the user to report completion before recording Kết thúc:
+- **How it runs:** the orchestrator **never runs** OpenCode itself. It prints a command for the user to run by hand, then waits for the user to report completion before recording Kết thúc (check the result against the step's completion condition in Ghi chú):
 
   ```bash
   opencode run "Làm đúng bước <step> của plan <đường dẫn plan>. Chỉ sửa file trong phạm vi bước đó, không sửa plan và file .jsonl."

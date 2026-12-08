@@ -2,6 +2,12 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/), phiên bản theo Semantic Versioning.
 
+## [1.13.0] — 2026-12-08
+
+### Changed
+- *Giao việc cho OpenCode*: chỉ giao bước **backend** đã rõ nghiệp vụ (có mã BR/AC/UC hoặc quy tắc người dùng đã chốt); bước frontend luôn giữ cho `claude`; bước lẫn frontend và backend thì tách hoặc giữ `claude`.
+- Cột Ghi chú của bước `opencode` bắt buộc có điều kiện hoàn thành kiểm được (`xong khi: ...`); agent điều phối đối chiếu với điều kiện này khi người dùng báo xong. Cập nhật ví dụ và bản đối chiếu `docs/skills-vi/`.
+
 ## [1.12.0] — 2026-12-07
 
 ### Changed
