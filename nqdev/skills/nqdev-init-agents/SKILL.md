@@ -3,13 +3,13 @@ name: nqdev-init-agents
 description: "Initializes AI agent guidance in a project: CLAUDE.md (root or hierarchical), .claudeignore, .claude/rules/code-rules.md (DB, git, workflow, comment rules), a `draft/` folder for unfinalized docs, optional .rtk/ (with `.rtk/script/` for session scripts), .opencode/ and settings. Use when the user types /nqdev:nqdev-init-agents or asks \"init agents\", \"tạo CLAUDE.md\", \"setup rule cho AI trong repo\". Not for when the user only wants a codebase-summary CLAUDE.md like the built-in /init command, or while building a feature (nqdev-task-flow)."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai (no shell, so print file contents in chat for the user to save)
-version: '1.11.0'
+version: '1.12.0'
 author: QuyIT Platform
 created_date: '2026-08-10'
 updated_date: '2026-12-08'
 metadata:
   author: QuyIT Platform
-  version: "1.11.0"
+  version: "1.12.0"
   created_date: "2026-08-10"
   updated_date: "2026-12-08"
 ---
@@ -136,6 +136,13 @@ Also create `src/CLAUDE.md`, `tests/CLAUDE.md`, `db/CLAUDE.md`, `docs/CLAUDE.md`
 
 ## Options
 - **`--rtk`:** create `.rtk/`, `.rtk/.gitignore` (`*.tmp`, `*.cache`, `*.log`, `.env.local`, `node_modules/`, `*.rtk`, `script/`), `.rtk-usage.md`, and add an .rtk section to the root CLAUDE.md.
+  Also create an empty `.rtk/.gitkeep` (skip if present) and add this block to the project's root `.gitignore` if missing (create the file if there is none), leaving other lines untouched:
+  ```
+  .rtk/*
+  !.rtk/.gitkeep
+  !.rtk/.gitignore
+  ```
+  Replace any existing `.rtk` or `.rtk/` line with the block instead of appending below it: Git does not look inside an ignored directory, so the `!` lines would have no effect.
 - **`--opencode`:** create `.opencode/opencode.jsonc` (`$schema` https://opencode.ai/config.json; fill `mcp` from `.mcp.json` if present), `.opencode/.gitignore` (`.env.local`, `*.env`, `build/`, `dist/`), a sample `.env` at the root; edit the root `.gitignore` (remove `!.env`, add `.env`, `.env.local`, `.env.*.local`); note it in CLAUDE.md.
 - **Settings (when the dev asks):** `.claude/settings.share.json` per machine, not committed; generate only `{"permissions": {"allow": []}}` or values the dev provides, never invent patterns.
 - **`.claude/dev.local.json`:** `{"label": "...", "name": "..."}` per dev, not committed.

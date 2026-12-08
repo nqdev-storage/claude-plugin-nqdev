@@ -4,6 +4,11 @@ Format: `## [version] — date`. Versions follow Semantic Versioning (MAJOR.MINO
 
 ---
 
+## [1.12.0] — 2026-12-08
+
+### Changed
+- `--rtk`: tạo thêm `.rtk/.gitkeep` và ghi khối `.rtk/*`, `!.rtk/.gitkeep`, `!.rtk/.gitignore` vào `.gitignore` gốc của dự án; dòng `.rtk` hoặc `.rtk/` cũ được thay bằng khối này.
+
 ## [1.11.0] — 2026-12-08
 
 ### Removed
