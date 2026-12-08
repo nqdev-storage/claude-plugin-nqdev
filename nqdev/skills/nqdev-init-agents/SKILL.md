@@ -3,13 +3,13 @@ name: nqdev-init-agents
 description: "Initializes AI agent guidance in a project: CLAUDE.md (root or hierarchical), .claudeignore, .claude/rules/code-rules.md (DB, git, workflow, comment rules), a `draft/` folder for unfinalized docs, optional .rtk/ (with `.rtk/script/` for session scripts), .opencode/ and settings. Use when the user types /nqdev:nqdev-init-agents or asks \"init agents\", \"tạo CLAUDE.md\", \"setup rule cho AI trong repo\". Not for when the user only wants a codebase-summary CLAUDE.md like the built-in /init command, or while building a feature (nqdev-task-flow)."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai (no shell, so print file contents in chat for the user to save)
-version: '1.12.0'
+version: '1.13.0'
 author: QuyIT Platform
 created_date: '2026-08-10'
 updated_date: '2026-12-08'
 metadata:
   author: QuyIT Platform
-  version: "1.12.0"
+  version: "1.13.0"
   created_date: "2026-08-10"
   updated_date: "2026-12-08"
 ---
@@ -34,7 +34,7 @@ Order is up to you, except items marked MANDATORY.
 1. Inspect the project folder, detect existing CLAUDE.md files (keep them, never overwrite). Detect structure and tech stack.
 2. Create the root `CLAUDE.md`: code, test and deploy conventions, plus the callouts "Database Safety", "Git Safety", "Workflow Safety" pointing to code-rules.md.
 3. Create `.claudeignore` (build artifacts, secrets, vendor).
-4. **MANDATORY, independent of flags:** create `.claude/rules/code-rules.md` by copying `templates/code-rules.md` of this skill (path relative to the skill's root folder (the *Base directory for this skill* line Claude Code shows when loading the skill)), including the Testing section (default test phone numbers `0909090909`, `0765418062`; no other numbers) and the policies in "Nội dung code-rules.md" below, copied verbatim: Testing, Comment (with dev label), Database Execution Policy, Git Commit Policy, Development Workflow Policy, Task Execution Policy. Create `.claude/.gitignore` with `.env`, `*.share.json`, `dev.local.json`.
+4. **MANDATORY, independent of flags:** create `.claude/rules/code-rules.md` by copying `templates/code-rules.md` of this skill (path relative to the skill's root folder (the *Base directory for this skill* line Claude Code shows when loading the skill)), including the Testing section (default test phone numbers `0909090909`, `0765418062`; no other numbers) and the policies in "Nội dung code-rules.md" below, copied verbatim: Testing, Comment (with dev label), Database Execution Policy, Git Commit Policy, Development Workflow Policy, Task Execution Policy. Create `.claude/.gitignore` with `.env`, `*.share.json`, `dev.local.json`, `assign-tasks/`; if the file already exists, only append the missing lines.
 5. Add optional parts per flags (hierarchical, `.rtk/`, `.opencode/`, settings).
 6. Create the `draft/` scratch folder (see "Draft folder"), independent of flags.
 7. Summarize: files created, files skipped because they exist (including `draft/`).

@@ -4,6 +4,11 @@ Format: `## [version] — date`. Versions follow Semantic Versioning (MAJOR.MINO
 
 ---
 
+## [1.13.0] — 2026-12-08
+
+### Changed
+- `.claude/.gitignore` có thêm `assign-tasks/` (file giao việc của `nqdev-write-plan`, không commit). File đã tồn tại thì chỉ nối thêm dòng còn thiếu.
+
 ## [1.12.0] — 2026-12-08
 
 ### Changed
