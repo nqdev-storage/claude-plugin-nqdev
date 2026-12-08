@@ -22,7 +22,7 @@ Analyzes a project and creates the guidance files AI agents need (CLAUDE.md, ign
 | `.claude/rules/code-rules.md` and `.claude/.gitignore` | Always |
 | `draft/` and `draft/docs/` (each with `.gitkeep`) plus the matching `.gitignore` block | Always |
 | `CLAUDE.md` per layer | `--sub-claude` |
-| `.rtk/`, `.rtk-usage.md` | `--rtk` (auto-detected by default) |
+| `.rtk/` (with `.gitkeep`, `.gitignore`), `.rtk-usage.md`, `.rtk/*` block in the root `.gitignore` | `--rtk` (auto-detected by default) |
 | `.opencode/opencode.jsonc`, `.env` template | `--opencode` |
 
 `code-rules.md` is copied from `templates/code-rules.md` and holds: Testing rules (approved test phone numbers only), Comment Rule (5 rules plus a per-developer label), Database Execution Policy (Claude never runs SQL; statements are tagged `-- NOT run by Claude — cần DBA review` for a DBA), Git Commit Policy, Development Workflow Policy and Task Execution Policy.
