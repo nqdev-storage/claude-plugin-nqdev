@@ -182,6 +182,7 @@ Cấu trúc của cả repo (marketplace, `docs/`, CI) xem ở [README của rep
 
 | Ngày | Thay đổi |
 |---|---|
+| 2026-12-08 | Plugin v2.13.0 (marketplace 3.5.0): `nqdev-write-plan` 1.13.0, khi giao việc cho OpenCode chỉ giao bước backend đã rõ nghiệp vụ, bước frontend luôn giữ cho Claude, và cột Ghi chú của bước giao phải nêu điều kiện hoàn thành. Không thêm hay bỏ skill và slash command. |
 | 2026-12-08 | Plugin v2.12.0 (marketplace 3.4.0): `nqdev-init-agents` 1.13.0, `.claude/.gitignore` có thêm `assign-tasks/` (file giao việc của `nqdev-write-plan`); file đã tồn tại thì chỉ nối thêm dòng còn thiếu. Không thêm hay bỏ skill và slash command. |
 | 2026-12-08 | Plugin v2.11.0 (marketplace 3.3.0): `nqdev-init-agents` 1.12.0, cờ `--rtk` tạo thêm `.rtk/.gitkeep` và ghi khối `.rtk/*`, `!.rtk/.gitkeep`, `!.rtk/.gitignore` vào `.gitignore` gốc của dự án; dòng `.rtk` hoặc `.rtk/` cũ được thay bằng khối này. Không thêm hay bỏ skill và slash command. |
 | 2026-12-08 | Plugin v2.10.0 (marketplace 3.2.0): `nqdev-init-agents` 1.11.0 không còn tạo `docs/Business-Document.md` (xoá template; file đã có ở repo đích không bị đụng tới). `nqdev-brd-prd-writer` 2.4.0 bỏ gợi ý đọc file này trong khuôn BRD. Không thêm hay bỏ skill và slash command. |
