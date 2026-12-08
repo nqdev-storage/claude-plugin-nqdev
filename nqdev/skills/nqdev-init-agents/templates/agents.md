@@ -93,7 +93,6 @@ Read these scope-specific CLAUDE.md files for your working area:
 | Testing Guidelines | TESTING.md or tests/CLAUDE.md | templates/ or tests/ |
 | Database Patterns | DATABASE.md or db/CLAUDE.md | templates/ or db/ |
 | API Design | API_ENDPOINTS.md | templates/ |
-| Business Context | Business-Document.md | docs/ |
 | Code Organization | SOURCE_CODE.md | templates/ |
 | UI Patterns | COMPONENTS.md | templates/ |
 | Documentation Style | DOCUMENTATION.md | templates/ |
@@ -131,9 +130,8 @@ Read these scope-specific CLAUDE.md files for your working area:
 ### Documentation Agents
 1. Read DOCUMENTATION.md in templates/
 2. Read docs/CLAUDE.md if it exists
-3. Reference docs/Business-Document.md for project context only if it has been filled in (skip placeholders); module requirements are in docs/brd/
-4. Follow established writing style
-5. Check `.claude/rules/` for documentation-specific rules
+3. Follow established writing style
+4. Check `.claude/rules/` for documentation-specific rules
 
 ### Database Agents
 1. Read DATABASE.md in templates/
@@ -171,8 +169,7 @@ project/
 ├── tests/CLAUDE.md          ← Scope-specific guidance
 ├── db/CLAUDE.md             ← Scope-specific guidance
 ├── docs/
-│   ├── CLAUDE.md            ← Documentation standards
-│   └── Business-Document.md ← Business context
+│   └── CLAUDE.md            ← Documentation standards
 └── .claudeignore            ← Files to ignore for AI
 ```
 
@@ -204,7 +201,6 @@ project/
 | API design | API_ENDPOINTS.md | templates/ |
 | Documentation | DOCUMENTATION.md or docs/CLAUDE.md | templates/ or docs/ |
 | UI components | COMPONENTS.md | templates/ |
-| Business context | Business-Document.md | docs/ |
 
 ---
 

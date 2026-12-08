@@ -21,7 +21,6 @@ Analyzes a project and creates the guidance files AI agents need (CLAUDE.md, ign
 | `.claudeignore` | Always |
 | `.claude/rules/code-rules.md` and `.claude/.gitignore` | Always |
 | `draft/` and `draft/docs/` (each with `.gitkeep`) plus the matching `.gitignore` block | Always |
-| `docs/Business-Document.md` (project-level context; module requirements go in `docs/brd/` via `nqdev-brd-prd-writer`) | When the project has a `docs/` folder |
 | `CLAUDE.md` per layer | `--sub-claude` |
 | `.rtk/`, `.rtk-usage.md` | `--rtk` (auto-detected by default) |
 | `.opencode/opencode.jsonc`, `.env` template | `--opencode` |
@@ -44,4 +43,4 @@ Analyzes a project and creates the guidance files AI agents need (CLAUDE.md, ign
 - [SKILL.md](https://github.com/nqdev-storage/claude-plugin-nqdev/blob/dist/nqdev/skills/nqdev-init-agents/SKILL.md): the instructions the agent follows
 - [CHANGELOG.md](https://github.com/nqdev-storage/claude-plugin-nqdev/blob/dist/nqdev/skills/nqdev-init-agents/CHANGELOG.md): version history
 - [docs/INDEX.md](https://github.com/nqdev-storage/claude-plugin-nqdev/blob/dist/nqdev/skills/nqdev-init-agents/docs/INDEX.md): which document to read for what ([SPECS](https://github.com/nqdev-storage/claude-plugin-nqdev/blob/dist/nqdev/skills/nqdev-init-agents/docs/SPECS.md), [PRD](https://github.com/nqdev-storage/claude-plugin-nqdev/blob/dist/nqdev/skills/nqdev-init-agents/docs/PRD.md))
-- `templates/`: `code-rules.md`, `Business-Document.md`, `agents.md`, `README.md`
+- `templates/`: `code-rules.md`, `agents.md`, `README.md`

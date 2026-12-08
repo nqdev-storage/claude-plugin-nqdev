@@ -2,6 +2,11 @@
 
 Định dạng theo Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [2.4.0] — 2026-12-08
+
+### Changed
+- `references/brd-template.md`: dòng "Nên đọc trước" bỏ gợi ý `docs/Business-Document.md` (`nqdev-init-agents` 1.11.0 không còn tạo file này).
+
 ## [2.3.0] — 2026-12-07
 
 ### Changed

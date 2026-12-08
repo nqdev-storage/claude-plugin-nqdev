@@ -1,12 +1,12 @@
 {
   "name": "nqdev-init-agents",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "displayName": "nqdev-init-agents",
-  "description": "Automated AI Agent Guidance Infrastructure - Initialize CLAUDE.md files, business documentation, agent rules, project-specific rules (.claude/rules/), runtime configuration (.rtk/), OpenCode configuration (.opencode/), and shared permissions settings (.claude/settings.share.json) with explicit CLI control and project guidance in software projects with optional hierarchical scope-specific support",
+  "description": "Automated AI Agent Guidance Infrastructure - Initialize CLAUDE.md files, agent rules, project-specific rules (.claude/rules/), runtime configuration (.rtk/), OpenCode configuration (.opencode/), and shared permissions settings (.claude/settings.share.json) with explicit CLI control and project guidance in software projects with optional hierarchical scope-specific support",
   "author": "QuyIT Platform",
   "license": "MIT",
   "created_date": "2026-08-10",
-  "updated_date": "2026-12-07",
+  "updated_date": "2026-12-08",
   "status": "Production Ready",
   "category": "Project Setup",
   "tags": [
@@ -23,7 +23,6 @@
     "Root CLAUDE.md generation",
     "Hierarchical CLAUDE.md (optional)",
     "Scope resolution algorithm",
-    "Business-Document.md in ./docs",
     ".claude/rules/ directory creation (v1.4.4)",
     "code-rules.md: testing, comment, database, git, workflow, and task execution rules",
     "Testing rules with phone number restrictions",
@@ -292,7 +291,6 @@
     "templates": [
       "templates/README.md",
       "templates/agents.md",
-      "templates/Business-Document.md",
       "templates/code-rules.md"
     ]
   },

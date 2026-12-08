@@ -131,14 +131,6 @@ STEP 6: Optional .claude/ Setup
      ├─ *.local.json (local configuration)
      └─ Other sensitive/temporary patterns
 
-STEP 6b: Optional Business Documentation (NEW)
-  ├─ Create ./docs/ folder if not exists
-  └─ Create ./docs/Business-Document.md
-     ├─ Business context and vision
-     ├─ Strategic goals and metrics
-     ├─ Stakeholder information
-     └─ Timeline and success criteria
-
 STEP 7: Summary & Next Steps
   ├─ Display file creation summary
   ├─ Show usage examples
@@ -226,8 +218,6 @@ function resolveFlags(cliArgs) {
 project/
 ├── CLAUDE.md                    # Root guidance (always created)
 ├── .claudeignore               # Auto-generated ignore patterns
-├── docs/
-│   └── Business-Document.md    # Business context & goals (NEW)
 ├── .claude/                    # Optional configuration
 │   ├── config.json            # Project settings
 │   ├── agents/                # Team agent definitions
@@ -243,15 +233,13 @@ project/
     ├── db/
     │   └── CLAUDE.md          # Database patterns
     └── docs/
-        ├── CLAUDE.md          # Documentation standards
-        └── Business-Document.md    # Business context & goals
+        └── CLAUDE.md          # Documentation standards
 ```
 
 ### Template Coverage
 
 | Template | File | Size | Content |
 |----------|------|------|---------|
-| **BUSINESS-DOCUMENT** | Business-Document.md | 180 lines | Business context, goals, metrics, stakeholders (NEW) |
 | **SOURCE_CODE** | SOURCE_CODE.md | 105 lines | Code organization, naming conventions, style guide |
 | **API_ENDPOINTS** | API_ENDPOINTS.md | 240 lines | API design, error handling, versioning |
 | **COMPONENTS** | COMPONENTS.md | 215 lines | UI patterns, component structure, state management |
@@ -259,7 +247,7 @@ project/
 | **DATABASE** | DATABASE.md | 350 lines | Migrations, query patterns, indexing, performance |
 | **DOCUMENTATION** | DOCUMENTATION.md | 330 lines | Writing style, code examples, API docs |
 
-**Total Production Content**: 1,710 lines of ready-to-use guidance (+180 for Business-Document.md)
+**Total Production Content**: 1,710 lines of ready-to-use guidance
 
 ---
 

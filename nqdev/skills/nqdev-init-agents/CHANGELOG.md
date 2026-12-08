@@ -4,6 +4,11 @@ Format: `## [version] — date`. Versions follow Semantic Versioning (MAJOR.MINO
 
 ---
 
+## [1.11.0] — 2026-12-08
+
+### Removed
+- Không còn tạo `docs/Business-Document.md`; xoá `templates/Business-Document.md` và các tham chiếu. File đã có ở repo đích không bị đụng tới.
+
 ## [1.10.0] — 2026-12-07
 
 ### Changed
