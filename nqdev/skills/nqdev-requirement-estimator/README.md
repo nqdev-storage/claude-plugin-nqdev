@@ -1,10 +1,10 @@
 # nqdev-requirement-estimator
 
-**Version**: 5.1.0 · **Author**: QuyIT Platform · **Created**: 2026-10-27 · **Updated**: 2026-12-07
+**Version**: 7.0.0 · **Author**: QuyIT Platform · **Created**: 2026-10-27 · **Updated**: 2026-12-09
 
 ## Overview
 
-Phân tích yêu cầu phần mềm và tạo bản estimate dự án: module, ưu tiên, effort dạng range theo giờ (bước 0.5; AI làm, DEV review và góp ý; 3 cột AI | DEV review | Tổng), phase MVP/post-MVP, rủi ro, câu hỏi clarify, exclusions. Đầu vào là mô tả/spec do người dùng đưa, hoặc BRD/PRD do `nqdev-brd-prd-writer` tạo (`docs/brd/<module>.md`, `docs/prd/<module>.md`).
+Phân tích yêu cầu phần mềm và tạo bản estimate dự án: module, ưu tiên, effort dạng range theo giờ (bước 0.5; AI làm, QA Agent kiểm tra, DEV đọc báo cáo và duyệt; các cột AI | DEV review | Tổng DEV | Fix bug | Testing | Tổng; Fix bug và Testing là tỷ lệ cố định của Tổng DEV từng dòng; mỗi dòng có đầu việc AI và các bước chạy song song), phase MVP/post-MVP, rủi ro, câu hỏi clarify, exclusions. Đầu vào là mô tả/spec do người dùng đưa, hoặc BRD/PRD do `nqdev-brd-prd-writer` tạo (`docs/brd/<module>.md`, `docs/prd/<module>.md`).
 
 ## Purpose
 
@@ -19,10 +19,11 @@ BA, Tech Lead, PM, pre-sales và dev lead cần estimate hoặc review scope tr�
 - Văn bản dán trực tiếp (kể cả chỉ vài dòng) hoặc file spec (đọc bằng `Read`).
 - BRD/PRD: đường dẫn `docs/brd/<module>.md` hoặc `docs/prd/<module>.md`, một hoặc nhiều module. Không rõ module thì skill hỏi một câu.
 - Tùy chọn: số DEV review và seniority, công cụ AI, deadline, stack, ràng buộc ngân sách.
+- Tuỳ chọn đầu ra (chỉ bật khi yêu cầu): lấy **mức thấp** của khoảng, xuất theo **MD** (giờ / 8, tối đa 3 chữ số thập phân), **ghi ra Google Sheet** (luôn cho xem bản nháp và chờ duyệt).
 
 ## Output format
 
-Trả trong chat, Markdown mặc định: Assumptions, bảng Modules (range theo giờ, 3 cột AI | DEV review | Tổng, kèm mã BR/FR nếu có), Phases, Tổng (không quy ra số tuần), Rủi ro, Câu hỏi clarify (tối đa 5), Exclusions. Widget trực quan nếu môi trường có `show_widget` (xem `references/output-widget.md`). Skill không ghi file vào `docs/brd`, `docs/prd`.
+Trả trong chat, Markdown mặc định: Assumptions, bảng Modules (range theo giờ, các cột AI | DEV review | Tổng DEV | Fix bug | Testing | Tổng, kèm mã BR/FR nếu có), Phases, Tổng (không quy ra số tuần), Rủi ro, Câu hỏi clarify (tối đa 5), Exclusions. Mỗi dòng có ghi chú: hệ số áp dụng, đầu việc AI theo loại task (cộng đúng bằng công AI), bước chạy song song và dòng "Công AI (tổng): Xh; chạy song song còn Yh". Widget trực quan nếu môi trường có `show_widget` (xem `references/output-widget.md`). Ghi Google Sheet khi user yêu cầu theo bố cục 15 cột A–O, dòng tổng ở đầu bảng (xem `references/sheet-export.md`). Skill không ghi file vào `docs/brd`, `docs/prd`.
 
 ## Quan hệ với nqdev-brd-prd-writer
 
@@ -38,12 +39,13 @@ nqdev-requirement-estimator/
 ├── README.md
 ├── SYSTEM_PROMPT.md           # Bản prompt dùng ngoài cơ chế skill
 ├── USER_PROMPT.md             # Mẫu prompt người dùng
-├── EXAMPLES.md                # 4 gold examples để eval
+├── EXAMPLES.md                # 6 gold examples để eval
 ├── CHANGELOG.md
 └── references/                # Nạp theo nhu cầu (progressive disclosure)
     ├── baselines.md
     ├── risk-catalog.md
     ├── brd-prd-input.md       # Chỉ khi đầu vào là BRD/PRD
+    ├── sheet-export.md        # Chỉ khi user yêu cầu ghi Google Sheet
     └── output-widget.md
 ```
 
@@ -64,7 +66,8 @@ nqdev-requirement-estimator/
 - Không tính chi phí tiền, hạ tầng hay license (chỉ giờ).
 - Không quy ra số tuần, không có dòng PM; kiểm tra khả thi chỉ so giờ DEV cần với quỹ giờ DEV.
 - Không thay thế discovery với khách hàng khi yêu cầu chưa ổn định.
-- Không viết, sửa BRD/PRD và không lưu estimate thành file.
+- Không viết, sửa BRD/PRD và không lưu estimate thành file; chỉ ghi Google Sheet khi user yêu cầu và đã duyệt bản nháp.
+- Tỷ lệ đầu việc và số bước là quy ước, chưa đo; dòng không thuộc 15 loại task dùng cách chia chung "tự suy ra".
 
 ## Best practices
 
@@ -81,6 +84,8 @@ nqdev-requirement-estimator/
 | Gemini CLI | Đọc `SKILL.md` natively; không có `allowed-tools` |
 | Codex CLI | Đọc `SKILL.md` natively; gọi bằng `$nqdev-requirement-estimator` hoặc tự động theo mô tả |
 | Claude.ai | Có thể render widget qua `show_widget` nếu muốn |
+
+Ghi Google Sheet cần tool Google Sheets (MCP `google-sheets` trên Claude Code); môi trường không có tool thì skill đưa bảng Markdown để dán.
 
 ## Future enhancements
 

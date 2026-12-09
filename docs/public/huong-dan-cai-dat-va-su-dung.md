@@ -1,6 +1,6 @@
 # Hướng dẫn cài đặt và sử dụng plugin `nqdev` từ Git repo
 
-> Cập nhật: 2026-12-08 · Plugin `nqdev` v2.13.0\
+> Cập nhật: 2026-12-09 · Plugin `nqdev` v2.13.1\
 > Repo: <https://github.com/nqdev-storage/claude-plugin-nqdev>\
 > Áp dụng cho **Claude Code** (CLI và extension IDE). Skill cũng dùng được trên Codex CLI và Gemini CLI, xem mục 9. Plugin này chưa hỗ trợ riêng cho Claude Desktop.
 
@@ -183,7 +183,7 @@ Ngoại lệ là **plan lớn**: từ 10 bước, hoặc ước lượng từ 40
 | Skill | Dùng khi bạn muốn | Ví dụ yêu cầu |
 |---|---|---|
 | `nqdev-brd-prd-writer` | Viết BRD theo module vào `docs/brd/`; thêm `--erd` để sinh tài liệu kiến trúc database từ BRD đã có | "Viết BRD cho module đặt hàng từ ghi chú họp này" |
-| `nqdev-requirement-estimator` | Ước lượng theo giờ (AI làm, DEV review), chia module, rủi ro | "Estimate tài liệu yêu cầu này mất bao lâu?" |
+| `nqdev-requirement-estimator` | Ước lượng theo giờ (AI làm, QA Agent kiểm tra, DEV review), chia module, rủi ro; tuỳ chọn ghi Google Sheet | "Estimate tài liệu yêu cầu này mất bao lâu?" |
 | `nqdev-design-to-artifact` | Thiết kế màn hình UI, dựng prototype bấm thử được | `/nqdev:nqdev-design-to-artifact màn hình đăng nhập` |
 | `nqdev-init-agents` | Khởi tạo CLAUDE.md, `.claudeignore`, rules cho dự án | "Init agents cho repo này" |
 | `nqdev-feature-implementer` | Code tính năng theo plan và BRD | `/nqdev:nqdev-feature-implementer plans/001-2026-11-17-dat-hang.md` |

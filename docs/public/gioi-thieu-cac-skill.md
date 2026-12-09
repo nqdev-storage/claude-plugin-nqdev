@@ -71,11 +71,12 @@ Chuỗi điển hình cho một tính năng mới: BRD → estimate → thiết 
 - **Không dùng khi:** cần viết hay sửa BRD/PRD (dùng `nqdev-brd-prd-writer`), cần plan thực thi hoặc code.
 - **Gọi:** `/nqdev:nqdev-requirement-estimator <file spec/BRD hoặc mô tả yêu cầu>`
 - **Vào:** mô tả, spec, hoặc BRD/PRD.
-- **Ra:** giả định, bảng module (khoảng giờ theo 3 cột AI | DEV review | Tổng), phase MVP, tổng, rủi ro, tối đa 5 câu hỏi cần làm rõ, phần loại trừ. Kết quả trả trong chat.
+- **Ra:** giả định, bảng module (khoảng giờ theo các cột AI | DEV review | Tổng DEV | Fix bug | Testing | Tổng), phase MVP, tổng, rủi ro, tối đa 5 câu hỏi cần làm rõ, phần loại trừ. Kết quả trả trong chat.
 - **Lưu ý:**
-  - Mô hình là AI làm, DEV review.
+  - Mô hình là AI làm, QA Agent kiểm tra, DEV review.
+  - Tuỳ chọn khi yêu cầu: mức thấp của khoảng, đơn vị MD, ghi ra Google Sheet (luôn cho xem bản nháp, chờ duyệt rồi mới ghi).
   - Nguồn mơ hồ vẫn estimate với khoảng rộng kèm giả định, không chờ trả lời.
-  - Chỉ đọc, không ghi file.
+  - Không ghi file vào `docs/brd`, `docs/prd`; chỉ ghi Google Sheet khi user yêu cầu và đã duyệt.
   - Tài liệu riêng: [README](../../nqdev/skills/nqdev-requirement-estimator/README.md).
 
 ### Thiết kế và thiết lập
