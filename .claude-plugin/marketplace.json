@@ -7,7 +7,7 @@
   },
   "metadata": {
     "description": "Marketplace chứa plugin nqdev, vhs và quyit",
-    "version": "3.5.0"
+    "version": "3.5.1"
   },
   "plugins": [
     {
@@ -18,12 +18,12 @@
     {
       "name": "vhs",
       "source": "./vhs",
-      "description": "Bộ skill của ViHAT: tinh chỉnh prompt thô theo lĩnh vực với context lấy từ workspace, và viết tài liệu hướng dẫn sử dụng cho người dùng cuối từ source code."
+      "description": "Bộ skill của ViHAT: tinh chỉnh prompt thô theo lĩnh vực (code, debug, review, kiến trúc, tài liệu...) với context lấy từ workspace, và viết tài liệu hướng dẫn sử dụng cho người dùng cuối từ source code."
     },
     {
       "name": "quyit",
       "source": "./quyit",
-      "description": "Bộ skill, command và agent của QuyIT."
+      "description": "Bộ skill của QuyIT: chuyển file Markdown thành PDF A4 gọn, không ngắt trang vô lý, bằng Python stdlib và Edge/Chrome headless."
     }
   ]
 }

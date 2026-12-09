@@ -19,6 +19,7 @@ Plugin Claude Code của QuyIT, nằm trong marketplace `nqdev-marketplace`. Hi�
 | Đường dẫn | Vai trò |
 |---|---|
 | `.claude-plugin/plugin.json` | Manifest plugin |
+| `.claude-plugin/icon.png`, `icon.svg` | Icon 1024×1024 cho listing; PNG render từ SVG, sửa SVG rồi render lại |
 | `skills/<tên>/SKILL.md` | Mỗi skill một thư mục, plugin tự nhận |
 | `commands/*.md` | Slash command |
 | `agents/*.md` | Subagent |

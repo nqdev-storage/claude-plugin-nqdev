@@ -9,7 +9,7 @@ Use only when the environment has `show_widget` (claude.ai) and the user wants a
 3. Assumptions and Exclusions (short lists)
 4. Risks (icon per severity) and clarifying questions
 5. Phase breakdown
-6. Totals bar: Dev, QA/UAT (one row), Total (hours; no PM, no weeks)
+6. Totals bar: Tổng DEV, Fix bug, Testing, Total (hours; no PM, no weeks)
 
 If the source is a BRD/PRD: each module card shows the covered BR/FR codes; phases follow the source, different proposals labeled "đề xuất đổi".
 

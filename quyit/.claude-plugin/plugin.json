@@ -2,9 +2,13 @@
   "name": "quyit",
   "displayName": "QuyIT Toolkit",
   "version": "1.0.0",
-  "description": "Bộ skill, command và agent của QuyIT.",
+  "description": "Bộ skill của QuyIT: chuyển file Markdown thành PDF A4 gọn, không ngắt trang vô lý, bằng Python stdlib và Edge/Chrome headless.",
   "author": {
     "name": "Nguyễn Quý"
   },
-  "license": "Apache-2.0"
+  "homepage": "https://github.com/nqdev-storage/claude-plugin-nqdev",
+  "repository": "https://github.com/nqdev-storage/claude-plugin-nqdev",
+  "license": "Apache-2.0",
+  "keywords": ["quyit", "skills", "markdown", "pdf", "vietnamese"],
+  "icon": "./.claude-plugin/icon.png"
 }

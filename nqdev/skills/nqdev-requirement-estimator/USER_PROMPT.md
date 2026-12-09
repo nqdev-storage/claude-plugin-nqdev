@@ -42,3 +42,11 @@ Team: <số DEV review, seniority>
 Deadline: <ngày>
 Cho mình biết có khả thi không và các phương án nếu không.
 ```
+
+## Tuỳ chọn đầu ra
+
+```text
+<một trong các mẫu trên>
+Tuỳ chọn: lấy mức thấp của khoảng; xuất theo MD; ghi ra Google Sheet <link>, tab <tên tab>.
+Người thực hiện theo module: <module → người>
+```

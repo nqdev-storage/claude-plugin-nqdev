@@ -2,6 +2,28 @@
 
 Định dạng theo [Semantic Versioning](https://semver.org/). Ngày theo ISO 8601.
 
+## [7.0.0] — 2026-12-09
+
+### Changed
+- **Breaking**: bỏ dòng QA/UAT 15–20% Dev. Mỗi dòng có thêm **Fix bug = 20% Tổng DEV** và **Testing (QA/UAT) = 30% Tổng DEV**; Tổng = Tổng DEV + Fix bug + Testing. Cột "Tổng" cũ đổi tên thành "Tổng DEV". Theo sheet estimate eSMS V3 (tab "Estimate (Phase1)") làm chuẩn mới.
+- Kiểm tra khả thi: giờ DEV cần = DEV review + Fix bug + Testing (Fix bug tính đủ, lựa chọn thận trọng).
+- `references/sheet-export.md`: bố cục 15 cột A–O (thêm H "Tổng thời gian DEV"; "Mô tả" gộp C:D), dòng 1 tiêu đề, dòng 3 version, dòng 4 header (cố định 4 dòng), dòng 5 "Total DEV + TESTING" chứa công thức tổng ở đầu bảng, 3 cấp dòng (giai đoạn / nhóm module / chi tiết), Role theo mảng nghiệp vụ, Ưu tiên dạng số, ô không áp dụng ghi `-`. Fix bug và Testing dùng đúng công thức của sheet chuẩn (`=0,2*H{r}`, `=0,3*H{r}`, theo locale `vi_VN`); kiểm tra locale trước khi ghi, đọc lại sau khi ghi, báo `#ERROR!` thì chuyển sang `=H{r}*1/5`, `=H{r}*3/10`.
+- Ví dụ mẫu trong `baselines.md`, TC2, TC4, TC5, TC6 trong `EXAMPLES.md` tính lại (Tổng 24.5–44 giờ).
+
+## [6.0.0] — 2026-12-09
+
+### Changed
+- **Breaking**: cột DEV review = 50% cột DEV của baseline, chỉ gồm đọc báo cáo QA Agent, góp ý, duyệt lại. Thêm đầu việc **QA Agent** (check code + test tích hợp + báo cáo in-chat) = 25% công AI, làm tròn 0,5h, tối thiểu 0,5h, tính vào cột AI. QA/UAT vẫn một dòng 15–20% Dev, không gồm phần test của QA Agent.
+- **Breaking**: cột AI là thời gian sau khi chạy song song: chia đầu việc theo 4 bước (dựng nền → API và logic song song → test → QA Agent), AI = cộng max từng bước. Ghi chú dòng giữ "Công AI (tổng): Xh; chạy song song còn Yh". Ở eSMS V3: AI 910h còn 771h.
+- Hệ số đổi từ khoảng sang một giá trị: tiền/bảo mật +40% DEV (gộp dòng "Security cao"), tích hợp chưa có tài liệu +50% AI +30% DEV, BRD chưa chốt +30%, tương thích ngược +12,5%.
+- Ví dụ mẫu trong `baselines.md` và TC2 trong `EXAMPLES.md` tính lại theo mô hình mới (Tổng 19–35.5 giờ).
+
+### Added
+- Mỗi dòng có ghi chú chia công AI ra đầu việc theo 15 loại task (`crud`, `logic`, `search`, `es`, `io`, `audit`, `dash`, `chart`, `email`, `multi`, `job`, `rest`, `auth`, `role`, `pay`) và loại `generic` (tự suy ra) cho dòng ngoài danh sách. Giờ mỗi việc là bội 0,5h, cộng đúng bằng công AI (chia theo phần dư lớn nhất). Nhãn đầu việc viết chung, không gắn công nghệ cụ thể.
+- Tuỳ chọn (chỉ bật khi user yêu cầu): **mức thấp** của khoảng cho mọi dòng; xuất theo **MD** (giờ / 8, tối đa 3 chữ số thập phân, bỏ số 0 thừa); **ghi Google Sheet** theo `references/sheet-export.md` (14 cột, dòng nhóm theo module, cột Total và dòng tổng là công thức, không dùng số thập phân trong công thức), luôn cho xem bản nháp và chờ duyệt.
+- `allowed-tools` thêm các tool Google Sheets. Không đặt `disable-model-invocation`: việc ghi Sheet chỉ chạy khi user yêu cầu và sau khi duyệt bản nháp, còn estimate vẫn cần tự kích hoạt khi user hỏi "mất bao lâu".
+- `EXAMPLES.md`: TC5 (một dòng `logic` trước và sau QA Agent, bước song song), TC6 (mức thấp + MD).
+
 ## [5.1.0] — 2026-12-07
 
 ### Changed

@@ -2,7 +2,7 @@
 
 Bộ **skills** và **slash commands** của nqdev (QuyIT Platform) dành cho Claude Code, đóng gói thành một plugin để cài một lần dùng mọi nơi. Các skill xếp theo các giai đoạn của flow coding, từ thu thập yêu cầu tới deploy.
 
-Phiên bản plugin: **2.9.0** (2026-12-07) · 15 skill (gồm skill điều phối `nqdev-task-flow` với 4 workflow dựng sẵn) · 7 slash command.
+Phiên bản plugin: **2.13.1** (2026-12-09) · 15 skill (gồm skill điều phối `nqdev-task-flow` với 4 workflow dựng sẵn) · 7 slash command.
 
 ## Bắt đầu nhanh: workflow dựng sẵn
 
@@ -67,7 +67,7 @@ Giai đoạn Lập kế hoạch và Test đã có skill riêng, nhưng `nqdev-ta
 | Skill | Phiên bản | Công dụng chính | Vai trò trong flow |
 |---|---|---|---|
 | `nqdev-brd-prd-writer` | 2.4.0 | Biến ý tưởng, ghi chú họp, yêu cầu khách hàng thành BRD, mỗi module một file trong `docs/brd/`, có mã BR/AC/UC. PRD chỉ viết khi được yêu cầu rõ. Cờ `--erd` sinh thêm tài liệu kiến trúc database `docs/brd/<module>.erd.md` từ BRD đã có. | Thu thập yêu cầu |
-| `nqdev-requirement-estimator` | 5.0.0 | Ước lượng theo giờ, bước 0.5 (dạng khoảng; AI làm, DEV review và góp ý) từ mô tả, spec hoặc BRD/PRD; chia module, phase MVP/sau MVP, rủi ro, câu hỏi cần làm rõ. Chỉ đọc. | Phân tích / Estimate |
+| `nqdev-requirement-estimator` | 7.0.0 | Ước lượng theo giờ, bước 0.5 (dạng khoảng; AI làm, QA Agent kiểm tra, DEV đọc báo cáo) từ mô tả, spec hoặc BRD/PRD; mỗi dòng có đầu việc AI, bước song song, Fix bug và Testing; chia module, phase MVP/sau MVP, rủi ro, câu hỏi cần làm rõ. Tuỳ chọn: mức thấp, đơn vị MD, ghi Google Sheet (sau khi duyệt bản nháp). | Phân tích / Estimate |
 | `nqdev-design-to-artifact` | 3.5.2 | Thiết kế màn hình UI ở local từ `docs/prototype/_gen/`, dựng trang bấm thử được, kèm màn System Design. Chỉ publish khi có `--publish`. | Thiết kế (UI/UX) |
 | `nqdev-init-agents` | 1.13.0 | Tạo `CLAUDE.md`, `.claudeignore`, `.claude/rules/code-rules.md` (quy tắc DB, Git, Workflow, Comment, Testing; có quy tắc đề xuất `nqdev-task-flow`) và thư mục `draft/` cho repo. Không ghi đè file đã có. | Setup môi trường AI |
 | `nqdev-feature-implementer` | 1.1.1 | Code một tính năng theo plan và BRD, tuân thủ quy tắc repo, kèm test và bảng truy vết BR/AC. Không tự commit, push hay chạy lệnh DB. | Code |
@@ -157,6 +157,8 @@ nqdev/
 │   ├── plugin.json         # Metadata plugin (name, version, author, URL directory...)
 │   ├── icon.png            # Icon 1024x1024 cho listing (render từ icon.svg)
 │   └── icon.svg            # Bản gốc của icon, sửa file này rồi render lại PNG
+├── .codex-plugin/
+│   └── plugin.json         # Manifest cho Codex (name, version, description, skills); version phải khớp .claude-plugin/plugin.json
 ├── .mcp.json               # Cấu hình MCP server (hiện để trống)
 ├── commands/               # 7 slash command (*.md)
 ├── agents/                 # Định nghĩa agent (hiện để trống, giữ chỗ bằng .gitkeep)
@@ -182,6 +184,7 @@ Cấu trúc của cả repo (marketplace, `docs/`, CI) xem ở [README của rep
 
 | Ngày | Thay đổi |
 |---|---|
+| 2026-12-09 | Plugin v2.13.1 (marketplace 3.5.1): `nqdev-requirement-estimator` 7.0.0 (**breaking**). Mỗi dòng estimate chia công AI thành đầu việc theo 15 loại task, thêm bước QA Agent (25% công AI), DEV review còn 50% cột DEV của baseline, thời gian AI tính theo bước chạy song song. Bỏ dòng QA/UAT 15–20% Dev; thay bằng Fix bug 20% và Testing 30% Tổng DEV tính theo từng dòng. Thêm tuỳ chọn mức thấp, đơn vị MD, và ghi Google Sheet theo bố cục 15 cột của sheet estimate chuẩn (`references/sheet-export.md`, dòng tổng ở đầu bảng; `allowed-tools` thêm các tool Google Sheets). Hệ số context đổi sang một giá trị. Không thêm hay bỏ skill và slash command. |
 | 2026-12-08 | Plugin v2.13.0 (marketplace 3.5.0): `nqdev-write-plan` 1.13.0, khi giao việc cho OpenCode chỉ giao bước backend đã rõ nghiệp vụ, bước frontend luôn giữ cho Claude, và cột Ghi chú của bước giao phải nêu điều kiện hoàn thành. Không thêm hay bỏ skill và slash command. |
 | 2026-12-08 | Plugin v2.12.0 (marketplace 3.4.0): `nqdev-init-agents` 1.13.0, `.claude/.gitignore` có thêm `assign-tasks/` (file giao việc của `nqdev-write-plan`); file đã tồn tại thì chỉ nối thêm dòng còn thiếu. Không thêm hay bỏ skill và slash command. |
 | 2026-12-08 | Plugin v2.11.0 (marketplace 3.3.0): `nqdev-init-agents` 1.12.0, cờ `--rtk` tạo thêm `.rtk/.gitkeep` và ghi khối `.rtk/*`, `!.rtk/.gitkeep`, `!.rtk/.gitignore` vào `.gitignore` gốc của dự án; dòng `.rtk` hoặc `.rtk/` cũ được thay bằng khối này. Không thêm hay bỏ skill và slash command. |
