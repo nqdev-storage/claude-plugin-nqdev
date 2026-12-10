@@ -1,0 +1,3 @@
+# Codex CLI: explicit-only via $nqdev-review-apply (skill posts PR comments and edits files)
+policy:
+  allow_implicit_invocation: false

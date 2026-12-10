@@ -2,6 +2,14 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/), phiên bản theo Semantic Versioning.
 
+## [1.2.0] — 2026-12-10
+
+### Added
+- Đầu vào nhận số PR (`gh pr diff`), tên branch (`git diff <base>...<branch>`), hoặc không truyền gì (diff chưa commit).
+- `--effort=low|medium|high|xhigh|max`: điều chỉnh độ sâu đọc và mức báo cáo (mặc định `medium`).
+- `--max-findings=<n|all>`: giới hạn số dòng của bảng vấn đề.
+- Trỏ sang `nqdev-review-apply` cho hành động đăng comment lên PR và áp dụng sửa; skill này vẫn chỉ đọc.
+
 ## [1.1.0] — 2026-12-07
 
 ### Changed

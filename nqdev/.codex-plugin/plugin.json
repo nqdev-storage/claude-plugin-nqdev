@@ -1,6 +1,6 @@
 {
   "name": "nqdev",
-  "version": "2.13.1",
+  "version": "2.13.2",
   "description": "Bộ skill của nqdev theo flow coding: viết BRD, ước lượng, viết plan, code và sửa bug, sinh test case, viết unit test, review, nghiệm thu code theo BRD, soạn MR và release note, trích xuất luồng nghiệp vụ.",
   "skills": ["./skills/"]
 }
