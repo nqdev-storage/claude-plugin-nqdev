@@ -1,6 +1,6 @@
 # Hướng dẫn cài đặt và sử dụng plugin `nqdev` từ Git repo
 
-> Cập nhật: 2026-12-09 · Plugin `nqdev` v2.13.1\
+> Cập nhật: 2026-12-10 · Plugin `nqdev` v2.13.1\
 > Repo: <https://github.com/nqdev-storage/claude-plugin-nqdev>\
 > Áp dụng cho **Claude Code** (CLI và extension IDE). Skill cũng dùng được trên Codex CLI và Gemini CLI, xem mục 9. Plugin này chưa hỗ trợ riêng cho Claude Desktop.
 
@@ -145,7 +145,7 @@ Tài liệu chỉ ghi rõ dạng có tiền tố plugin. Tài liệu Claude Code
 
 Skill còn **tự kích hoạt** khi yêu cầu của bạn khớp phần `description` của skill. Nhiều khi chỉ cần mô tả công việc bằng lời, ví dụ: "estimate tài liệu này mất bao lâu", "review giúp đoạn này".
 
-4 skill `nqdev-feature-implementer`, `nqdev-bug-fixer`, `nqdev-unit-test-generator`, `nqdev-design-to-artifact` **không tự kích hoạt** vì có sửa code, thêm file test hoặc ghi canvas. Phải gọi rõ bằng tên.
+5 skill `nqdev-feature-implementer`, `nqdev-bug-fixer`, `nqdev-unit-test-generator`, `nqdev-design-to-artifact`, `nqdev-review-apply` **không tự kích hoạt** vì có sửa code, thêm file test, ghi canvas hoặc đăng comment lên PR. Phải gọi rõ bằng tên.
 
 `nqdev-task-flow` tự kích hoạt khi bạn yêu cầu tính năng mới, sửa bug, chuẩn bị release hay khởi tạo dự án. Ví dụ, chỉ cần gõ "tạo tính năng xuất Excel". Skill luôn hỏi trước bạn muốn chạy workflow hay làm trực tiếp.
 
@@ -178,7 +178,7 @@ Ngoại lệ là **plan lớn**: từ 10 bước, hoặc ước lượng từ 40
 - Workflow dừng chờ bạn duyệt sau mỗi lô.
 - Cần tool có subagent (như Claude Code). Không có thì workflow bàn giao từng bước, không chạy theo lô.
 
-### 4.3. Skill (15)
+### 4.3. Skill (16)
 
 | Skill | Dùng khi bạn muốn | Ví dụ yêu cầu |
 |---|---|---|
@@ -191,7 +191,8 @@ Ngoại lệ là **plan lớn**: từ 10 bước, hoặc ước lượng từ 40
 | `nqdev-write-plan` | Ghi execution plan hoặc nhật ký công việc vào `plans/` | "Viết plan cho tính năng xuất Excel" |
 | `nqdev-test-case-writer` | Sinh test case thủ công từ AC trong BRD | "Viết test case cho module billing" |
 | `nqdev-unit-test-generator` | Viết unit/integration test cho code có sẵn | `/nqdev:nqdev-unit-test-generator src/billing/InvoiceCalculator.cs` |
-| `nqdev-code-review` | Review diff, MR hoặc nhóm file | "Review giúp thay đổi trên nhánh này" |
+| `nqdev-code-review` | Review diff, MR/PR (số PR hoặc branch) hoặc nhóm file; `--effort`, `--max-findings` để chỉnh độ sâu và độ dài bảng | "Review giúp thay đổi trên nhánh này" |
+| `nqdev-review-apply` | Đăng finding review lên PR (`--comment`) hoặc sửa theo finding (`--fix`) | `/nqdev:nqdev-review-apply --fix --only=Chặn` |
 | `nqdev-brd-acceptance-review` | Nghiệm thu code đã làm so với BRD/PRD, ghi báo cáo vào `docs/brd-review/` | "Dev làm xong module đơn hàng, review xem đã khớp BRD chưa" |
 | `nqdev-merge-request-writer` | Soạn commit message, mô tả MR/PR | "Soạn mô tả merge request cho nhánh này" |
 | `nqdev-release-note-writer` | Soạn release note và checklist deploy | "Soạn release note từ v1.2.0 đến v1.3.0" |
@@ -370,9 +371,9 @@ cp -r /path/to/claude-plugin-nqdev/nqdev/skills/* .agents/skills/
 
 Gọi skill bằng `$<tên-skill>`, ví dụ `$nqdev-code-review`.
 
-4 skill `nqdev-feature-implementer`, `nqdev-bug-fixer`, `nqdev-unit-test-generator` và `nqdev-design-to-artifact` có `agents/openai.yaml` đặt `allow_implicit_invocation: false`.
+5 skill `nqdev-feature-implementer`, `nqdev-bug-fixer`, `nqdev-unit-test-generator`, `nqdev-design-to-artifact` và `nqdev-review-apply` có `agents/openai.yaml` đặt `allow_implicit_invocation: false`.
 
-Vì vậy Codex chỉ chạy 4 skill này khi bạn gọi rõ.
+Vì vậy Codex chỉ chạy 5 skill này khi bạn gọi rõ.
 
 ### 9.2. Gemini CLI
 

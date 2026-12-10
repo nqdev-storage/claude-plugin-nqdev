@@ -2,7 +2,7 @@
 
 Bộ **skills** và **slash commands** của nqdev (QuyIT Platform) dành cho Claude Code, đóng gói thành một plugin để cài một lần dùng mọi nơi. Các skill xếp theo các giai đoạn của flow coding, từ thu thập yêu cầu tới deploy.
 
-Phiên bản plugin: **2.13.1** (2026-12-09) · 15 skill (gồm skill điều phối `nqdev-task-flow` với 4 workflow dựng sẵn) · 7 slash command.
+Phiên bản plugin: **2.13.1** (2026-12-09) · 16 skill (gồm skill điều phối `nqdev-task-flow` với 4 workflow dựng sẵn) · 7 slash command.
 
 ## Bắt đầu nhanh: workflow dựng sẵn
 
@@ -42,7 +42,7 @@ Trong phiên Claude Code có thể dùng `/plugin marketplace add ...` và `/plu
 
 Skill cũng dùng được trên Codex CLI và Gemini CLI bằng cách copy thư mục skill. Slash command chỉ dùng được trên Claude Code. Chi tiết: [mục 9 của hướng dẫn cài đặt](../docs/public/huong-dan-cai-dat-va-su-dung.md).
 
-## Skills (15)
+## Skills (16)
 
 ### Flow coding và skill tương ứng
 
@@ -55,7 +55,7 @@ Skill cũng dùng được trên Codex CLI và Gemini CLI bằng cách copy thư
 | 5. Lập kế hoạch | `nqdev-write-plan` |
 | 6. Code | `nqdev-feature-implementer`, `nqdev-bug-fixer` |
 | 7. Test | `nqdev-test-case-writer`, `nqdev-unit-test-generator` |
-| 8. Review / Refactor | `nqdev-code-review`, `nqdev-brd-acceptance-review`, `nqdev-merge-request-writer` |
+| 8. Review / Refactor | `nqdev-code-review`, `nqdev-review-apply`, `nqdev-brd-acceptance-review`, `nqdev-merge-request-writer` |
 | 9. Deploy | `nqdev-release-note-writer` |
 | 10. Tài liệu hoá | `nqdev-business-flow-extractor` |
 | Điều phối cả flow | `nqdev-task-flow` |
@@ -75,7 +75,8 @@ Giai đoạn Lập kế hoạch và Test đã có skill riêng, nhưng `nqdev-ta
 | `nqdev-write-plan` | 1.10.0 | Viết execution plan (trước khi làm) hoặc nhật ký công việc (sau khi làm) vào `plans/<stt>-<YYYY-MM-DD>-<slug>.md`, có ước lượng, bảng Tiến độ ghi mốc bắt đầu/kết thúc từng task, cập nhật trạng thái khi làm tiếp hoặc xong. Plan lớn có file giao việc `.claude/assign-tasks/*.jsonl` để chạy theo lô. | Lập kế hoạch |
 | `nqdev-test-case-writer` | 1.0.0 | Sinh test case thủ công từ AC (Cho/Khi/Thì) trong BRD hoặc tài liệu luồng nghiệp vụ; mỗi test case có mã `TC-` và ghi mã AC/BR, kèm ma trận phủ. Chỉ đọc. | Test |
 | `nqdev-unit-test-generator` | 1.0.0 | Viết unit test và integration test cho code có sẵn theo đúng framework và quy ước test của repo; chỉ ghi file test, không sửa code ứng dụng. | Test |
-| `nqdev-code-review` | 1.0.2 | Review diff, MR hoặc nhóm file theo bốn trục: đúng đắn, bảo mật, hiệu năng, quy tắc và yêu cầu. Trả bảng vấn đề theo mức độ. Chỉ đọc. | Review / Refactor |
+| `nqdev-code-review` | 1.2.0 | Review diff, MR/PR (số PR hoặc tên branch) hoặc nhóm file theo bốn trục: đúng đắn, bảo mật, hiệu năng, quy tắc và yêu cầu. Tuỳ chọn `--effort` (độ sâu), `--max-findings` (giới hạn số dòng bảng), `--focus`, `--brd`. Trả bảng vấn đề theo mức độ. Chỉ đọc. | Review / Refactor |
+| `nqdev-review-apply` | 1.0.0 | Hành động theo kết quả `nqdev-code-review`: `--comment` đăng finding lên PR, `--fix` áp dụng sửa vào working tree. Luôn hiện kế hoạch và chờ xác nhận trước khi ghi. Không tự commit, push hay chạy lệnh DB. | Review / Refactor |
 | `nqdev-brd-acceptance-review` | 1.0.0 | Nghiệm thu code đã giao cho người khác làm: đối chiếu từng BR/AC trong BRD/PRD theo bộ tiêu chí v3.0 (R01–R17, probes P1–P8 kiểm tĩnh, severity và SLA), ghi báo cáo vào `docs/brd-review/`, tách riêng việc cần người kiểm. Chỉ đọc code. | Review / Refactor |
 | `nqdev-merge-request-writer` | 1.0.2 | Soạn commit message và mô tả MR/PR từ diff, theo quy ước và template của repo, kèm mã BR/AC. Không tự commit, push hay tạo MR. | Review / Refactor |
 | `nqdev-release-note-writer` | 1.0.1 | Tổng hợp release note và checklist deploy (migration, cấu hình, rollback) giữa hai bản phát hành. Không tự tag, push hay deploy. | Deploy |
@@ -85,9 +86,9 @@ Giai đoạn Lập kế hoạch và Test đã có skill riêng, nhưng `nqdev-ta
 ### Cách gọi skill
 
 - Phần lớn skill tự kích hoạt khi yêu cầu khớp với `description`, hoặc gọi bằng `/nqdev:<tên-skill>`.
-- Bốn skill **chỉ chạy khi gọi rõ** (`disable-model-invocation: true`) vì có tác động lên code, file test hoặc canvas: `nqdev-feature-implementer`, `nqdev-bug-fixer`, `nqdev-unit-test-generator`, `nqdev-design-to-artifact`. Claude Code chặn mọi cách gọi tự động các skill này (kể cả từ skill khác hay subagent), nên `nqdev-task-flow` chỉ đưa lệnh cho bạn gõ.
+- Năm skill **chỉ chạy khi gọi rõ** (`disable-model-invocation: true`) vì có tác động lên code, file test, canvas hoặc PR: `nqdev-feature-implementer`, `nqdev-bug-fixer`, `nqdev-unit-test-generator`, `nqdev-design-to-artifact`, `nqdev-review-apply`. Claude Code chặn mọi cách gọi tự động các skill này (kể cả từ skill khác hay subagent), nên `nqdev-task-flow` chỉ đưa lệnh cho bạn gõ.
 - `nqdev-task-flow` tự kích hoạt được, nhưng luôn hỏi trước (bước 0) và không tự sửa code.
-- Trên Codex CLI, `nqdev-feature-implementer`, `nqdev-bug-fixer`, `nqdev-unit-test-generator` và `nqdev-design-to-artifact` có kèm `agents/openai.yaml` với `policy.allow_implicit_invocation: false` để chỉ chạy khi được gọi rõ; `nqdev-task-flow` đặt `true` để tự kích hoạt như trên Claude Code.
+- Trên Codex CLI, `nqdev-feature-implementer`, `nqdev-bug-fixer`, `nqdev-unit-test-generator`, `nqdev-design-to-artifact` và `nqdev-review-apply` có kèm `agents/openai.yaml` với `policy.allow_implicit_invocation: false` để chỉ chạy khi được gọi rõ; `nqdev-task-flow` đặt `true` để tự kích hoạt như trên Claude Code.
 
 ### Các skill nối với nhau thế nào
 
@@ -162,9 +163,9 @@ nqdev/
 ├── .mcp.json               # Cấu hình MCP server (hiện để trống)
 ├── commands/               # 7 slash command (*.md)
 ├── agents/                 # Định nghĩa agent (hiện để trống, giữ chỗ bằng .gitkeep)
-├── skills/                 # 15 skill, mỗi skill một thư mục có SKILL.md
+├── skills/                 # 16 skill, mỗi skill một thư mục có SKILL.md
 │   ├── nqdev-task-flow/references/     # Các bước của 4 workflow: feature, bugfix, init, release
-│   └── <skill>/agents/openai.yaml # Chỉ có ở feature-implementer, bug-fixer, unit-test-generator, design-to-artifact, flow (cấu hình cho Codex CLI)
+│   └── <skill>/agents/openai.yaml # Chỉ có ở feature-implementer, bug-fixer, unit-test-generator, design-to-artifact, review-apply, task-flow (cấu hình cho Codex CLI)
 ├── LICENSE
 └── README.md               # File này
 ```
@@ -175,7 +176,7 @@ Cấu trúc của cả repo (marketplace, `docs/`, CI) xem ở [README của rep
 
 ## Việc còn dở
 
-- Cả 15 skill đã có README. Mười một skill chưa có SYSTEM_PROMPT, USER_PROMPT, EXAMPLES: `nqdev-bug-fixer`, `nqdev-business-flow-extractor`, `nqdev-code-review`, `nqdev-feature-implementer`, `nqdev-init-agents`, `nqdev-merge-request-writer`, `nqdev-release-note-writer`, `nqdev-task-flow`, `nqdev-test-case-writer`, `nqdev-unit-test-generator`, `nqdev-write-plan`. Ba skill trong số đó còn thiếu cả CHANGELOG: `nqdev-bug-fixer`, `nqdev-business-flow-extractor`, `nqdev-release-note-writer`.
+- Cả 16 skill đã có README và CHANGELOG. Mười ba skill chưa có SYSTEM_PROMPT: `nqdev-brd-acceptance-review`, `nqdev-bug-fixer`, `nqdev-business-flow-extractor`, `nqdev-code-review`, `nqdev-feature-implementer`, `nqdev-init-agents`, `nqdev-merge-request-writer`, `nqdev-release-note-writer`, `nqdev-review-apply`, `nqdev-task-flow`, `nqdev-test-case-writer`, `nqdev-unit-test-generator`, `nqdev-write-plan`. Chỉ `nqdev-brd-prd-writer`, `nqdev-design-to-artifact`, `nqdev-requirement-estimator` có USER_PROMPT; EXAMPLES có ở 4 skill (thêm `nqdev-brd-acceptance-review`).
 - `nqdev-task-flow` chưa nối `nqdev-write-plan`, `nqdev-test-case-writer`, `nqdev-unit-test-generator` vào các bước plan và test (hiện viết plan theo khuôn ngắn, chạy lệnh test sẵn có).
 - `nqdev-task-flow` chưa chạy thử trên Claude Code thật: tài liệu Claude Code không nói rõ một skill có nạp được skill khác không. Nếu không được, bước "Gọi skill" tự chuyển thành "Bàn giao" (đưa lệnh cho người dùng gõ).
 - Chưa có skill viết tài liệu cho cả repo (trước đây là `nqdev-codebase-analyst`, đã bỏ).

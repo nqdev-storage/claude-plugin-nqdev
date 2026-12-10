@@ -1,6 +1,6 @@
 # Giới thiệu các skill của plugin `nqdev` và `vhs`
 
-> Cập nhật: 2026-12-07 · Plugin `nqdev` v2.9.0 (15 skill) · Plugin `vhs` v1.0.0 (2 skill)\
+> Cập nhật: 2026-12-10 · Plugin `nqdev` v2.13.1 (16 skill) · Plugin `vhs` v1.0.0 (2 skill)\
 > Dành cho người dùng mới cài plugin và muốn biết **nên dùng skill nào, vào lúc nào, nhận lại thứ gì**. Cách cài: [Hướng dẫn cài đặt và sử dụng](huong-dan-cai-dat-va-su-dung.md).
 
 ## 1. Cách đọc trang này
@@ -26,6 +26,7 @@
 | Có kịch bản kiểm thử thủ công cho QA từ BRD | [`nqdev-test-case-writer`](#nqdev-test-case-writer) |
 | Có unit test, integration test tự động cho code sẵn có | [`nqdev-unit-test-generator`](#nqdev-unit-test-generator) |
 | Soát thay đổi trước khi merge | [`nqdev-code-review`](#nqdev-code-review) |
+| Đăng finding review lên PR hoặc sửa theo kết quả review | [`nqdev-review-apply`](#nqdev-review-apply) |
 | Nghiệm thu code đã giao cho người khác làm, xem đã khớp BRD/PRD chưa | [`nqdev-brd-acceptance-review`](#nqdev-brd-acceptance-review) |
 | Soạn commit message hoặc mô tả merge request | [`nqdev-merge-request-writer`](#nqdev-merge-request-writer) |
 | Chuẩn bị release note và checklist deploy | [`nqdev-release-note-writer`](#nqdev-release-note-writer) |
@@ -48,7 +49,7 @@ Các skill của `nqdev` không gọi nhau tự động. Chúng nối với nhau
 
 Chuỗi điển hình cho một tính năng mới: BRD → estimate → thiết kế → plan → code → review → MR → release note.
 
-`nqdev-task-flow` dẫn bạn đi hết chuỗi này, mỗi lượt một bước. Bản đồ đầy đủ các giai đoạn: [nqdev/README.md](../../nqdev/README.md#skills-15).
+`nqdev-task-flow` dẫn bạn đi hết chuỗi này, mỗi lượt một bước. Bản đồ đầy đủ các giai đoạn: [nqdev/README.md](../../nqdev/README.md#skills-16).
 
 ## 4. Skill của plugin `nqdev`
 
@@ -193,16 +194,31 @@ Chuỗi điển hình cho một tính năng mới: BRD → estimate → thiết 
 
 #### `nqdev-code-review`
 
-- **Dùng khi:** "review giúp đoạn này", "kiểm tra trước khi merge", "code này ổn chưa".
+- **Dùng khi:** "review giúp đoạn này", "kiểm tra trước khi merge", "code này ổn chưa", review MR/PR theo số PR hoặc tên branch.
 - **Không dùng khi:** muốn sửa code (dùng `nqdev-feature-implementer` hoặc `nqdev-bug-fixer`), nghiệm thu tính năng theo BRD/PRD (dùng `nqdev-brd-acceptance-review`), hoặc rà soát skill/prompt.
-- **Gọi:** `/nqdev:nqdev-code-review <file | thư mục | dán diff> [--focus=<trục>] [--brd=<MODULE>]`
-- **Vào:** diff hoặc danh sách file.
-- **Ra:** kết luận (`Đạt` / `Đạt sau khi sửa mức Chặn` / `Chưa đạt`), bảng vấn đề theo mức Chặn, Cao, Trung bình, Gợi ý, đối chiếu AC nếu có BRD, tối đa 5 câu hỏi cho tác giả.
+- **Gọi:** `/nqdev:nqdev-code-review <file | thư mục | dán diff | số PR | branch> [--focus=<trục>] [--brd=<MODULE>] [--effort=<mức>] [--max-findings=<n|all>]`
+- **Vào:** diff hoặc danh sách file, số PR, hoặc tên branch.
+- **Ra:** kết luận (`Đạt` / `Đạt sau khi sửa mức Chặn` / `Chưa đạt`), bảng vấn đề theo mức Chặn, Cao, Trung bình, Gợi ý (tối đa `n` dòng nếu có `--max-findings`), đối chiếu AC nếu có BRD, tối đa 5 câu hỏi cho tác giả.
 - **Lưu ý:**
   - Soát 4 trục: đúng đắn, bảo mật, hiệu năng, quy tắc và yêu cầu.
+  - `--effort` nhận `low|medium|high|xhigh|max` (mặc định `medium`); `--max-findings` mặc định `all`.
   - Chỉ đọc. Mỗi vấn đề có `file:line` làm bằng chứng.
   - Không chạy test hay ứng dụng.
   - Tài liệu riêng: [README](../../nqdev/skills/nqdev-code-review/README.md).
+
+#### `nqdev-review-apply`
+
+- **Dùng khi:** đã có bảng vấn đề của `nqdev-code-review` và muốn đăng finding lên PR hoặc sửa theo finding: "đăng finding lên PR", "sửa theo kết quả review".
+- **Không dùng khi:** chưa review (chạy `nqdev-code-review` trước), sửa bug từ đầu (dùng `nqdev-bug-fixer`), hoặc code một tính năng (dùng `nqdev-feature-implementer`).
+- **Gọi:** `/nqdev:nqdev-review-apply --comment --pr=<n> [--only=<mức>] [--ids=<#,#>]` hoặc `/nqdev:nqdev-review-apply --fix [--only=<mức>] [--ids=<#,#>]`
+- **Vào:** bảng vấn đề của `nqdev-code-review` (trong phiên hoặc dán vào) và ít nhất một cờ hành động.
+- **Ra:** kế hoạch để bạn xác nhận, sau đó báo từng dòng `posted` / `fixed` / `skipped (lý do)` và danh sách file đã đổi.
+- **Lưu ý:**
+  - Chỉ chạy khi gọi rõ. Luôn chờ bạn xác nhận trước khi ghi.
+  - `--only` mặc định `Chặn,Cao`; `--ids` ghi đè `--only`. Bỏ qua dòng `[cần xác nhận: ...]` hoặc không có `file:line`.
+  - `--comment` cần `gh` đã đăng nhập; không có thì in comment ra chat, không đăng gì.
+  - Không tự commit, push hay chạy lệnh DB. Sửa xong bạn tự xem `git diff`, chạy test và commit.
+  - Tài liệu riêng: [README](../../nqdev/skills/nqdev-review-apply/README.md).
 
 #### `nqdev-brd-acceptance-review`
 
