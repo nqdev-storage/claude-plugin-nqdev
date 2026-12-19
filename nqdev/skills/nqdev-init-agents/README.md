@@ -21,6 +21,7 @@ Analyzes a project and creates the guidance files AI agents need (CLAUDE.md, ign
 | `.claudeignore` | Always |
 | `.claude/rules/code-rules.md` and `.claude/.gitignore` | Always |
 | `draft/` and `draft/docs/` (each with `.gitkeep`) plus the matching `.gitignore` block | Always |
+| `.vscode/` line in the root `.gitignore` (skipped if already there) | Always |
 | `CLAUDE.md` per layer | `--sub-claude` |
 | `.rtk/` (with `.gitkeep`, `.gitignore`), `.rtk-usage.md`, `.rtk/*` block in the root `.gitignore` | `--rtk` (auto-detected by default) |
 | `.opencode/opencode.jsonc`, `.env` template | `--opencode` |
