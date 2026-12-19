@@ -185,6 +185,7 @@ Cấu trúc của cả repo (marketplace, `docs/`, CI) xem ở [README của rep
 
 | Ngày | Thay đổi |
 |---|---|
+| 2026-12-19 | Plugin v2.14.2 (marketplace 3.6.2): không đổi skill hay slash command. `.claudeignore` của repo phát triển thêm `.claude/dev.local.jsonc`. |
 | 2026-12-19 | Plugin v2.14.1 (marketplace 3.6.1): không đổi skill hay slash command. `.claude/.gitignore` của repo phát triển thêm `dev.local.jsonc` và `assign-tasks/`. |
 | 2026-12-19 | Plugin v2.14.0 (marketplace 3.6.0): `nqdev-init-agents` 1.14.0, label comment của dev đọc từ `.claude/dev.local.json` hoặc `.claude/dev.local.jsonc`; chưa có file nào thì tạo `.claude/dev.local.jsonc`; `.claude/.gitignore` do skill tạo có thêm `dev.local.jsonc`. Không thêm hay bỏ skill và slash command. |
 | 2026-12-09 | Plugin v2.13.1 (marketplace 3.5.1): `nqdev-requirement-estimator` 7.0.0 (**breaking**). Mỗi dòng estimate chia công AI thành đầu việc theo 15 loại task, thêm bước QA Agent (25% công AI), DEV review còn 50% cột DEV của baseline, thời gian AI tính theo bước chạy song song. Bỏ dòng QA/UAT 15–20% Dev; thay bằng Fix bug 20% và Testing 30% Tổng DEV tính theo từng dòng. Thêm tuỳ chọn mức thấp, đơn vị MD, và ghi Google Sheet theo bố cục 15 cột của sheet estimate chuẩn (`references/sheet-export.md`, dòng tổng ở đầu bảng; `allowed-tools` thêm các tool Google Sheets). Hệ số context đổi sang một giá trị. Không thêm hay bỏ skill và slash command. |
