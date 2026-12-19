@@ -4,6 +4,11 @@ Format: `## [version] — date`. Versions follow Semantic Versioning (MAJOR.MINO
 
 ---
 
+## [1.15.0] — 2026-12-19
+
+### Added
+- Bước 7: luôn thêm `.vscode/` vào `.gitignore` gốc nếu chưa có dòng `.vscode` hoặc `.vscode/` (không phụ thuộc flag, giữ nguyên các dòng khác). Bước tóm tắt đổi thành bước 8; tiêu chí hoàn thành nhắc dòng `.vscode/`.
+
 ## [1.14.0] — 2026-12-19
 
 ### Changed

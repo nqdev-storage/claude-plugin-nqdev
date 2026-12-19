@@ -69,7 +69,7 @@ Giai đoạn Lập kế hoạch và Test đã có skill riêng, nhưng `nqdev-ta
 | `nqdev-brd-prd-writer` | 2.4.0 | Biến ý tưởng, ghi chú họp, yêu cầu khách hàng thành BRD, mỗi module một file trong `docs/brd/`, có mã BR/AC/UC. PRD chỉ viết khi được yêu cầu rõ. Cờ `--erd` sinh thêm tài liệu kiến trúc database `docs/brd/<module>.erd.md` từ BRD đã có. | Thu thập yêu cầu |
 | `nqdev-requirement-estimator` | 7.0.0 | Ước lượng theo giờ, bước 0.5 (dạng khoảng; AI làm, QA Agent kiểm tra, DEV đọc báo cáo) từ mô tả, spec hoặc BRD/PRD; mỗi dòng có đầu việc AI, bước song song, Fix bug và Testing; chia module, phase MVP/sau MVP, rủi ro, câu hỏi cần làm rõ. Tuỳ chọn: mức thấp, đơn vị MD, ghi Google Sheet (sau khi duyệt bản nháp). | Phân tích / Estimate |
 | `nqdev-design-to-artifact` | 3.5.2 | Thiết kế màn hình UI ở local từ `docs/prototype/_gen/`, dựng trang bấm thử được, kèm màn System Design. Chỉ publish khi có `--publish`. | Thiết kế (UI/UX) |
-| `nqdev-init-agents` | 1.14.0 | Tạo `CLAUDE.md`, `.claudeignore`, `.claude/rules/code-rules.md` (quy tắc DB, Git, Workflow, Comment, Testing; có quy tắc đề xuất `nqdev-task-flow`) và thư mục `draft/` cho repo. Không ghi đè file đã có. | Setup môi trường AI |
+| `nqdev-init-agents` | 1.15.0 | Tạo `CLAUDE.md`, `.claudeignore`, `.claude/rules/code-rules.md` (quy tắc DB, Git, Workflow, Comment, Testing; có quy tắc đề xuất `nqdev-task-flow`) và thư mục `draft/` cho repo. Không ghi đè file đã có. | Setup môi trường AI |
 | `nqdev-feature-implementer` | 1.1.1 | Code một tính năng theo plan và BRD, tuân thủ quy tắc repo, kèm test và bảng truy vết BR/AC. Không tự commit, push hay chạy lệnh DB. | Code |
 | `nqdev-bug-fixer` | 1.0.1 | Sửa bug theo trình tự: tái hiện, khoanh vùng, nguyên nhân gốc, sửa tối thiểu, test chống tái phát. | Code |
 | `nqdev-write-plan` | 1.10.0 | Viết execution plan (trước khi làm) hoặc nhật ký công việc (sau khi làm) vào `plans/<stt>-<YYYY-MM-DD>-<slug>.md`, có ước lượng, bảng Tiến độ ghi mốc bắt đầu/kết thúc từng task, cập nhật trạng thái khi làm tiếp hoặc xong. Plan lớn có file giao việc `.claude/assign-tasks/*.jsonl` để chạy theo lô. | Lập kế hoạch |
@@ -185,6 +185,7 @@ Cấu trúc của cả repo (marketplace, `docs/`, CI) xem ở [README của rep
 
 | Ngày | Thay đổi |
 |---|---|
+| 2026-12-19 | Plugin v2.15.0 (marketplace 3.7.0): `nqdev-init-agents` 1.15.0, luôn thêm `.vscode/` vào `.gitignore` gốc của dự án (bỏ qua nếu đã có dòng `.vscode` hoặc `.vscode/`, không phụ thuộc flag). Không thêm hay bỏ skill và slash command. |
 | 2026-12-19 | Plugin v2.14.2 (marketplace 3.6.2): không đổi skill hay slash command. `.claudeignore` của repo phát triển thêm `.claude/dev.local.jsonc`. |
 | 2026-12-19 | Plugin v2.14.1 (marketplace 3.6.1): không đổi skill hay slash command. `.claude/.gitignore` của repo phát triển thêm `dev.local.jsonc` và `assign-tasks/`. |
 | 2026-12-19 | Plugin v2.14.0 (marketplace 3.6.0): `nqdev-init-agents` 1.14.0, label comment của dev đọc từ `.claude/dev.local.json` hoặc `.claude/dev.local.jsonc`; chưa có file nào thì tạo `.claude/dev.local.jsonc`; `.claude/.gitignore` do skill tạo có thêm `dev.local.jsonc`. Không thêm hay bỏ skill và slash command. |

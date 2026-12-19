@@ -3,13 +3,13 @@ name: nqdev-init-agents
 description: "Initializes AI agent guidance in a project: CLAUDE.md (root or hierarchical), .claudeignore, .claude/rules/code-rules.md (DB, git, workflow, comment rules), a `draft/` folder for unfinalized docs, optional .rtk/ (with `.rtk/script/` for session scripts), .opencode/ and settings. Use when the user types /nqdev:nqdev-init-agents or asks \"init agents\", \"tạo CLAUDE.md\", \"setup rule cho AI trong repo\". Not for when the user only wants a codebase-summary CLAUDE.md like the built-in /init command, or while building a feature (nqdev-task-flow)."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai (no shell, so print file contents in chat for the user to save)
-version: '1.14.0'
+version: '1.15.0'
 author: QuyIT Platform
 created_date: '2026-08-10'
 updated_date: '2026-12-19'
 metadata:
   author: QuyIT Platform
-  version: "1.14.0"
+  version: "1.15.0"
   created_date: "2026-08-10"
   updated_date: "2026-12-19"
 ---
@@ -37,7 +37,8 @@ Order is up to you, except items marked MANDATORY.
 4. **MANDATORY, independent of flags:** create `.claude/rules/code-rules.md` by copying `templates/code-rules.md` of this skill (path relative to the skill's root folder (the *Base directory for this skill* line Claude Code shows when loading the skill)), including the Testing section (default test phone numbers `0909090909`, `0765418062`; no other numbers) and the policies in "Nội dung code-rules.md" below, copied verbatim: Testing, Comment (with dev label), Database Execution Policy, Git Commit Policy, Development Workflow Policy, Task Execution Policy. Create `.claude/.gitignore` with `.env`, `*.share.json`, `dev.local.json`, `dev.local.jsonc`, `assign-tasks/`; if the file already exists, only append the missing lines.
 5. Add optional parts per flags (hierarchical, `.rtk/`, `.opencode/`, settings).
 6. Create the `draft/` scratch folder (see "Draft folder"), independent of flags.
-7. Summarize: files created, files skipped because they exist (including `draft/`).
+7. Add `.vscode/` to the root `.gitignore` unless a `.vscode` or `.vscode/` line is already there (create the file if absent), independent of flags. Leave other lines untouched.
+8. Summarize: files created, files skipped because they exist (including `draft/`).
 
 ## Hard constraints
 - Never overwrite existing files. `.env` must not be committed; no `!.env` line in `.gitignore`.
@@ -45,7 +46,7 @@ Order is up to you, except items marked MANDATORY.
 - The four policies (DB, Git, Workflow, Task Execution) must match the verbatim text below exactly; never shorten or paraphrase. Generated files keep the Vietnamese text of the templates and verbatim blocks.
 
 ## Done when
-CLAUDE.md and code-rules.md exist, `draft/` and `draft/docs/` have `.gitkeep`, `.gitignore` is correct (including the `draft/*` block), and the final report lists files created and skipped.
+CLAUDE.md and code-rules.md exist, `draft/` and `draft/docs/` have `.gitkeep`, `.gitignore` is correct (including the `draft/*` block and the `.vscode/` line), and the final report lists files created and skipped.
 
 ## Nội dung code-rules.md (nguyên văn)
 
