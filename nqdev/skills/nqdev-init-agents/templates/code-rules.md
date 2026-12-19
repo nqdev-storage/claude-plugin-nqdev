@@ -173,8 +173,8 @@ describe('userService.login', () => {
 
 ### Comment label (per developer)
 
-1. Read `.claude/dev.local.json` → `label`; if present, use it without asking.
-2. Otherwise suggest a label from `git config user.name` / `user.email`, ask the dev to confirm or override once, then save it to `.claude/dev.local.json` (not committed).
+1. Read `.claude/dev.local.json` → `label`, else `.claude/dev.local.jsonc`; if present, use it without asking.
+2. Otherwise suggest a label from `git config user.name` / `user.email`, ask the dev to confirm or override once, then save it to `.claude/dev.local.jsonc` when neither file exists (not committed).
 3. Format: `<comment-syntax> [<label>] <WHY explanation>`, e.g. `// [<label>] ...`, `# [<label>] ...`, `-- [<label>] ...`.
 
 ---

@@ -3,15 +3,15 @@ name: nqdev-init-agents
 description: "Initializes AI agent guidance in a project: CLAUDE.md (root or hierarchical), .claudeignore, .claude/rules/code-rules.md (DB, git, workflow, comment rules), a `draft/` folder for unfinalized docs, optional .rtk/ (with `.rtk/script/` for session scripts), .opencode/ and settings. Use when the user types /nqdev:nqdev-init-agents or asks \"init agents\", \"tạo CLAUDE.md\", \"setup rule cho AI trong repo\". Not for when the user only wants a codebase-summary CLAUDE.md like the built-in /init command, or while building a feature (nqdev-task-flow)."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai (no shell, so print file contents in chat for the user to save)
-version: '1.13.0'
+version: '1.14.0'
 author: QuyIT Platform
 created_date: '2026-08-10'
-updated_date: '2026-12-08'
+updated_date: '2026-12-19'
 metadata:
   author: QuyIT Platform
-  version: "1.13.0"
+  version: "1.14.0"
   created_date: "2026-08-10"
-  updated_date: "2026-12-08"
+  updated_date: "2026-12-19"
 ---
 
 # nqdev-init-agents
@@ -34,14 +34,14 @@ Order is up to you, except items marked MANDATORY.
 1. Inspect the project folder, detect existing CLAUDE.md files (keep them, never overwrite). Detect structure and tech stack.
 2. Create the root `CLAUDE.md`: code, test and deploy conventions, plus the callouts "Database Safety", "Git Safety", "Workflow Safety" pointing to code-rules.md.
 3. Create `.claudeignore` (build artifacts, secrets, vendor).
-4. **MANDATORY, independent of flags:** create `.claude/rules/code-rules.md` by copying `templates/code-rules.md` of this skill (path relative to the skill's root folder (the *Base directory for this skill* line Claude Code shows when loading the skill)), including the Testing section (default test phone numbers `0909090909`, `0765418062`; no other numbers) and the policies in "Nội dung code-rules.md" below, copied verbatim: Testing, Comment (with dev label), Database Execution Policy, Git Commit Policy, Development Workflow Policy, Task Execution Policy. Create `.claude/.gitignore` with `.env`, `*.share.json`, `dev.local.json`, `assign-tasks/`; if the file already exists, only append the missing lines.
+4. **MANDATORY, independent of flags:** create `.claude/rules/code-rules.md` by copying `templates/code-rules.md` of this skill (path relative to the skill's root folder (the *Base directory for this skill* line Claude Code shows when loading the skill)), including the Testing section (default test phone numbers `0909090909`, `0765418062`; no other numbers) and the policies in "Nội dung code-rules.md" below, copied verbatim: Testing, Comment (with dev label), Database Execution Policy, Git Commit Policy, Development Workflow Policy, Task Execution Policy. Create `.claude/.gitignore` with `.env`, `*.share.json`, `dev.local.json`, `dev.local.jsonc`, `assign-tasks/`; if the file already exists, only append the missing lines.
 5. Add optional parts per flags (hierarchical, `.rtk/`, `.opencode/`, settings).
 6. Create the `draft/` scratch folder (see "Draft folder"), independent of flags.
 7. Summarize: files created, files skipped because they exist (including `draft/`).
 
 ## Hard constraints
 - Never overwrite existing files. `.env` must not be committed; no `!.env` line in `.gitignore`.
-- The dev's comment label comes from `.claude/dev.local.json`; if absent, suggest one from `git config`, confirm once, then save it (not committed).
+- The dev's comment label comes from `.claude/dev.local.json` or `.claude/dev.local.jsonc`; if absent, suggest one from `git config`, confirm once, then save it to `.claude/dev.local.jsonc` (not committed).
 - The four policies (DB, Git, Workflow, Task Execution) must match the verbatim text below exactly; never shorten or paraphrase. Generated files keep the Vietnamese text of the templates and verbatim blocks.
 
 ## Done when
@@ -59,8 +59,8 @@ CLAUDE.md and code-rules.md exist, `draft/` and `draft/docs/` have `.gitkeep`, `
 
 ### Comment label (per developer)
 
-1. Read `.claude/dev.local.json` → `label`; if present, use it without asking.
-2. Otherwise suggest a label from `git config user.name` / `user.email`, ask the dev to confirm or override once, then save it to `.claude/dev.local.json` (not committed).
+1. Read `.claude/dev.local.json` → `label`, else `.claude/dev.local.jsonc`; if present, use it without asking.
+2. Otherwise suggest a label from `git config user.name` / `user.email`, ask the dev to confirm or override once, then save it to `.claude/dev.local.jsonc` when neither file exists (not committed).
 3. Format: `<comment-syntax> [<label>] <WHY explanation>`, e.g. `// [<label>] ...`, `# [<label>] ...`, `-- [<label>] ...`.
 
 ---
@@ -145,6 +145,6 @@ Also create `src/CLAUDE.md`, `tests/CLAUDE.md`, `db/CLAUDE.md`, `docs/CLAUDE.md`
   Replace any existing `.rtk` or `.rtk/` line with the block instead of appending below it: Git does not look inside an ignored directory, so the `!` lines would have no effect.
 - **`--opencode`:** create `.opencode/opencode.jsonc` (`$schema` https://opencode.ai/config.json; fill `mcp` from `.mcp.json` if present), `.opencode/.gitignore` (`.env.local`, `*.env`, `build/`, `dist/`), a sample `.env` at the root; edit the root `.gitignore` (remove `!.env`, add `.env`, `.env.local`, `.env.*.local`); note it in CLAUDE.md.
 - **Settings (when the dev asks):** `.claude/settings.share.json` per machine, not committed; generate only `{"permissions": {"allow": []}}` or values the dev provides, never invent patterns.
-- **`.claude/dev.local.json`:** `{"label": "...", "name": "..."}` per dev, not committed.
+- **`.claude/dev.local.jsonc` (new files; an existing `.claude/dev.local.json` is still read):** `{"label": "...", "name": "..."}` per dev, not committed.
 
 Reply to the user in their language (default Vietnamese); keep technical terms in English.

@@ -4,6 +4,11 @@ Format: `## [version] — date`. Versions follow Semantic Versioning (MAJOR.MINO
 
 ---
 
+## [1.14.0] — 2026-12-19
+
+### Changed
+- Label comment của dev đọc từ `.claude/dev.local.json`, không có thì `.claude/dev.local.jsonc`; chưa có file nào thì tạo `.claude/dev.local.jsonc` để lưu label. `.claude/.gitignore` có thêm `dev.local.jsonc`. Khối Comment label ở `SKILL.md` và `templates/code-rules.md` cập nhật giống nhau.
+
 ## [1.13.0] — 2026-12-08
 
 ### Changed
