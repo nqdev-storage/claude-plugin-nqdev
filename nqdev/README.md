@@ -185,6 +185,7 @@ Cấu trúc của cả repo (marketplace, `docs/`, CI) xem ở [README của rep
 
 | Ngày | Thay đổi |
 |---|---|
+| 2026-12-21 | Plugin v2.16.0 (marketplace 3.8.0): `nqdev-init-agents` 1.16.0, cờ `--rtk` tạo `.rtk/.rtk-usage.md` thay cho `.rtk-usage.md` ở gốc dự án; `.rtk/.gitignore` thêm `!.rtk-usage.md` để file không bị khối `.rtk/*` bỏ qua, mục .rtk trong `CLAUDE.md` gốc link tới file mới. Dự án đã có `.rtk-usage.md` ở gốc chỉ được báo và gợi ý `git mv`, skill không tự di chuyển. Không thêm hay bỏ skill và slash command. |
 | 2026-12-19 | Plugin v2.15.0 (marketplace 3.7.0): `nqdev-init-agents` 1.15.0, luôn thêm `.vscode/` vào `.gitignore` gốc của dự án (bỏ qua nếu đã có dòng `.vscode` hoặc `.vscode/`, không phụ thuộc flag). Không thêm hay bỏ skill và slash command. |
 | 2026-12-19 | Plugin v2.14.2 (marketplace 3.6.2): không đổi skill hay slash command. `.claudeignore` của repo phát triển thêm `.claude/dev.local.jsonc`. |
 | 2026-12-19 | Plugin v2.14.1 (marketplace 3.6.1): không đổi skill hay slash command. `.claude/.gitignore` của repo phát triển thêm `dev.local.jsonc` và `assign-tasks/`. |

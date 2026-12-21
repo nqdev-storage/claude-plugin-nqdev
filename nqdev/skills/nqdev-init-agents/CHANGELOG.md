@@ -4,6 +4,13 @@ Format: `## [version] — date`. Versions follow Semantic Versioning (MAJOR.MINO
 
 ---
 
+## [1.16.0] — 2026-12-21
+
+### Changed
+- `.rtk-usage.md` chuyển vào `.rtk/`: `--rtk` tạo `.rtk/.rtk-usage.md` (bỏ qua nếu đã có), không tạo ở gốc. `.rtk/.gitignore` có thêm `!.rtk-usage.md` để file không bị khối `.rtk/*` của `.gitignore` gốc bỏ qua. Mục .rtk trong `CLAUDE.md` gốc link tới `.rtk/.rtk-usage.md`.
+- Project kiểu cũ (`.rtk-usage.md` ở gốc): chỉ báo trong phần tổng kết và đề xuất `git mv`, không tự di chuyển; dòng `.rtk-usage.md` trong `.gitignore` gốc được báo, không tự xoá.
+- Kiểm cuối bằng `git check-ignore -v --no-index .rtk/.rtk-usage.md` và một file thử chưa track trong `.rtk/`.
+
 ## [1.15.0] — 2026-12-19
 
 ### Added

@@ -3,15 +3,15 @@ name: nqdev-init-agents
 description: "Initializes AI agent guidance in a project: CLAUDE.md (root or hierarchical), .claudeignore, .claude/rules/code-rules.md (DB, git, workflow, comment rules), a `draft/` folder for unfinalized docs, optional .rtk/ (with `.rtk/script/` for session scripts), .opencode/ and settings. Use when the user types /nqdev:nqdev-init-agents or asks \"init agents\", \"tạo CLAUDE.md\", \"setup rule cho AI trong repo\". Not for when the user only wants a codebase-summary CLAUDE.md like the built-in /init command, or while building a feature (nqdev-task-flow)."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai (no shell, so print file contents in chat for the user to save)
-version: '1.15.0'
+version: '1.16.0'
 author: QuyIT Platform
 created_date: '2026-08-10'
-updated_date: '2026-12-19'
+updated_date: '2026-12-21'
 metadata:
   author: QuyIT Platform
-  version: "1.15.0"
+  version: "1.16.0"
   created_date: "2026-08-10"
-  updated_date: "2026-12-19"
+  updated_date: "2026-12-21"
 ---
 
 # nqdev-init-agents
@@ -46,7 +46,7 @@ Order is up to you, except items marked MANDATORY.
 - The four policies (DB, Git, Workflow, Task Execution) must match the verbatim text below exactly; never shorten or paraphrase. Generated files keep the Vietnamese text of the templates and verbatim blocks.
 
 ## Done when
-CLAUDE.md and code-rules.md exist, `draft/` and `draft/docs/` have `.gitkeep`, `.gitignore` is correct (including the `draft/*` block and the `.vscode/` line), and the final report lists files created and skipped.
+CLAUDE.md and code-rules.md exist, `draft/` and `draft/docs/` have `.gitkeep`, `.gitignore` is correct (including the `draft/*` block and the `.vscode/` line; with `--rtk`, `.rtk/.rtk-usage.md` is not ignored and other files in `.rtk/` are), and the final report lists files created and skipped.
 
 ## Nội dung code-rules.md (nguyên văn)
 
@@ -136,14 +136,16 @@ Every script generated for a work session (draft, tmp or throwaway scripts) goes
 Also create `src/CLAUDE.md`, `tests/CLAUDE.md`, `db/CLAUDE.md`, `docs/CLAUDE.md` (or per `--claude-dirs`). When accessing a file, use the nearest CLAUDE.md, merged with parent and root CLAUDE.md files (most specific wins).
 
 ## Options
-- **`--rtk`:** create `.rtk/`, `.rtk/.gitignore` (`*.tmp`, `*.cache`, `*.log`, `.env.local`, `node_modules/`, `*.rtk`, `script/`), `.rtk-usage.md`, and add an .rtk section to the root CLAUDE.md.
+- **`--rtk`:** create `.rtk/`, `.rtk/.gitignore` (`*.tmp`, `*.cache`, `*.log`, `.env.local`, `node_modules/`, `*.rtk`, `script/`, `!.rtk-usage.md`; if the file exists, only append the missing lines), `.rtk/.rtk-usage.md` (skip if present, never overwrite; never create `.rtk-usage.md` at the project root), and add an .rtk section to the root CLAUDE.md that links to `[.rtk/.rtk-usage.md](.rtk/.rtk-usage.md)`.
   Also create an empty `.rtk/.gitkeep` (skip if present) and add this block to the project's root `.gitignore` if missing (create the file if there is none), leaving other lines untouched:
   ```
   .rtk/*
   !.rtk/.gitkeep
   !.rtk/.gitignore
   ```
-  Replace any existing `.rtk` or `.rtk/` line with the block instead of appending below it: Git does not look inside an ignored directory, so the `!` lines would have no effect.
+  Replace any existing `.rtk` or `.rtk/` line with the block instead of appending below it: Git does not look inside an ignored directory, so the `!` lines would have no effect. `.rtk/*` ignores only the files inside `.rtk/`, so Git still reads `.rtk/.gitignore`, whose `!.rtk-usage.md` line keeps the usage file tracked.
+  Old layout: if the root `.gitignore` has a `.rtk-usage.md` line, tell the dev and leave it. If `.rtk-usage.md` exists at the root and `.rtk/.rtk-usage.md` does not, report it in the summary and suggest `git mv .rtk-usage.md .rtk/.rtk-usage.md`; never move or delete it yourself.
+  Verify: `git check-ignore -v --no-index .rtk/.rtk-usage.md` must match the `!.rtk-usage.md` line of `.rtk/.gitignore` (not ignored), and an untracked probe file in `.rtk/` (e.g. `.rtk/probe.txt`) must be ignored; delete the probe afterwards.
 - **`--opencode`:** create `.opencode/opencode.jsonc` (`$schema` https://opencode.ai/config.json; fill `mcp` from `.mcp.json` if present), `.opencode/.gitignore` (`.env.local`, `*.env`, `build/`, `dist/`), a sample `.env` at the root; edit the root `.gitignore` (remove `!.env`, add `.env`, `.env.local`, `.env.*.local`); note it in CLAUDE.md.
 - **Settings (when the dev asks):** `.claude/settings.share.json` per machine, not committed; generate only `{"permissions": {"allow": []}}` or values the dev provides, never invent patterns.
 - **`.claude/dev.local.jsonc` (new files; an existing `.claude/dev.local.json` is still read):** `{"label": "...", "name": "..."}` per dev, not committed.

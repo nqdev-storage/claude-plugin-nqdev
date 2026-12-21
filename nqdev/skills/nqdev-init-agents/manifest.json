@@ -1,12 +1,12 @@
 {
   "name": "nqdev-init-agents",
-  "version": "1.15.0",
+  "version": "1.16.0",
   "displayName": "nqdev-init-agents",
   "description": "Automated AI Agent Guidance Infrastructure - Initialize CLAUDE.md files, agent rules, project-specific rules (.claude/rules/), runtime configuration (.rtk/), OpenCode configuration (.opencode/), and shared permissions settings (.claude/settings.share.json) with explicit CLI control and project guidance in software projects with optional hierarchical scope-specific support",
   "author": "QuyIT Platform",
   "license": "MIT",
   "created_date": "2026-08-10",
-  "updated_date": "2026-12-19",
+  "updated_date": "2026-12-21",
   "status": "Production Ready",
   "category": "Project Setup",
   "tags": [
@@ -29,7 +29,7 @@
     "Comment Rule: 5 concise rules (SIMPLIFIED v1.4.13, short-comment rule v1.6.1)",
     "Database Execution Policy: 'NOT run by Claude — cần DBA review' (NEW v1.4.12)",
     ".rtk/ runtime configuration directory (v1.4.5)",
-    ".rtk-usage.md documentation (v1.4.5)",
+    ".rtk/.rtk-usage.md documentation (v1.4.5, moved into .rtk/ in v1.16.0)",
     "Explicit --rtk CLI flag for runtime configuration (v1.4.7)",
     "Auto-detection of .rtk/ setup need (v1.4.7)",
     ".claude/settings.share.json for permissions & configuration (v1.4.10)",
@@ -232,7 +232,7 @@
       "features": [
         ".rtk/ directory for runtime configuration (NEW)",
         ".rtk/.gitignore with 50+ patterns (NEW)",
-        ".rtk-usage.md comprehensive documentation (NEW)"
+        ".rtk-usage.md comprehensive documentation (NEW; at .rtk/.rtk-usage.md since v1.16.0)"
       ],
       "improvements": [
         "Clear separation: source vs runtime",
