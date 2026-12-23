@@ -8,7 +8,7 @@ Plugin Claude Code của QuyIT, nằm trong marketplace `nqdev-marketplace`. Hi�
 |---|---|---|
 | `quyit-md-to-pdf` | Chuyển một file Markdown thành PDF A4 gọn, không ngắt trang vô lý (đề mục và câu dẫn luôn cùng trang với nội dung ngay sau). Không dùng để sửa nội dung Markdown hay chuyển sang docx/html. | `/quyit-md-to-pdf <file.md> [file.pdf]` |
 
-`quyit-md-to-pdf` (1.0.0):
+`quyit-md-to-pdf` (1.0.1):
 - Tham số: `.md` bắt buộc; `.pdf` tùy chọn (mặc định cùng thư mục, cùng tên với `.md`).
 - Yêu cầu: Python 3 và một trình duyệt Edge, Chrome hoặc Chromium (chạy headless); không cần pandoc.
 - `scripts/check_pages.py` kiểm tra ngắt trang cần PyMuPDF, là tùy chọn, không tự cài.
@@ -43,4 +43,5 @@ Sau mỗi lần sửa chạy `/reload-plugins`.
 
 | Ngày | Thay đổi |
 |---|---|
+| 2026-12-23 | Plugin v1.0.1 (marketplace 3.8.1): `quyit-md-to-pdf` 1.0.1, viết lại `description` (câu kích hoạt lên đầu, liệt kê tham số). |
 | 2026-12-03 | Plugin v1.0.0 (chưa phát hành): thêm skill `quyit-md-to-pdf` 1.0.0. Hiện có 1 skill, 0 command, 0 agent. |
