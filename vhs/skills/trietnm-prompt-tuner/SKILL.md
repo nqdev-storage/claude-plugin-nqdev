@@ -1,18 +1,18 @@
 ---
 name: trietnm-prompt-tuner
-description: "Tự nhận diện lĩnh vực của prompt (code, phân tích, debug, review, kiến trúc, database, devops, test, tài liệu hoặc ngoài IT) rồi refine prompt thô thành prompt chất lượng cao theo đúng mẫu của lĩnh vực đó, có context lấy động từ workspace hiện tại. Use when: user hỏi 'prompt này ok chưa', 'prompt như vậy được không', 'refine prompt', 'tối ưu prompt', 'cải thiện prompt giúp tôi', 'viết prompt giúp tôi', 'prompt vậy đủ ý chưa', 'chuẩn hoá prompt', user paste một yêu cầu thô rồi hỏi đã rõ chưa. Khác prompt-refiner: không cần chọn domain tay, tự phát hiện lĩnh vực và tự dò repo/tech stack đang mở thay vì gắn cứng đường dẫn."
+description: "Dùng khi người dùng gõ /vhs:trietnm-prompt-tuner [prompt thô] hoặc hỏi 'prompt này ok chưa', 'prompt như vậy được không', 'refine prompt', 'tối ưu prompt', 'cải thiện prompt giúp tôi', 'viết prompt giúp tôi', 'prompt vậy đủ ý chưa', 'chuẩn hoá prompt', hoặc paste một yêu cầu thô rồi hỏi đã rõ chưa. Tự nhận diện lĩnh vực (code, phân tích, debug, review, kiến trúc, database, devops, test, tài liệu, ngoài IT), refine prompt theo mẫu của lĩnh vực đó với context dò từ workspace đang mở, rồi chờ xác nhận trước khi chạy. Tham số: prompt thô (tuỳ chọn), không cần truyền lĩnh vực. Khác prompt-refiner: không chọn domain tay, không gắn cứng đường dẫn."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: 1.0.0
+version: 1.0.1
 author: ViHAT
 created_date: 2026-11-18
-updated_date: 2026-11-18
+updated_date: 2026-12-23
 argument-hint: "Tuỳ chọn: prompt thô cần refine. Không cần truyền domain — skill tự nhận diện."
 metadata:
   author: ViHAT
-  version: "1.0.0"
+  version: "1.0.1"
   created_date: "2026-11-18"
-  updated_date: "2026-11-18"
+  updated_date: "2026-12-23"
 ---
 
 # Prompt Tuner — Nhận diện lĩnh vực & tinh chỉnh prompt

@@ -1,18 +1,18 @@
 ---
 name: nqdev-bug-fixer
-description: "Fixes a bug by reproducing, narrowing down, finding the root cause, making the minimal fix and adding a regression test; follows code-rules.md, never commits, pushes or runs DB commands. Runs only when the user calls /nqdev:nqdev-bug-fixer or explicitly asks \"sửa bug này\", \"fix lỗi\", \"debug giúp\" with an error message, stack trace or description of wrong behavior. Not for adding features (nqdev-feature-implementer) or review only (nqdev-code-review)."
+description: "Use when the user types /nqdev:nqdev-bug-fixer [flags] or explicitly asks \"sửa bug này\", \"fix lỗi\", \"debug giúp\" with an error message, stack trace or description of wrong behavior; never auto-loaded. Reproduces the bug, narrows it down, finds the root cause, makes the minimal fix and adds a regression test per code-rules.md; never commits, pushes or runs DB commands. Flags: `--diagnose-only` (find the cause and propose a fix, write no files), `--brd=MODULE` (check expected behavior against docs/brd). Not for adding features (nqdev-feature-implementer) or review only (nqdev-code-review)."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: '1.1.0'
+version: '1.1.1'
 author: QuyIT Platform
 created_date: '2026-11-17'
-updated_date: '2026-12-07'
+updated_date: '2026-12-23'
 disable-model-invocation: true
 metadata:
   author: QuyIT Platform
-  version: "1.1.0"
+  version: "1.1.1"
   created_date: "2026-11-17"
-  updated_date: "2026-12-07"
+  updated_date: "2026-12-23"
 ---
 
 # nqdev-bug-fixer

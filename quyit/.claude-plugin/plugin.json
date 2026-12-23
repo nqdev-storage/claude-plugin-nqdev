@@ -1,7 +1,7 @@
 {
   "name": "quyit",
   "displayName": "QuyIT Toolkit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Bộ skill của QuyIT: chuyển file Markdown thành PDF A4 gọn, không ngắt trang vô lý, bằng Python stdlib và Edge/Chrome headless.",
   "author": {
     "name": "Nguyễn Quý"

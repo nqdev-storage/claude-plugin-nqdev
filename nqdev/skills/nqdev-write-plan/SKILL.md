@@ -1,18 +1,18 @@
 ---
 name: nqdev-write-plan
-description: "Writes an execution plan (before the work) or a work log (after the work) as a markdown file in plans/ at the repo root, following plans/<stt>-<YYYY-MM-DD>-<slug>.md and a frontmatter template, with a mandatory time estimate, start/end timestamps per task, and plan status updates when work continues or finishes. Use when the user says \"viết execution plan\", \"lên kế hoạch rồi ghi vào plans\", \"ghi lại kế hoạch\", \"cập nhật trạng thái plan\", \"ghi nhận thời gian làm vào plan\", \"log công việc vừa làm\", \"viết nhật ký công việc\", \"lưu lại những gì vừa làm\", \"save work log\", \"record decision\", \"write execution plan\", or when another process (e.g. the Development Workflow Policy of nqdev-init-agents) requires a plan before coding. May proactively suggest one after a notable series of changes, but writes the file only with the user's consent. Not for when the user only wants to discuss a plan in chat, writing a BRD/PRD (nqdev-brd-prd-writer) or estimating (nqdev-requirement-estimator)."
+description: "Use when the user types /nqdev:nqdev-write-plan or says \"viết execution plan\", \"lên kế hoạch rồi ghi vào plans\", \"ghi lại kế hoạch\", \"cập nhật trạng thái plan\", \"ghi nhận thời gian làm vào plan\", \"log công việc vừa làm\", \"viết nhật ký công việc\", \"lưu lại những gì vừa làm\", \"save work log\", \"record decision\", \"write execution plan\", or when another process (e.g. the Development Workflow Policy of nqdev-init-agents) requires a plan before coding. Writes an execution plan (before the work) or a work log (after the work) as plans/STT-YYYY-MM-DD-slug.md at the repo root, with a mandatory time estimate, start/end timestamps per task and plan status updates. May proactively suggest one after a notable series of changes, but writes the file only with the user's consent. Not for when the user only wants to discuss a plan in chat, writing a BRD/PRD (nqdev-brd-prd-writer) or estimating (nqdev-requirement-estimator)."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: '1.13.0'
+version: '1.13.1'
 author: QuyIT Platform
 created_date: '2026-11-17'
-updated_date: '2026-12-08'
+updated_date: '2026-12-23'
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(git rev-parse:*), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(mkdir:*)
 metadata:
   author: QuyIT Platform
-  version: "1.13.0"
+  version: "1.13.1"
   created_date: "2026-11-17"
-  updated_date: "2026-12-08"
+  updated_date: "2026-12-23"
   audience: developers
 ---
 

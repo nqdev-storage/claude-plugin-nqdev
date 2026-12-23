@@ -2,6 +2,11 @@
 
 Định dạng theo [Semantic Versioning](https://semver.org/). Ngày theo ISO 8601.
 
+## [7.0.1] — 2026-12-23
+
+### Changed
+- Viết lại `description`: câu kích hoạt lên đầu, liệt kê flag, `Not for` ở cuối (480 → 554 ký tự).
+
 ## [7.0.0] — 2026-12-09
 
 ### Changed

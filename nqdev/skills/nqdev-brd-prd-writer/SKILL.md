@@ -1,18 +1,18 @@
 ---
 name: nqdev-brd-prd-writer
-description: Writes business requirement documents (BRD) per module into docs/brd (one file per module), following the repo's template and conventions (docs/brd/README.md, docs/brd/_TEMPLATE.md), with per-module BR/AC/UC traceability codes; PRD is optional when explicitly requested; the --erd flag also produces a database architecture document (ERD) from the module's existing BRD. Use when the user asks to write or update a BRD, PRD, tài liệu yêu cầu nghiệp vụ, đặc tả yêu cầu, business/product requirements for a module, or turn raw requirements and meeting notes into business documents. Not for reverse-engineering requirements from source code (nqdev-business-flow-extractor), or effort estimation (nqdev-requirement-estimator).
+description: "Use when the user types /nqdev:nqdev-brd-prd-writer MODULE [flags] or asks to write or update a BRD, PRD, \"tài liệu yêu cầu nghiệp vụ\", \"đặc tả yêu cầu\", business/product requirements for a module, or to turn raw requirements and meeting notes into business documents. Writes one BRD per module into docs/brd following docs/brd/README.md and docs/brd/_TEMPLATE.md, with per-module BR/AC/UC traceability codes. Flags: `--prd` (also write a PRD, optional), `--erd` (also produce a database architecture document from the module's existing BRD). Not for reverse-engineering requirements from source code (nqdev-business-flow-extractor) or effort estimation (nqdev-requirement-estimator)."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: '2.4.0'
+version: '2.4.1'
 author: QuyIT Platform
 created_date: '2026-11-12'
-updated_date: '2026-12-08'
+updated_date: '2026-12-23'
 argument-hint: "<module> [--erd] [--prd]"
 metadata:
   author: QuyIT Platform
-  version: "2.4.0"
+  version: "2.4.1"
   created_date: "2026-11-12"
-  updated_date: "2026-12-08"
+  updated_date: "2026-12-23"
 ---
 
 # NQDev BRD/PRD Writer

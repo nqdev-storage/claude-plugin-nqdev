@@ -1,20 +1,20 @@
 ---
 name: nqdev-design-to-artifact
-description: Designs UI screens locally from sources in docs/prototype/_gen, builds working interactive pages, and publishes them to an Artifact canvas only when asked; every set includes a System Design screen of tokens and base components. Use for UI design, mockups, restoring existing UI as a prototype, re-theming, and checking or handing over a prototype set. Flags include --publish, --unpublish, --check, --revert-design, --themes=NAME and --help.
+description: "Use when the user types /nqdev:nqdev-design-to-artifact [brief] [flags] or asks for UI design, mockups, restoring existing UI as a prototype, re-theming, or checking or handing over a prototype set. Designs UI screens locally from sources in docs/prototype/_gen, builds working interactive pages, and publishes them to an Artifact canvas only when asked; every set includes a System Design screen of tokens and base components. Flags: `--publish` (publish to the canvas), `--update=URL` (incremental publish, only with --publish), `--unpublish` (remove the canvas, keep sources), `--check` (read-only report), `--revert-design[=PATH]` (restore existing UI into complete screens), `--themes=NAME` (apply and remember a theme), `--help`."
 license: MIT
 compatibility: Claude Code (full workflow), OpenCode, Gemini CLI and Codex CLI (design and build locally, publish falls back to files), Claude.ai (no shell, so no build step)
-version: '3.7.0'
+version: '3.7.1'
 author: QuyIT Platform
 created_date: '2026-10-21'
-updated_date: '2026-12-07'
+updated_date: '2026-12-23'
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(mkdir:*), Bash(cp:*), Bash(python3 docs/prototype/_gen/interact.py:*), Bash(python3 docs/prototype/_gen/check.py:*), Bash(python3 docs/prototype/_gen/lint_theme.py:*), WebFetch, WebSearch
 argument-hint: "[brief] [--revert-design[=PATH]] [--themes=NAME] [--publish] [--unpublish] [--check] [--update=URL] [--help]"
 disable-model-invocation: true
 metadata:
   author: QuyIT Platform
-  version: "3.7.0"
+  version: "3.7.1"
   created_date: "2026-10-21"
-  updated_date: "2026-12-07"
+  updated_date: "2026-12-23"
   audience: developers
 ---
 

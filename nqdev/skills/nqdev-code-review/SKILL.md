@@ -1,17 +1,17 @@
 ---
 name: nqdev-code-review
-description: "Reviews a diff, merge request or set of files for logic bugs, security, performance, code-rules.md violations, and checks BR/AC codes in docs/brd; read-only, returns an issue table by severity plus a verdict. Use when the user asks to review code, review an MR/PR, \"review giúp đoạn này\", \"kiểm tra trước khi merge\", \"code này ổn chưa\". Not for fixing code (nqdev-feature-implementer, nqdev-bug-fixer), acceptance review against BRD/PRD (nqdev-brd-acceptance-review), or reviewing skills/prompts."
+description: "Use when the user types /nqdev:nqdev-code-review [target] [flags] or asks to review code, review an MR/PR, \"review giúp đoạn này\", \"kiểm tra trước khi merge\", \"code này ổn chưa\". Reviews a diff, merge request or set of files for logic bugs, security, performance, code-rules.md violations and BR/AC codes in docs/brd; read-only, returns an issue table by severity plus a verdict. Flags: `--effort=low|medium|high|xhigh|max` (review depth, default medium), `--max-findings=N|all` (cap the issue table, default all), `--focus` (review one axis only), `--brd=MODULE` (check against docs/brd). Not for fixing code (nqdev-feature-implementer, nqdev-bug-fixer), acceptance review against BRD/PRD (nqdev-brd-acceptance-review), or reviewing skills/prompts."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: '1.2.0'
+version: '1.2.1'
 author: QuyIT Platform
 created_date: '2026-11-17'
-updated_date: '2026-12-10'
+updated_date: '2026-12-23'
 metadata:
   author: QuyIT Platform
-  version: "1.2.0"
+  version: "1.2.1"
   created_date: "2026-11-17"
-  updated_date: "2026-12-10"
+  updated_date: "2026-12-23"
 ---
 
 # nqdev-code-review

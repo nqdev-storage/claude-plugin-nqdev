@@ -2,6 +2,11 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/), phiên bản theo Semantic Versioning.
 
+## [1.2.1] — 2026-12-23
+
+### Changed
+- Viết lại `description`: câu kích hoạt lên đầu, liệt kê flag, `Not for` ở cuối (496 → 749 ký tự).
+
 ## [1.2.0] — 2026-12-10
 
 ### Added

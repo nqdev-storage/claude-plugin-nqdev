@@ -1,17 +1,17 @@
 ---
 name: nqdev-init-agents
-description: "Initializes AI agent guidance in a project: CLAUDE.md (root or hierarchical), .claudeignore, .claude/rules/code-rules.md (DB, git, workflow, comment rules), a `draft/` folder for unfinalized docs, optional .rtk/ (with `.rtk/script/` for session scripts), .opencode/ and settings. Use when the user types /nqdev:nqdev-init-agents or asks \"init agents\", \"tạo CLAUDE.md\", \"setup rule cho AI trong repo\". Not for when the user only wants a codebase-summary CLAUDE.md like the built-in /init command, or while building a feature (nqdev-task-flow)."
+description: "Use when the user types /nqdev:nqdev-init-agents [flags] or asks \"init agents\", \"tạo CLAUDE.md\", \"setup rule cho AI trong repo\", \"khởi tạo rule/agent cho dự án\". Creates CLAUDE.md, .claudeignore, .claude/rules/code-rules.md and draft/, never overwriting existing files. Flags: `--sub-claude`/`--hierarchical-claude` (layered CLAUDE.md), `--no-hierarchical-claude`, `--claude-depth=N` (1-15, default 2), `--claude-dirs=a,b`, `--rtk`/`--no-rtk` (.rtk/), `--opencode` (OpenCode config, .env). Not for a codebase-summary CLAUDE.md (built-in /init) or feature work (nqdev-task-flow)."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai (no shell, so print file contents in chat for the user to save)
-version: '1.16.0'
+version: '1.16.2'
 author: QuyIT Platform
 created_date: '2026-08-10'
-updated_date: '2026-12-21'
+updated_date: '2026-12-23'
 metadata:
   author: QuyIT Platform
-  version: "1.16.0"
+  version: "1.16.2"
   created_date: "2026-08-10"
-  updated_date: "2026-12-21"
+  updated_date: "2026-12-23"
 ---
 
 # nqdev-init-agents

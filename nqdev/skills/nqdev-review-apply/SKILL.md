@@ -1,18 +1,18 @@
 ---
 name: nqdev-review-apply
-description: "Acts on the findings of a nqdev-code-review result: --comment posts them to a GitHub PR, --fix applies the agreed fixes to the working tree; never commits, pushes or runs DB commands, and asks the user to confirm before every write. Runs only when the user calls /nqdev:nqdev-review-apply or explicitly asks \"đăng finding lên PR\", \"sửa theo kết quả review\", \"apply review\". Not for running the review itself (nqdev-code-review), fixing a bug from scratch (nqdev-bug-fixer) or implementing a feature (nqdev-feature-implementer)."
+description: "Use when the user types /nqdev:nqdev-review-apply [flags] or explicitly asks \"đăng finding lên PR\", \"sửa theo kết quả review\", \"apply review\"; never auto-loaded. Acts on the findings of a nqdev-code-review result and asks the user to confirm before every write; never commits, pushes or runs DB commands. Flags: `--comment` (post findings to a GitHub PR, with `--pr=N`), `--fix` (apply the agreed fixes to the working tree), `--only=LEVELS` (severities to act on, default Chặn,Cao), `--ids=N,N` (only these rows of the issue table, overrides --only). Not for running the review itself (nqdev-code-review), fixing a bug from scratch (nqdev-bug-fixer) or implementing a feature (nqdev-feature-implementer)."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: '1.0.0'
+version: '1.0.1'
 author: QuyIT Platform
 created_date: '2026-12-10'
-updated_date: '2026-12-10'
+updated_date: '2026-12-23'
 disable-model-invocation: true
 metadata:
   author: QuyIT Platform
-  version: "1.0.0"
+  version: "1.0.1"
   created_date: "2026-12-10"
-  updated_date: "2026-12-10"
+  updated_date: "2026-12-23"
 ---
 
 # nqdev-review-apply

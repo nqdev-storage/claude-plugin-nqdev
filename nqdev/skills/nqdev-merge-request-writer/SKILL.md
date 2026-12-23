@@ -1,17 +1,17 @@
 ---
 name: nqdev-merge-request-writer
-description: "Writes commit messages and merge request/pull request descriptions from the diff and commit history, following the repo's conventions and templates, with related BR/AC codes and how to test; read-only, never commits, pushes or creates the MR. Use when the user asks to write a commit message, MR/PR description, \"viết mô tả merge request\", \"soạn commit message\", \"tóm tắt thay đổi để tạo PR\". Not for code review (nqdev-code-review) or release notes (nqdev-release-note-writer)."
+description: "Use when the user types /nqdev:nqdev-merge-request-writer [flags] or asks to write a commit message, MR/PR description, \"viết mô tả merge request\", \"soạn commit message\", \"tóm tắt thay đổi để tạo PR\". Writes commit messages and MR/PR descriptions from the diff and commit history, following the repo's conventions and templates, with related BR/AC codes and how to test; read-only, never commits, pushes or creates the MR. Flags: `--base=BRANCH` (branch to compare, default detected), `--brd`, `--plan` (sources of BR/AC codes and the reason for the change). Not for code review (nqdev-code-review) or release notes (nqdev-release-note-writer)."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: '1.1.0'
+version: '1.1.1'
 author: QuyIT Platform
 created_date: '2026-11-19'
-updated_date: '2026-12-07'
+updated_date: '2026-12-23'
 metadata:
   author: QuyIT Platform
-  version: "1.1.0"
+  version: "1.1.1"
   created_date: "2026-11-19"
-  updated_date: "2026-12-07"
+  updated_date: "2026-12-23"
 ---
 
 # nqdev-merge-request-writer

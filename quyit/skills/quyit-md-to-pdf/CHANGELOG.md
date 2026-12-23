@@ -2,6 +2,11 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/), phiên bản theo Semantic Versioning.
 
+## [1.0.1] — 2026-12-23
+
+### Changed
+- Viết lại `description`: câu kích hoạt lên đầu, liệt kê tham số/lệnh, phần "khác/không dùng" ở cuối.
+
 ## [1.0.0] — 2026-12-03
 
 ### Added

@@ -4,6 +4,16 @@ Format: `## [version] — date`. Versions follow Semantic Versioning (MAJOR.MINO
 
 ---
 
+## [1.16.2] — 2026-12-23
+
+### Changed
+- Rút gọn `description` (880 → 578 ký tự): giữ câu kích hoạt ở đầu và danh sách flag, bỏ phần mô tả chi tiết file đã có trong body.
+
+## [1.16.1] — 2026-12-23
+
+### Changed
+- `description` liệt kê các flag (`--sub-claude`/`--hierarchical-claude`, `--no-hierarchical-claude`, `--claude-depth=N`, `--claude-dirs=a,b`, `--rtk`/`--no-rtk`, `--opencode`) kèm tác dụng, thêm cụm kích hoạt "khởi tạo rule/agent cho dự án"; câu kích hoạt (`Use when ...`) chuyển lên đầu để không mất khi description bị cắt.
+
 ## [1.16.0] — 2026-12-21
 
 ### Changed

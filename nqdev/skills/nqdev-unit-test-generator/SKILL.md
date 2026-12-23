@@ -1,19 +1,19 @@
 ---
 name: nqdev-unit-test-generator
-description: "Writes automated unit and integration tests for existing code using the repo's test framework and conventions, covering main flow, error branches and boundary values; writes test files only, never application code. Use when the user asks to write unit tests, integration tests, \"viết test cho hàm/class/module này\", \"tăng coverage\", \"bổ sung test\". Not for manual QA test cases (nqdev-test-case-writer) or fixing bugs the tests reveal (nqdev-bug-fixer)."
+description: "Use when the user types /nqdev:nqdev-unit-test-generator [file, class, function or folder] [flags] or asks to write unit tests, integration tests, \"viết test cho hàm/class/module này\", \"tăng coverage\", \"bổ sung test\". Writes automated unit and integration tests for existing code using the repo's test framework and conventions, covering main flow, error branches and boundary values; writes test files only, never application code. Flags: `--type=unit|integration` (default unit), `--brd=MODULE` (take expected behavior from ACs in docs/brd), `--plan-only` (list the cases, write no files). Not for manual QA test cases (nqdev-test-case-writer) or fixing bugs the tests reveal (nqdev-bug-fixer)."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: '1.1.0'
+version: '1.1.1'
 author: QuyIT Platform
 created_date: '2026-11-18'
-updated_date: '2026-12-07'
+updated_date: '2026-12-23'
 argument-hint: "<file | class | hàm | thư mục> [--type=unit|integration] [--brd=<MODULE>] [--plan-only]"
 disable-model-invocation: true
 metadata:
   author: QuyIT Platform
-  version: "1.1.0"
+  version: "1.1.1"
   created_date: "2026-11-18"
-  updated_date: "2026-12-07"
+  updated_date: "2026-12-23"
 ---
 
 # nqdev-unit-test-generator

@@ -2,6 +2,11 @@
 
 Định dạng theo Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [2.4.1] — 2026-12-23
+
+### Changed
+- Viết lại `description`: câu kích hoạt lên đầu, liệt kê flag, `Not for` ở cuối (723 → 684 ký tự).
+
 ## [2.4.0] — 2026-12-08
 
 ### Changed

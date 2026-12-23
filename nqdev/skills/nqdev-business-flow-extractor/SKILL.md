@@ -1,19 +1,19 @@
 ---
 name: nqdev-business-flow-extractor
-description: Extracts one business flow from an existing application into a document PM/BA/QA/QC can understand without reading code. Use when the user wants to document or reverse engineer the business flow of a feature from source ("trích xuất luồng nghiệp vụ", "viết tài liệu nghiệp vụ từ code", "BA cần hiểu luồng này"). Not for writing a BRD from ideas, meeting notes or customer requirements (nqdev-brd-prd-writer).
+description: "Use when the user types /nqdev:nqdev-business-flow-extractor [feature or entry point] [flags] or asks to document or reverse engineer the business flow of a feature from source (\"trích xuất luồng nghiệp vụ\", \"viết tài liệu nghiệp vụ từ code\", \"BA cần hiểu luồng này\"). Extracts one business flow from an existing application into a document PM/BA/QA/QC can understand without reading code. Flags: `--depth=service|data|external` (how deep to trace, default data), `--out=DIR` (output folder, default docs/business-flows). Not for writing a BRD from ideas, meeting notes or customer requirements (nqdev-brd-prd-writer)."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: '1.2.0'
+version: '1.2.1'
 author: QuyIT Platform
 created_date: '2026-11-09'
-updated_date: '2026-12-07'
+updated_date: '2026-12-23'
 allowed-tools: Read, Grep, Glob, Write
 argument-hint: "<tính năng | entry point> [--out=<thư mục, mặc định docs/business-flows>] [--depth=service|data|external]"
 metadata:
   author: QuyIT Platform
-  version: "1.2.0"
+  version: "1.2.1"
   created_date: "2026-11-09"
-  updated_date: "2026-12-07"
+  updated_date: "2026-12-23"
   audience: pm-ba-qa-qc
 ---
 

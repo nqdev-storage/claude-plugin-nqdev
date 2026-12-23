@@ -1,18 +1,18 @@
 ---
 name: nqdev-task-flow
-description: "Orchestrates 4 prebuilt workflows of the nqdev- suite: feature (new feature: BRD, estimate, plan, code, test, review, MR), bugfix (bug fix to MR), init (project setup), release (review, release note). One step per turn (the code step can run in batches from a .jsonl assignment file), stops for approval after every step, never edits code itself. Use when the user asks to build or add a feature (\"tạo tính năng\", \"làm chức năng\", \"thêm chức năng\", \"phát triển tính năng\"), fix a bug with an error or wrong behavior (\"sửa bug\", \"fix lỗi\"), prepare a release (\"chuẩn bị release\", \"soạn bản phát hành\"), or start a project (\"khởi tạo dự án\"), or calls /nqdev:nqdev-task-flow. Not for small one-step changes (edit text, add a log, rename) or information questions."
+description: "Use when the user types /nqdev:nqdev-task-flow feature|bugfix|init|release [description or file] [flags], or asks to build or add a feature (\"tạo tính năng\", \"làm chức năng\", \"thêm chức năng\", \"phát triển tính năng\"), fix a bug with an error or wrong behavior (\"sửa bug\", \"fix lỗi\"), prepare a release (\"chuẩn bị release\", \"soạn bản phát hành\"), or start a project (\"khởi tạo dự án\"). Orchestrates 4 prebuilt workflows of the nqdev- suite: feature (BRD, estimate, plan, code, test, review, MR), bugfix (bug fix to MR), init (project setup), release (review, release note); one step per turn (the code step can run in batches from a .jsonl assignment file), stops for approval after every step, never edits code itself. Flags: `--from=STEP` (continue from this step), `--no-push` (no push at the closing step). Not for small one-step changes (edit text, add a log, rename) or information questions."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI
-version: '1.11.0'
+version: '1.11.1'
 author: QuyIT Platform
 created_date: '2026-11-17'
-updated_date: '2026-12-07'
+updated_date: '2026-12-23'
 argument-hint: "<feature|bugfix|init|release> [mô tả | đường dẫn file] [--from=<bước>] [--no-push]"
 metadata:
   author: QuyIT Platform
-  version: "1.11.0"
+  version: "1.11.1"
   created_date: "2026-11-17"
-  updated_date: "2026-12-07"
+  updated_date: "2026-12-23"
 ---
 
 # nqdev-task-flow

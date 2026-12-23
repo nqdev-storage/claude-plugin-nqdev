@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.0.1] - 2026-12-23
+
+- Viết lại `description`: câu kích hoạt lên đầu, liệt kê tham số/lệnh, phần "khác/không dùng" ở cuối.
+
 ## [1.0.0] - 2026-11-18
 
 - Đưa vào plugin `vhs` của marketplace `nqdev-marketplace`.

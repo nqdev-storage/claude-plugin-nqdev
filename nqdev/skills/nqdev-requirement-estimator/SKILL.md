@@ -1,19 +1,19 @@
 ---
 name: nqdev-requirement-estimator
-description: Analyzes software requirements into an hour-based estimate (ranges, 0.5 steps, AI does the work and DEV reviews), modules, MVP/post-MVP phases, risks and clarifying questions. Input is a description/spec from the user, or a BRD/PRD from nqdev-brd-prd-writer (docs/brd, docs/prd). Use when the user asks "mất bao lâu", "cần mấy người", "nên làm gì trước", or needs an estimate/scope review. Not for writing or editing a BRD/PRD (nqdev-brd-prd-writer), implementation plans or code.
+description: "Use when the user types /nqdev:nqdev-requirement-estimator [spec file or description] or asks \"mất bao lâu\", \"cần mấy người\", \"nên làm gì trước\", or needs an estimate or scope review. Analyzes software requirements into an hour-based estimate (ranges, 0.5 steps, AI does the work and DEV reviews), modules, MVP/post-MVP phases, risks and clarifying questions; input is a description/spec from the user, or a BRD/PRD from nqdev-brd-prd-writer (docs/brd, docs/prd). Not for writing or editing a BRD/PRD (nqdev-brd-prd-writer), implementation plans or code."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: '7.0.0'
+version: '7.0.1'
 author: QuyIT Platform
 created_date: '2026-10-27'
-updated_date: '2026-12-09'
+updated_date: '2026-12-23'
 allowed-tools: Read, Grep, Glob, mcp__google-sheets__get_spreadsheet, mcp__google-sheets__get_values, mcp__google-sheets__update_values, mcp__google-sheets__update_formulas, mcp__google-sheets__append_values, mcp__google-sheets__update_spreadsheet
 argument-hint: "[file spec/BRD/PRD hoặc mô tả yêu cầu]"
 metadata:
   author: QuyIT Platform
-  version: "7.0.0"
+  version: "7.0.1"
   created_date: "2026-10-27"
-  updated_date: "2026-12-09"
+  updated_date: "2026-12-23"
 ---
 
 # Requirement Estimator

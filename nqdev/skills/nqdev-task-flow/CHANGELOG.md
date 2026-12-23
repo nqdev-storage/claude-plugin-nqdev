@@ -2,6 +2,11 @@
 
 Các phiên bản trước (khi skill còn tên `nqdev-flow`, tới 1.3.1) chưa có file này; xem mục "Lịch sử thay đổi" trong [nqdev/README.md](../../README.md).
 
+## [1.11.1] — 2026-12-23
+
+### Changed
+- Viết lại `description`: câu kích hoạt lên đầu, liệt kê flag, `Not for` ở cuối (761 → 897 ký tự).
+
 ## [1.11.0] — 2026-12-07
 
 ### Changed

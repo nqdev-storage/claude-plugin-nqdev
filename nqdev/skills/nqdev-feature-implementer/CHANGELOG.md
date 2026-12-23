@@ -2,6 +2,11 @@
 
 Các phiên bản trước (tới 1.1.0) chưa có file này; xem mục "Lịch sử thay đổi" trong [nqdev/README.md](../../README.md).
 
+## [1.2.1] — 2026-12-23
+
+### Changed
+- Viết lại `description`: câu kích hoạt lên đầu, liệt kê flag, `Not for` ở cuối (436 → 586 ký tự).
+
 ## [1.2.0] — 2026-12-07
 
 ### Changed

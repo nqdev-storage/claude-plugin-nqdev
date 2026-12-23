@@ -1,18 +1,18 @@
 ---
 name: nqdev-feature-implementer
-description: "Implements a feature from a plan in plans/ and requirements in docs/brd, following code-rules.md and repo conventions, with tests and a BR/AC traceability table; never commits, pushes or runs DB commands. Runs only when the user calls /nqdev:nqdev-feature-implementer or explicitly asks \"implement tính năng theo plan\", \"code theo BRD\", \"triển khai plan này\". Not for bug fixes (nqdev-bug-fixer), review (nqdev-code-review) or planning."
+description: "Use when the user types /nqdev:nqdev-feature-implementer [flags] or explicitly asks \"implement tính năng theo plan\", \"code theo BRD\", \"triển khai plan này\"; never auto-loaded. Implements a feature from a plan in plans/ and requirements in docs/brd, following code-rules.md and repo conventions, with tests and a BR/AC traceability table; never commits, pushes or runs DB commands. Flags: `--brd=MODULE` (requirements source), `--scope` (limit by BR code), `--dry-run` (show files and approach, write nothing). Not for bug fixes (nqdev-bug-fixer), review (nqdev-code-review) or planning."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: '1.2.0'
+version: '1.2.1'
 author: QuyIT Platform
 created_date: '2026-11-17'
-updated_date: '2026-12-07'
+updated_date: '2026-12-23'
 disable-model-invocation: true
 metadata:
   author: QuyIT Platform
-  version: "1.2.0"
+  version: "1.2.1"
   created_date: "2026-11-17"
-  updated_date: "2026-12-07"
+  updated_date: "2026-12-23"
 ---
 
 # nqdev-feature-implementer

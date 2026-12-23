@@ -1,17 +1,17 @@
 ---
 name: nqdev-release-note-writer
-description: "Compiles release notes and a deploy checklist (migrations, config, manual steps, rollback) from commits, plans/ and BR codes between two releases; read-only, never tags, pushes or deploys. Use when the user asks to write release notes, changelog cho bản phát hành, \"soạn release note\", \"chuẩn bị checklist deploy\", \"bản này có gì thay đổi\". Not for MR descriptions (nqdev-merge-request-writer) or work logs."
+description: "Use when the user types /nqdev:nqdev-release-note-writer [flags] or asks to write release notes, \"changelog cho bản phát hành\", \"soạn release note\", \"chuẩn bị checklist deploy\", \"bản này có gì thay đổi\". Compiles release notes and a deploy checklist (migrations, config, manual steps, rollback) from commits, plans/ and BR codes between two releases; read-only, never tags, pushes or deploys. Flags: `--version=X.Y.Z` (release number; if omitted it is marked as needing confirmation), `--audience=internal|customer` (default internal), `--no-checklist` (release notes only, no deploy checklist). Not for MR descriptions (nqdev-merge-request-writer) or work logs."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: '1.1.0'
+version: '1.1.1'
 author: QuyIT Platform
 created_date: '2026-11-17'
-updated_date: '2026-12-07'
+updated_date: '2026-12-23'
 metadata:
   author: QuyIT Platform
-  version: "1.1.0"
+  version: "1.1.1"
   created_date: "2026-11-17"
-  updated_date: "2026-12-07"
+  updated_date: "2026-12-23"
 ---
 
 # nqdev-release-note-writer

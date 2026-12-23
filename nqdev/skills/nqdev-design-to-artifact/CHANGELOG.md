@@ -1,5 +1,10 @@
 # Changelog — nqdev-design-to-artifact
 
+## [3.7.1] — 2026-12-23
+
+### Changed
+- Viết lại `description`: câu kích hoạt lên đầu, liệt kê flag, `Not for` ở cuối (442 → 735 ký tự).
+
 ## [3.7.0] — 2026-12-07
 
 ### Changed

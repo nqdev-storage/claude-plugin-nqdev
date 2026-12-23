@@ -1,28 +1,18 @@
 ---
 name: trietnm-user-doc-writer
-description: >-
-  Quét source code của một phần mềm và sinh tài liệu hướng dẫn sử dụng (user guide)
-  chi tiết, dễ hiểu cho người dùng cuối — có sẵn placeholder chèn ảnh và ví dụ minh họa
-  cho từng tính năng. Hỗ trợ viết full toàn bộ phần mềm hoặc từng module, có lập kế hoạch
-  (DOC-PLAN) và style guide chung để các đợt viết nối tiếp nhau mượt và nhất quán về
-  format / cấu trúc nội dung. Skill global, dùng được cho mọi dự án.
-  Use when: user nói "viết tài liệu hướng dẫn sử dụng", "tạo user guide", "viết hướng dẫn
-  sử dụng phần mềm", "soạn tài liệu HDSD", "document phần mềm cho người dùng cuối",
-  "viết manual/user manual", "lên kế hoạch viết tài liệu người dùng", "viết tài liệu cho
-  module X", hoặc hỏi "hướng dẫn dùng skill trietnm-user-doc-writer".
-  Lệnh: help | plan | full | module {{tên}}.
+description: "Dùng khi người dùng gõ /vhs:trietnm-user-doc-writer [lệnh] hoặc nói \"viết tài liệu hướng dẫn sử dụng\", \"tạo user guide\", \"viết hướng dẫn sử dụng phần mềm\", \"soạn tài liệu HDSD\", \"document phần mềm cho người dùng cuối\", \"viết manual/user manual\", \"lên kế hoạch viết tài liệu người dùng\", \"viết tài liệu cho module X\", hoặc hỏi \"hướng dẫn dùng skill trietnm-user-doc-writer\". Quét source code và sinh user guide cho người dùng cuối, có placeholder ảnh và ví dụ cho từng tính năng, theo DOC-PLAN và style guide chung để các đợt viết nhất quán. Lệnh: `help` (in hướng dẫn, mặc định khi không có tham số), `plan` (khảo sát source, tạo DOC-PLAN.md và _style-guide.md), `full` (viết toàn bộ phần mềm), `module tên` (viết một module). Skill global, dùng cho mọi dự án."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: 1.0.0
+version: 1.0.1
 author: ViHAT
 created_date: 2026-11-18
-updated_date: 2026-11-18
+updated_date: 2026-12-23
 argument-hint: "help | plan | full | module <tên>"
 metadata:
   author: ViHAT
-  version: "1.0.0"
+  version: "1.0.1"
   created_date: "2026-11-18"
-  updated_date: "2026-11-18"
+  updated_date: "2026-12-23"
 ---
 
 # trietnm-user-doc-writer — Viết tài liệu hướng dẫn sử dụng từ source code
