@@ -4,6 +4,11 @@ Format: `## [version] — date`. Versions follow Semantic Versioning (MAJOR.MINO
 
 ---
 
+## [1.18.0] — 2026-12-24
+
+### Added
+- Mẫu `.claude/dev.local.jsonc` có thêm khối `jira` (`project`, `epic`) để mỗi dev ghi project và epic Jira mặc định.
+
 ## [1.17.0] — 2026-12-24
 
 ### Changed

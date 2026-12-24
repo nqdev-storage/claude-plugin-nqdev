@@ -3,13 +3,13 @@ name: nqdev-init-agents
 description: 'Use when the user types /nqdev:nqdev-init-agents [flags] or asks "init agents", "tạo CLAUDE.md", "setup rule cho AI trong repo", "khởi tạo rule/agent cho dự án". Creates CLAUDE.md, .claudeignore, .claude/rules/code-rules.md and draft/, never overwriting existing files. Flags: `--sub-claude`/`--hierarchical-claude` (layered CLAUDE.md), `--no-hierarchical-claude`, `--claude-depth=N` (1-15, default 2), `--claude-dirs=a,b`, `--rtk`/`--no-rtk` (.rtk/), `--opencode` (OpenCode config, .env). Not for a codebase-summary CLAUDE.md (built-in /init) or feature work (nqdev-task-flow).'
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai (no shell, so print file contents in chat for the user to save)
-version: "1.17.0"
+version: "1.18.0"
 author: QuyIT Platform
 created_date: "2026-08-10"
 updated_date: "2026-12-24"
 metadata:
   author: QuyIT Platform
-  version: "1.17.0"
+  version: "1.18.0"
   created_date: "2026-08-10"
   updated_date: "2026-12-24"
 ---
@@ -158,6 +158,6 @@ Also create `src/CLAUDE.md`, `tests/CLAUDE.md`, `db/CLAUDE.md`, `docs/CLAUDE.md`
   Verify: `git check-ignore -v --no-index .rtk/.rtk-usage.md` must match the `!.rtk-usage.md` line of `.rtk/.gitignore` (not ignored), and an untracked probe file in `.rtk/` (e.g. `.rtk/probe.txt`) must be ignored; delete the probe afterwards.
 - **`--opencode`:** create `.opencode/opencode.jsonc` (`$schema` https://opencode.ai/config.json; fill `mcp` from `.mcp.json` if present), `.opencode/.gitignore` (`.env.local`, `*.env`, `build/`, `dist/`), a sample `.env` at the root; edit the root `.gitignore` (remove `!.env`, add `.env`, `.env.local`, `.env.*.local`); note it in CLAUDE.md.
 - **Settings (when the dev asks):** `.claude/settings.share.json` per machine, not committed; generate only `{"permissions": {"allow": []}}` or values the dev provides, never invent patterns.
-- **`.claude/dev.local.jsonc` (new files; an existing `.claude/dev.local.json` is still read):** `{"label": "...", "name": "...", "opencode": {"agent": "build", "model": "opencode-go/beam-contributor", "models": []}}` per dev, not committed.
+- **`.claude/dev.local.jsonc` (new files; an existing `.claude/dev.local.json` is still read):** `{"label": "...", "name": "...", "jira": {"project": "", "epic": ""}, "opencode": {"agent": "build", "model": "opencode-go/beam-contributor", "models": []}}` per dev, not committed.
 
 Reply to the user in their language (default Vietnamese); keep technical terms in English.
