@@ -7,7 +7,7 @@
   },
   "metadata": {
     "description": "Marketplace chứa plugin nqdev, vhs và quyit",
-    "version": "3.8.1"
+    "version": "3.9.0"
   },
   "plugins": [
     {
@@ -23,7 +23,7 @@
     {
       "name": "quyit",
       "source": "./quyit",
-      "description": "Bộ skill của QuyIT: chuyển file Markdown thành PDF A4 gọn, không ngắt trang vô lý, bằng Python stdlib và Edge/Chrome headless."
+      "description": "Bộ skill của QuyIT: chuyển file Markdown thành PDF A4 gọn, không ngắt trang vô lý, bằng Python stdlib và Edge/Chrome headless; kiểm tra plan trong plans/ rồi in lệnh /goal để chạy plan."
     }
   ]
 }

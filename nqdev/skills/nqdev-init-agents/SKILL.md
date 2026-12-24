@@ -1,51 +1,57 @@
 ---
 name: nqdev-init-agents
-description: "Use when the user types /nqdev:nqdev-init-agents [flags] or asks \"init agents\", \"tạo CLAUDE.md\", \"setup rule cho AI trong repo\", \"khởi tạo rule/agent cho dự án\". Creates CLAUDE.md, .claudeignore, .claude/rules/code-rules.md and draft/, never overwriting existing files. Flags: `--sub-claude`/`--hierarchical-claude` (layered CLAUDE.md), `--no-hierarchical-claude`, `--claude-depth=N` (1-15, default 2), `--claude-dirs=a,b`, `--rtk`/`--no-rtk` (.rtk/), `--opencode` (OpenCode config, .env). Not for a codebase-summary CLAUDE.md (built-in /init) or feature work (nqdev-task-flow)."
+description: 'Use when the user types /nqdev:nqdev-init-agents [flags] or asks "init agents", "tạo CLAUDE.md", "setup rule cho AI trong repo", "khởi tạo rule/agent cho dự án". Creates CLAUDE.md, .claudeignore, .claude/rules/code-rules.md and draft/, never overwriting existing files. Flags: `--sub-claude`/`--hierarchical-claude` (layered CLAUDE.md), `--no-hierarchical-claude`, `--claude-depth=N` (1-15, default 2), `--claude-dirs=a,b`, `--rtk`/`--no-rtk` (.rtk/), `--opencode` (OpenCode config, .env). Not for a codebase-summary CLAUDE.md (built-in /init) or feature work (nqdev-task-flow).'
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai (no shell, so print file contents in chat for the user to save)
-version: '1.16.2'
+version: "1.17.0"
 author: QuyIT Platform
-created_date: '2026-08-10'
-updated_date: '2026-12-23'
+created_date: "2026-08-10"
+updated_date: "2026-12-24"
 metadata:
   author: QuyIT Platform
-  version: "1.16.2"
+  version: "1.17.0"
   created_date: "2026-08-10"
-  updated_date: "2026-12-23"
+  updated_date: "2026-12-24"
 ---
 
 # nqdev-init-agents
 
 ## Goal
+
 Analyze the project, then create the set of AI agent guidance files, never overwriting existing files.
 
 ## Flags
-| Flag | Effect |
-|---|---|
-| `--sub-claude` / `--hierarchical-claude` | Create layered CLAUDE.md files (see "Hierarchy") |
-| `--no-hierarchical-claude` | Disable hierarchical mode |
-| `--claude-depth=N` | Depth 1-15, default 2 |
-| `--claude-dirs=a,b` | Target folders, default auto-detected (src, tests, db, docs) |
-| `--rtk` / `--no-rtk` | Enable/disable `.rtk/`, default auto-detected |
-| `--opencode` | Create OpenCode config and `.env` (see "Options") |
+
+| Flag                                     | Effect                                                       |
+| ---------------------------------------- | ------------------------------------------------------------ |
+| `--sub-claude` / `--hierarchical-claude` | Create layered CLAUDE.md files (see "Hierarchy")             |
+| `--no-hierarchical-claude`               | Disable hierarchical mode                                    |
+| `--claude-depth=N`                       | Depth 1-15, default 2                                        |
+| `--claude-dirs=a,b`                      | Target folders, default auto-detected (src, tests, db, docs) |
+| `--rtk` / `--no-rtk`                     | Enable/disable `.rtk/`, default auto-detected                |
+| `--opencode`                             | Create OpenCode config and `.env` (see "Options")            |
 
 ## Tasks
+
 Order is up to you, except items marked MANDATORY.
+
 1. Inspect the project folder, detect existing CLAUDE.md files (keep them, never overwrite). Detect structure and tech stack.
 2. Create the root `CLAUDE.md`: code, test and deploy conventions, plus the callouts "Database Safety", "Git Safety", "Workflow Safety" pointing to code-rules.md.
 3. Create `.claudeignore` (build artifacts, secrets, vendor).
-4. **MANDATORY, independent of flags:** create `.claude/rules/code-rules.md` by copying `templates/code-rules.md` of this skill (path relative to the skill's root folder (the *Base directory for this skill* line Claude Code shows when loading the skill)), including the Testing section (default test phone numbers `0909090909`, `0765418062`; no other numbers) and the policies in "Nội dung code-rules.md" below, copied verbatim: Testing, Comment (with dev label), Database Execution Policy, Git Commit Policy, Development Workflow Policy, Task Execution Policy. Create `.claude/.gitignore` with `.env`, `*.share.json`, `dev.local.json`, `dev.local.jsonc`, `assign-tasks/`; if the file already exists, only append the missing lines.
+4. **MANDATORY, independent of flags:** create `.claude/rules/code-rules.md` by copying `templates/code-rules.md` of this skill (path relative to the skill's root folder (the _Base directory for this skill_ line Claude Code shows when loading the skill)), including the Testing section (default test phone numbers `0909090909`, `0765418062`; no other numbers) and the policies in "Nội dung code-rules.md" below, copied verbatim: Testing, Comment (with dev label), Database Execution Policy, Git Commit Policy, Development Workflow Policy, Task Execution Policy. Create `.claude/.gitignore` with `.env`, `*.share.json`, `dev.local.json`, `dev.local.jsonc`, `assign-tasks/`, `prompts/`; if the file already exists, only append the missing lines.
 5. Add optional parts per flags (hierarchical, `.rtk/`, `.opencode/`, settings).
 6. Create the `draft/` scratch folder (see "Draft folder"), independent of flags.
 7. Add `.vscode/` to the root `.gitignore` unless a `.vscode` or `.vscode/` line is already there (create the file if absent), independent of flags. Leave other lines untouched.
 8. Summarize: files created, files skipped because they exist (including `draft/`).
 
 ## Hard constraints
+
 - Never overwrite existing files. `.env` must not be committed; no `!.env` line in `.gitignore`.
 - The dev's comment label comes from `.claude/dev.local.json` or `.claude/dev.local.jsonc`; if absent, suggest one from `git config`, confirm once, then save it to `.claude/dev.local.jsonc` (not committed).
 - The four policies (DB, Git, Workflow, Task Execution) must match the verbatim text below exactly; never shorten or paraphrase. Generated files keep the Vietnamese text of the templates and verbatim blocks.
 
 ## Done when
+
 CLAUDE.md and code-rules.md exist, `draft/` and `draft/docs/` have `.gitkeep`, `.gitignore` is correct (including the `draft/*` block and the `.vscode/` line; with `--rtk`, `.rtk/.rtk-usage.md` is not ignored and other files in `.rtk/` are), and the final report lists files created and skipped.
 
 ## Nội dung code-rules.md (nguyên văn)
@@ -105,6 +111,7 @@ NOT run by Claude — cần DBA review
 5. Gặp mơ hồ hoặc xung đột với plan: dừng và hỏi, không tự quyết.
 
 ## Draft folder
+
 `draft/` holds only **unfinalized** documents (draft specs, notes, proposals, docs awaiting review), never committed. Never put tmp files or session scripts in `draft/` (see "Session scripts"). Structure:
 
 ```
@@ -130,12 +137,15 @@ draft/
 - Always created by default, no flag to toggle.
 
 ## Session scripts
+
 Every script generated for a work session (draft, tmp or throwaway scripts) goes in `.rtk/script/`, the only allowed place; never in `draft/` or elsewhere. The folder is created on demand (`mkdir -p`), has no `.gitkeep`, is not committed (ignored in `.rtk/.gitignore`). This rule is always written into the root `CLAUDE.md` (next to the `draft/` line), regardless of `--rtk`.
 
 ## Hierarchy (`--sub-claude`)
+
 Also create `src/CLAUDE.md`, `tests/CLAUDE.md`, `db/CLAUDE.md`, `docs/CLAUDE.md` (or per `--claude-dirs`). When accessing a file, use the nearest CLAUDE.md, merged with parent and root CLAUDE.md files (most specific wins).
 
 ## Options
+
 - **`--rtk`:** create `.rtk/`, `.rtk/.gitignore` (`*.tmp`, `*.cache`, `*.log`, `.env.local`, `node_modules/`, `*.rtk`, `script/`, `!.rtk-usage.md`; if the file exists, only append the missing lines), `.rtk/.rtk-usage.md` (skip if present, never overwrite; never create `.rtk-usage.md` at the project root), and add an .rtk section to the root CLAUDE.md that links to `[.rtk/.rtk-usage.md](.rtk/.rtk-usage.md)`.
   Also create an empty `.rtk/.gitkeep` (skip if present) and add this block to the project's root `.gitignore` if missing (create the file if there is none), leaving other lines untouched:
   ```
@@ -148,6 +158,6 @@ Also create `src/CLAUDE.md`, `tests/CLAUDE.md`, `db/CLAUDE.md`, `docs/CLAUDE.md`
   Verify: `git check-ignore -v --no-index .rtk/.rtk-usage.md` must match the `!.rtk-usage.md` line of `.rtk/.gitignore` (not ignored), and an untracked probe file in `.rtk/` (e.g. `.rtk/probe.txt`) must be ignored; delete the probe afterwards.
 - **`--opencode`:** create `.opencode/opencode.jsonc` (`$schema` https://opencode.ai/config.json; fill `mcp` from `.mcp.json` if present), `.opencode/.gitignore` (`.env.local`, `*.env`, `build/`, `dist/`), a sample `.env` at the root; edit the root `.gitignore` (remove `!.env`, add `.env`, `.env.local`, `.env.*.local`); note it in CLAUDE.md.
 - **Settings (when the dev asks):** `.claude/settings.share.json` per machine, not committed; generate only `{"permissions": {"allow": []}}` or values the dev provides, never invent patterns.
-- **`.claude/dev.local.jsonc` (new files; an existing `.claude/dev.local.json` is still read):** `{"label": "...", "name": "..."}` per dev, not committed.
+- **`.claude/dev.local.jsonc` (new files; an existing `.claude/dev.local.json` is still read):** `{"label": "...", "name": "...", "opencode": {"agent": "build", "model": "opencode-go/beam-contributor", "models": []}}` per dev, not committed.
 
 Reply to the user in their language (default Vietnamese); keep technical terms in English.

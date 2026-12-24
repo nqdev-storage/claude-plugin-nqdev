@@ -4,6 +4,12 @@ Format: `## [version] — date`. Versions follow Semantic Versioning (MAJOR.MINO
 
 ---
 
+## [1.17.0] — 2026-12-24
+
+### Changed
+- `.claude/.gitignore` do skill tạo có thêm `prompts/` (prompt đã refine lưu ở `.claude/prompts/`, không commit). File đã tồn tại thì chỉ nối thêm dòng còn thiếu.
+- Định dạng lại `SKILL.md` (căn bảng, dòng trống sau tiêu đề), không đổi nội dung khác.
+
 ## [1.16.2] — 2026-12-23
 
 ### Changed

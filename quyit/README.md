@@ -1,18 +1,23 @@
 # quyit
 
-Plugin Claude Code của QuyIT, nằm trong marketplace `nqdev-marketplace`. Hiện có 1 skill, 0 command, 0 agent.
+Plugin Claude Code của QuyIT, nằm trong marketplace `nqdev-marketplace`. Hiện có 2 skill, 0 command, 0 agent.
 
 ## Skill
 
 | Skill | Mô tả | Cách gọi |
 |---|---|---|
 | `quyit-md-to-pdf` | Chuyển một file Markdown thành PDF A4 gọn, không ngắt trang vô lý (đề mục và câu dẫn luôn cùng trang với nội dung ngay sau). Không dùng để sửa nội dung Markdown hay chuyển sang docx/html. | `/quyit-md-to-pdf <file.md> [file.pdf]` |
+| `quyit-plan-to-goal` | Kiểm tra plan trong `plans/` (do `nqdev-write-plan` tạo) rồi in lệnh `/goal` theo mẫu cố định để người dùng tự dán; không tự chạy `/goal`, không ghi file. Không dùng để viết/cập nhật plan (`nqdev-write-plan`), điều phối từng bước có duyệt (`nqdev-task-flow`) hay tự thực thi plan. | `/quyit-plan-to-goal [plans/<file>.md]` |
 
 `quyit-md-to-pdf` (1.0.1):
 - Tham số: `.md` bắt buộc; `.pdf` tùy chọn (mặc định cùng thư mục, cùng tên với `.md`).
 - Yêu cầu: Python 3 và một trình duyệt Edge, Chrome hoặc Chromium (chạy headless); không cần pandoc.
 - `scripts/check_pages.py` kiểm tra ngắt trang cần PyMuPDF, là tùy chọn, không tự cài.
 - Chỉ chạy tường minh (`disable-model-invocation: true`) vì ghi file PDF và chạy trình duyệt.
+
+`quyit-plan-to-goal` (1.0.0):
+- Tham số: đường dẫn plan (tùy chọn); bỏ trống thì liệt kê plan `approved`/`in_progress` trong `plans/` để chọn.
+- Công cụ: chỉ đọc (`Read Glob Grep`); mẫu lệnh nằm ở `templates/goal-prompt.md`.
 
 ## Cấu trúc
 
@@ -43,5 +48,6 @@ Sau mỗi lần sửa chạy `/reload-plugins`.
 
 | Ngày | Thay đổi |
 |---|---|
+| 2026-12-24 | Plugin v1.1.0 (marketplace 3.9.0): thêm skill `quyit-plan-to-goal` 1.0.0, kiểm tra plan trong `plans/` rồi in lệnh `/goal` theo mẫu cố định để người dùng tự dán; chỉ đọc. Hiện có 2 skill, 0 command, 0 agent. |
 | 2026-12-23 | Plugin v1.0.1 (marketplace 3.8.1): `quyit-md-to-pdf` 1.0.1, viết lại `description` (câu kích hoạt lên đầu, liệt kê tham số). |
 | 2026-12-03 | Plugin v1.0.0 (chưa phát hành): thêm skill `quyit-md-to-pdf` 1.0.0. Hiện có 1 skill, 0 command, 0 agent. |
