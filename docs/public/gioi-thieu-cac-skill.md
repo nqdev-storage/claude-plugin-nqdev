@@ -7,6 +7,7 @@
 
 - Mục 2 giúp chọn skill theo tình huống. Mục 3 nói các skill nối nhau thế nào. Mục 4, 5 và 6 mô tả từng skill.
 - Gọi skill bằng tên đầy đủ có tiền tố plugin: `/nqdev:<tên-skill>`, `/vhs:<tên-skill>` hoặc `/quyit:<tên-skill>`.
+- Trên Claude Code, gõ tên skill có tham số thì ô gợi ý hiện luôn danh sách tham số và flag (giá trị cần điền viết HOA, vd `--base=BRANCH`).
 - Phần lớn skill còn **tự kích hoạt** khi yêu cầu của bạn khớp mô tả. Nhiều khi chỉ cần nói việc cần làm.
 - Mọi skill đều **không tự commit, push hay chạy lệnh ghi vào database**. Kết quả là văn bản, file tài liệu, hoặc code để bạn xem lại.
 - Chỗ nguồn không nói rõ, skill ghi `[cần xác nhận: ...]` thay vì tự bịa. Đó là chủ ý.
