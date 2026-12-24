@@ -2,6 +2,16 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/), phiên bản theo Semantic Versioning. Các phiên bản trước xem mục "Lịch sử thay đổi" trong [nqdev/README.md](../../README.md).
 
+## [1.1.3] — 2026-12-24
+
+### Changed
+- `description` liệt kê thêm `--from`/`--to` (khoảng commit, mặc định tag mới nhất..HEAD), khớp với body và `argument-hint`.
+
+## [1.1.2] — 2026-12-24
+
+### Added
+- Frontmatter có `argument-hint` liệt kê tham số và flag, hiện trong gợi ý autocomplete của Claude Code.
+
 ## [1.1.1] — 2026-12-23
 
 ### Changed

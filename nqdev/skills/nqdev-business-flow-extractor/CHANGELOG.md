@@ -2,6 +2,11 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/), phiên bản theo Semantic Versioning. Các phiên bản trước xem mục "Lịch sử thay đổi" trong [nqdev/README.md](../../README.md).
 
+## [1.2.2] — 2026-12-24
+
+### Changed
+- Frontmatter `argument-hint` dùng placeholder viết HOA thay cho `<...>` theo quy tắc argument-hint.
+
 ## [1.2.1] — 2026-12-23
 
 ### Changed

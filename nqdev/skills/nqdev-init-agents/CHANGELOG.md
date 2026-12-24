@@ -4,6 +4,11 @@ Format: `## [version] — date`. Versions follow Semantic Versioning (MAJOR.MINO
 
 ---
 
+## [1.18.1] — 2026-12-24
+
+### Added
+- Frontmatter có `argument-hint` liệt kê các flag, hiện trong gợi ý autocomplete của Claude Code khi gõ `/nqdev:nqdev-init-agents`.
+
 ## [1.18.0] — 2026-12-24
 
 ### Added

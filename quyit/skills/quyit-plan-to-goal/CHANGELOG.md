@@ -2,6 +2,15 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/), phiên bản theo Semantic Versioning.
 
+## [1.1.0] — 2026-12-24
+
+### Added
+- Tham số `--run`: sau khi kiểm tra plan, thực hiện plan ngay trong phiên hiện tại theo nội dung mẫu thay vì in lệnh `/goal`. Không có Stop hook như `/goal` thật; phiên dừng giữa chừng thì gọi lại với `--run` (tiếp từ bảng Tiến độ).
+
+### Changed
+- Chỉ gọi tường minh: thêm `disable-model-invocation: true` và `allow_implicit_invocation: false` (vì `--run` có side effect).
+- Description bỏ cụm "không ghi file", mô tả đúng hai chế độ.
+
 ## [1.0.0] — 2026-12-24
 
 ### Added

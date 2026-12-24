@@ -2,6 +2,11 @@
 
 Định dạng theo Semantic Versioning (`MAJOR.MINOR.PATCH`).
 
+## [2.4.2] — 2026-12-24
+
+### Changed
+- Frontmatter `argument-hint` dùng placeholder viết HOA thay cho `<...>` theo quy tắc argument-hint.
+
 ## [2.4.1] — 2026-12-23
 
 ### Changed

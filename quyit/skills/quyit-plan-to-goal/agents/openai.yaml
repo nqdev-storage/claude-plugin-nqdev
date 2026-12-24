@@ -1,5 +1,5 @@
 interface:
   display_name: "Plan to Goal"
-  short_description: "Kiểm tra plan rồi in lệnh /goal để giao plan thực hiện"
+  short_description: "Kiểm tra plan rồi in lệnh /goal để giao plan thực hiện; --run để chạy luôn trong phiên"
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

@@ -3,16 +3,17 @@ name: nqdev-review-apply
 description: "Use when the user types /nqdev:nqdev-review-apply [flags] or explicitly asks \"đăng finding lên PR\", \"sửa theo kết quả review\", \"apply review\"; never auto-loaded. Acts on the findings of a nqdev-code-review result and asks the user to confirm before every write; never commits, pushes or runs DB commands. Flags: `--comment` (post findings to a GitHub PR, with `--pr=N`), `--fix` (apply the agreed fixes to the working tree), `--only=LEVELS` (severities to act on, default Chặn,Cao), `--ids=N,N` (only these rows of the issue table, overrides --only). Not for running the review itself (nqdev-code-review), fixing a bug from scratch (nqdev-bug-fixer) or implementing a feature (nqdev-feature-implementer)."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: '1.0.1'
+version: '1.0.2'
 author: QuyIT Platform
 created_date: '2026-12-10'
-updated_date: '2026-12-23'
+updated_date: '2026-12-24'
+argument-hint: '[--comment --pr=N | --fix] [--only=LEVELS] [--ids=N,N]'
 disable-model-invocation: true
 metadata:
   author: QuyIT Platform
-  version: "1.0.1"
+  version: "1.0.2"
   created_date: "2026-12-10"
-  updated_date: "2026-12-23"
+  updated_date: "2026-12-24"
 ---
 
 # nqdev-review-apply

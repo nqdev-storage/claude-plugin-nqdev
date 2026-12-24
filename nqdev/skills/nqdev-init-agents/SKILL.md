@@ -3,13 +3,14 @@ name: nqdev-init-agents
 description: 'Use when the user types /nqdev:nqdev-init-agents [flags] or asks "init agents", "tạo CLAUDE.md", "setup rule cho AI trong repo", "khởi tạo rule/agent cho dự án". Creates CLAUDE.md, .claudeignore, .claude/rules/code-rules.md and draft/, never overwriting existing files. Flags: `--sub-claude`/`--hierarchical-claude` (layered CLAUDE.md), `--no-hierarchical-claude`, `--claude-depth=N` (1-15, default 2), `--claude-dirs=a,b`, `--rtk`/`--no-rtk` (.rtk/), `--opencode` (OpenCode config, .env). Not for a codebase-summary CLAUDE.md (built-in /init) or feature work (nqdev-task-flow).'
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai (no shell, so print file contents in chat for the user to save)
-version: "1.18.0"
+version: "1.18.1"
 author: QuyIT Platform
 created_date: "2026-08-10"
 updated_date: "2026-12-24"
+argument-hint: "[--sub-claude|--hierarchical-claude|--no-hierarchical-claude] [--claude-depth=N] [--claude-dirs=a,b] [--rtk|--no-rtk] [--opencode]"
 metadata:
   author: QuyIT Platform
-  version: "1.18.0"
+  version: "1.18.1"
   created_date: "2026-08-10"
   updated_date: "2026-12-24"
 ---

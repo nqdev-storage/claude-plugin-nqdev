@@ -3,16 +3,16 @@ name: nqdev-brd-acceptance-review
 description: "Use when the user types /nqdev:nqdev-brd-acceptance-review MODULE [flags] or asks to review code against the BRD/PRD, \"nghiệm thu tính năng\", \"review theo BRD\", \"code đã khớp BRD chưa\", \"kiểm tra dev làm đúng yêu cầu chưa\", for an acceptance review before UAT, or a re-review after the dev fixes findings. Checks code delivered by someone else against docs/brd and docs/prd with the \"Review dự án theo BRD v3.0\" criteria (BR/AC traceability, R01-R17, Red-flag Probes P1-P8, severity and SLA, Evidence DoD) and writes a report to docs/brd-review/; reads code only. Flags: `--base=BRANCH` (diff vs base), `--paths=DIR` (feature folders), `--prd=FILE`, `--rereview=REPORT` (re-review an earlier report). Not for diff/MR quality review (nqdev-code-review), writing test cases (nqdev-test-case-writer), writing or editing a BRD (nqdev-brd-prd-writer), or fixing code (nqdev-feature-implementer, nqdev-bug-fixer)."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: '1.1.1'
+version: '1.1.2'
 author: QuyIT Platform
 created_date: '2026-12-01'
-updated_date: '2026-12-23'
-argument-hint: "<module> [--base=<nhánh>] [--paths=<thư mục>] [--prd=<file>] [--rereview=<báo cáo cũ>]"
+updated_date: '2026-12-24'
+argument-hint: "MODULE [--base=BRANCH] [--paths=DIR] [--prd=FILE] [--rereview=REPORT]"
 metadata:
   author: QuyIT Platform
-  version: "1.1.1"
+  version: "1.1.2"
   created_date: "2026-12-01"
-  updated_date: "2026-12-23"
+  updated_date: "2026-12-24"
 ---
 
 # nqdev-brd-acceptance-review

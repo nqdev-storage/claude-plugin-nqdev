@@ -3,18 +3,18 @@ name: quyit-md-to-pdf
 description: "Dùng khi người dùng gõ /quyit-md-to-pdf hoặc nói \"xuất PDF từ markdown\", \"md to pdf\", \"convert .md sang pdf\", \"in tài liệu markdown ra PDF\". Chuyển một file Markdown thành PDF A4 gọn, không ngắt trang vô lý (đề mục và câu dẫn luôn cùng trang với nội dung ngay sau), bằng Python stdlib + Edge/Chrome/Chromium headless, không cần pandoc. Chạy tường minh vì ghi file PDF và chạy trình duyệt. Tham số: file .md (bắt buộc), file .pdf (tùy chọn, mặc định cùng thư mục và cùng tên). Không dùng để sửa nội dung Markdown, viết tài liệu, hay chuyển sang định dạng khác (docx, html)."
 license: Apache-2.0
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: 1.0.1
+version: 1.0.2
 author: Nguyễn Quý
 created_date: 2026-12-03
-updated_date: 2026-12-23
+updated_date: 2026-12-24
 allowed-tools: Read, Glob, Bash
-argument-hint: "<file.md> [file.pdf]"
+argument-hint: "FILE.md [FILE.pdf]"
 disable-model-invocation: true
 metadata:
   author: Nguyễn Quý
-  version: "1.0.1"
+  version: "1.0.2"
   created_date: "2026-12-03"
-  updated_date: "2026-12-23"
+  updated_date: "2026-12-24"
 ---
 
 # quyit-md-to-pdf

@@ -3,16 +3,16 @@ name: trietnm-user-doc-writer
 description: "Dùng khi người dùng gõ /vhs:trietnm-user-doc-writer [lệnh] hoặc nói \"viết tài liệu hướng dẫn sử dụng\", \"tạo user guide\", \"viết hướng dẫn sử dụng phần mềm\", \"soạn tài liệu HDSD\", \"document phần mềm cho người dùng cuối\", \"viết manual/user manual\", \"lên kế hoạch viết tài liệu người dùng\", \"viết tài liệu cho module X\", hoặc hỏi \"hướng dẫn dùng skill trietnm-user-doc-writer\". Quét source code và sinh user guide cho người dùng cuối, có placeholder ảnh và ví dụ cho từng tính năng, theo DOC-PLAN và style guide chung để các đợt viết nhất quán. Lệnh: `help` (in hướng dẫn, mặc định khi không có tham số), `plan` (khảo sát source, tạo DOC-PLAN.md và _style-guide.md), `full` (viết toàn bộ phần mềm), `module tên` (viết một module). Skill global, dùng cho mọi dự án."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: 1.0.1
+version: 1.0.2
 author: ViHAT
 created_date: 2026-11-18
-updated_date: 2026-12-23
-argument-hint: "help | plan | full | module <tên>"
+updated_date: 2026-12-24
+argument-hint: "help | plan | full | module NAME"
 metadata:
   author: ViHAT
-  version: "1.0.1"
+  version: "1.0.2"
   created_date: "2026-11-18"
-  updated_date: "2026-12-23"
+  updated_date: "2026-12-24"
 ---
 
 # trietnm-user-doc-writer — Viết tài liệu hướng dẫn sử dụng từ source code

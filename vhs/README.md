@@ -42,6 +42,7 @@ vhs/
 
 ## Lịch sử thay đổi
 
+- **1.0.2** (2026-12-24): `trietnm-user-doc-writer` 1.0.2, `argument-hint` dùng placeholder viết HOA (`module NAME`) thay cho `<tên>`.
 - **1.0.1** (2026-12-23): Viết lại `description` của 2 skill (câu kích hoạt lên đầu, liệt kê tham số/lệnh), mỗi skill lên 1.0.1.
 - **1.0.0** (2026-11-18): Phát hành đầu tiên với 2 skill `trietnm-prompt-tuner`, `trietnm-user-doc-writer`.
 

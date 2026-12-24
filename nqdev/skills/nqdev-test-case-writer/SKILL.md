@@ -3,16 +3,16 @@ name: nqdev-test-case-writer
 description: "Use when the user types /nqdev:nqdev-test-case-writer [module or BRD path] [flags] or asks to write test cases, \"kịch bản kiểm thử\", \"test scenario\", \"viết test case cho module X\", \"QA cần test case từ BRD\". Generates test cases from acceptance criteria (AC in Cho/Khi/Thì form) in a BRD under docs/brd or from a business flow document; each test case has a TC code and the AC/BR codes it checks, plus a coverage matrix. Flags: `--scope=BR-CODES` (limit to a list of BR codes), `--type=TYPE` (limit case types, default all). Not for automated test code (nqdev-unit-test-generator) or writing/editing a BRD (nqdev-brd-prd-writer)."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: '1.1.1'
+version: '1.1.2'
 author: QuyIT Platform
 created_date: '2026-11-18'
-updated_date: '2026-12-23'
-argument-hint: "<module hoặc đường dẫn BRD> [--scope=<mã BR,...>] [--type=<loại>]"
+updated_date: '2026-12-24'
+argument-hint: "MODULE | BRD-FILE [--scope=BR-CODES] [--type=TYPE]"
 metadata:
   author: QuyIT Platform
-  version: "1.1.1"
+  version: "1.1.2"
   created_date: "2026-11-18"
-  updated_date: "2026-12-23"
+  updated_date: "2026-12-24"
 ---
 
 # nqdev-test-case-writer

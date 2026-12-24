@@ -3,15 +3,16 @@ name: nqdev-merge-request-writer
 description: "Use when the user types /nqdev:nqdev-merge-request-writer [flags] or asks to write a commit message, MR/PR description, \"viết mô tả merge request\", \"soạn commit message\", \"tóm tắt thay đổi để tạo PR\". Writes commit messages and MR/PR descriptions from the diff and commit history, following the repo's conventions and templates, with related BR/AC codes and how to test; read-only, never commits, pushes or creates the MR. Flags: `--base=BRANCH` (branch to compare, default detected), `--brd`, `--plan` (sources of BR/AC codes and the reason for the change). Not for code review (nqdev-code-review) or release notes (nqdev-release-note-writer)."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: '1.1.1'
+version: '1.1.2'
 author: QuyIT Platform
 created_date: '2026-11-19'
-updated_date: '2026-12-23'
+updated_date: '2026-12-24'
+argument-hint: '[commit|mr] [--base=BRANCH] [--brd=MODULE] [--plan=FILE]'
 metadata:
   author: QuyIT Platform
-  version: "1.1.1"
+  version: "1.1.2"
   created_date: "2026-11-19"
-  updated_date: "2026-12-23"
+  updated_date: "2026-12-24"
 ---
 
 # nqdev-merge-request-writer

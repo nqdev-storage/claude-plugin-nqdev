@@ -2,6 +2,11 @@
 
 Các phiên bản trước (tới 1.1.0) chưa có file này; xem mục "Lịch sử thay đổi" trong [nqdev/README.md](../../README.md).
 
+## [1.2.2] — 2026-12-24
+
+### Added
+- Frontmatter có `argument-hint` liệt kê tham số và flag, hiện trong gợi ý autocomplete của Claude Code.
+
 ## [1.2.1] — 2026-12-23
 
 ### Changed
