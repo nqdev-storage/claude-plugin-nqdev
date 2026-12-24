@@ -1,6 +1,6 @@
 # Giới thiệu các skill của plugin `nqdev`, `vhs` và `quyit`
 
-> Cập nhật: 2026-12-24 · Plugin `nqdev` v2.18.0 (16 skill) · Plugin `vhs` v1.0.1 (2 skill) · Plugin `quyit` v1.1.0 (2 skill)\
+> Cập nhật: 2026-12-24 · Plugin `nqdev` v2.18.1 (16 skill) · Plugin `vhs` v1.0.2 (2 skill) · Plugin `quyit` v1.2.0 (2 skill)\
 > Dành cho người dùng mới cài plugin và muốn biết **nên dùng skill nào, vào lúc nào, nhận lại thứ gì**. Cách cài: [Hướng dẫn cài đặt và sử dụng](huong-dan-cai-dat-va-su-dung.md).
 
 ## 1. Cách đọc trang này
@@ -325,11 +325,12 @@ Plugin `quyit` (QuyIT) cài độc lập với `nqdev`: `claude plugin install q
 
 - **Dùng khi:** muốn giao một plan đã duyệt cho lệnh `/goal` chạy đến hết ("giao plan cho goal", "chạy plan bằng /goal", "tạo lệnh goal cho plan").
 - **Không dùng khi:** viết hoặc cập nhật plan (dùng `nqdev-write-plan`), muốn duyệt từng bước (dùng `nqdev-task-flow`).
-- **Gọi:** `/quyit:quyit-plan-to-goal [plans/<file>.md]`. Không truyền tham số thì skill liệt kê plan `approved`/`in_progress` để bạn chọn.
+- **Gọi:** `/quyit:quyit-plan-to-goal [plans/<file>.md] [--run]`. Không truyền plan thì skill liệt kê plan `approved`/`in_progress` để bạn chọn. Chỉ chạy khi bạn gọi rõ.
 - **Vào:** một plan trong `plans/` do `nqdev-write-plan` tạo.
-- **Ra:** một khối lệnh `/goal` theo mẫu cố định để bạn tự dán và chạy.
+- **Ra:** mặc định là một khối lệnh `/goal` theo mẫu cố định để bạn tự dán và chạy. Có `--run` thì skill kiểm tra plan xong thực hiện plan ngay trong phiên hiện tại theo nội dung mẫu.
 - **Lưu ý:**
-  - Chỉ đọc: không sửa plan, không ghi file, không tự gọi `/goal`.
+  - Chế độ mặc định chỉ đọc: không sửa plan, không ghi file, không tự gọi `/goal`.
+  - `--run` sửa file theo plan. Không gọi `/goal` thật nên không có Stop hook giữ phiên; dừng giữa chừng thì gọi lại với `--run`.
   - Plan `planning` thì hỏi bạn đã duyệt chưa; `completed`, `blocked`, `paused` thì dừng và báo lý do.
   - Cần công cụ đang dùng có sẵn lệnh `/goal`.
 
