@@ -1,12 +1,12 @@
-# Giới thiệu các skill của plugin `nqdev` và `vhs`
+# Giới thiệu các skill của plugin `nqdev`, `vhs` và `quyit`
 
-> Cập nhật: 2026-12-24 · Plugin `nqdev` v2.17.0 (16 skill) · Plugin `vhs` v1.0.1 (2 skill)\
+> Cập nhật: 2026-12-24 · Plugin `nqdev` v2.17.0 (16 skill) · Plugin `vhs` v1.0.1 (2 skill) · Plugin `quyit` v1.1.0 (2 skill)\
 > Dành cho người dùng mới cài plugin và muốn biết **nên dùng skill nào, vào lúc nào, nhận lại thứ gì**. Cách cài: [Hướng dẫn cài đặt và sử dụng](huong-dan-cai-dat-va-su-dung.md).
 
 ## 1. Cách đọc trang này
 
-- Mục 2 giúp chọn skill theo tình huống. Mục 3 nói các skill nối nhau thế nào. Mục 4 và 5 mô tả từng skill.
-- Gọi skill bằng tên đầy đủ có tiền tố plugin: `/nqdev:<tên-skill>` hoặc `/vhs:<tên-skill>`.
+- Mục 2 giúp chọn skill theo tình huống. Mục 3 nói các skill nối nhau thế nào. Mục 4, 5 và 6 mô tả từng skill.
+- Gọi skill bằng tên đầy đủ có tiền tố plugin: `/nqdev:<tên-skill>`, `/vhs:<tên-skill>` hoặc `/quyit:<tên-skill>`.
 - Phần lớn skill còn **tự kích hoạt** khi yêu cầu của bạn khớp mô tả. Nhiều khi chỉ cần nói việc cần làm.
 - Mọi skill đều **không tự commit, push hay chạy lệnh ghi vào database**. Kết quả là văn bản, file tài liệu, hoặc code để bạn xem lại.
 - Chỗ nguồn không nói rõ, skill ghi `[cần xác nhận: ...]` thay vì tự bịa. Đó là chủ ý.
@@ -33,6 +33,8 @@
 | Ghi lại một luồng nghiệp vụ của ứng dụng có sẵn cho PM/BA/QA | [`nqdev-business-flow-extractor`](#nqdev-business-flow-extractor) |
 | Tinh chỉnh một prompt thô trước khi chạy | [`trietnm-prompt-tuner`](#trietnm-prompt-tuner) |
 | Viết hướng dẫn sử dụng phần mềm cho người dùng cuối | [`trietnm-user-doc-writer`](#trietnm-user-doc-writer) |
+| Xuất một file Markdown ra PDF A4 | [`quyit-md-to-pdf`](#quyit-md-to-pdf) |
+| Giao một plan đã duyệt cho lệnh `/goal` chạy đến hết | [`quyit-plan-to-goal`](#quyit-plan-to-goal) |
 
 Việc nhỏ một bước (đổi text, thêm log, đổi tên biến): làm trực tiếp, không cần qua skill nào.
 
@@ -304,8 +306,36 @@ Plugin `vhs` (ViHAT) cài độc lập với `nqdev`, tên skill giữ nguyên b
   - Ảnh chụp màn hình do bạn bổ sung theo chỗ gợi ý.
   - Tài liệu riêng: [README](../../vhs/skills/trietnm-user-doc-writer/README.md).
 
-## 6. Tài liệu liên quan
+## 6. Skill của plugin `quyit`
+
+Plugin `quyit` (QuyIT) cài độc lập với `nqdev`: `claude plugin install quyit@nqdev-marketplace`. Chi tiết: [quyit/README.md](../../quyit/README.md).
+
+#### `quyit-md-to-pdf`
+
+- **Dùng khi:** cần xuất một file Markdown ra PDF ("xuất PDF từ markdown", "md to pdf", "in tài liệu markdown ra PDF").
+- **Không dùng khi:** muốn sửa nội dung Markdown, viết tài liệu, hoặc chuyển sang định dạng khác (docx, html).
+- **Gọi:** `/quyit:quyit-md-to-pdf <file.md> [file.pdf]`
+- **Vào:** file `.md` (bắt buộc), đường dẫn `.pdf` đích (tuỳ chọn, mặc định cùng thư mục và cùng tên).
+- **Ra:** file PDF A4. Đề mục và câu dẫn luôn cùng trang với nội dung ngay sau; bảng, code, khung ảnh không bị cắt giữa trang.
+- **Lưu ý:**
+  - Cần Python 3 và một trình duyệt Edge, Chrome hoặc Chromium (chạy headless); không cần pandoc.
+  - Chỉ chạy khi bạn gọi rõ, vì skill ghi file PDF và chạy trình duyệt. PDF đích đã có mà không do skill tạo thì hỏi trước khi ghi đè.
+
+#### `quyit-plan-to-goal`
+
+- **Dùng khi:** muốn giao một plan đã duyệt cho lệnh `/goal` chạy đến hết ("giao plan cho goal", "chạy plan bằng /goal", "tạo lệnh goal cho plan").
+- **Không dùng khi:** viết hoặc cập nhật plan (dùng `nqdev-write-plan`), muốn duyệt từng bước (dùng `nqdev-task-flow`).
+- **Gọi:** `/quyit:quyit-plan-to-goal [plans/<file>.md]`. Không truyền tham số thì skill liệt kê plan `approved`/`in_progress` để bạn chọn.
+- **Vào:** một plan trong `plans/` do `nqdev-write-plan` tạo.
+- **Ra:** một khối lệnh `/goal` theo mẫu cố định để bạn tự dán và chạy.
+- **Lưu ý:**
+  - Chỉ đọc: không sửa plan, không ghi file, không tự gọi `/goal`.
+  - Plan `planning` thì hỏi bạn đã duyệt chưa; `completed`, `blocked`, `paused` thì dừng và báo lý do.
+  - Cần công cụ đang dùng có sẵn lệnh `/goal`.
+
+## 7. Tài liệu liên quan
 
 - [nqdev/README.md](../../nqdev/README.md): bảng skill, phiên bản, slash command, lịch sử thay đổi
 - [vhs/README.md](../../vhs/README.md): plugin `vhs`
+- [quyit/README.md](../../quyit/README.md): plugin `quyit`
 - [Hướng dẫn cài đặt và sử dụng](huong-dan-cai-dat-va-su-dung.md): cài, cập nhật, workflow dựng sẵn, slash command, biến môi trường Jira
