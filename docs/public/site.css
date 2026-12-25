@@ -1,6 +1,172 @@
-/* Chỉnh nhẹ trên theme vue của Docsify. */
+/* Re-skin theme vue của Docsify theo theme vihat-mkt-an-sms (design/skills/quyit-design-theme-vihat-mkt-an-sms). */
 
-/* code trong tiêu đề dùng màu chữ của tiêu đề, không nổi hộp cam */
+/* Chép token vào đây vì design/ không nằm trong SITE_PATHS của publish-pages.yml */
+:root {
+  --trang: #FFFFFF; --giay: #F6F9FC; --vien: #E5EDF5;
+  --chu: #061B31; --chu-phu: #50617A; --chu-nhat: #64748D;
+  --xanh: #7EB142; --xanh-hover: #6C9E35; --xanh-dam: #3C7A1A; --xanh-nen: #EEF6E6;
+  --nuoc: #1FAED3; --do: #E5484D;
+  --f-than: "Be Vietnam Pro", system-ui, sans-serif;
+  --f-ma: "Geist Mono", ui-monospace, Menlo, monospace;
+  --bo-nut: 6px; --bo-the: 8px;
+  --em: cubic-bezier(.2, .7, .2, 1);
+}
+
+body {
+  font-family: var(--f-than);
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--chu);
+  background: var(--trang);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: #B4E36A; color: #101F38; }
+
+:focus-visible { outline: 2px solid var(--nuoc); outline-offset: 2px; }
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  background: var(--giay);
+  border-right: 1px solid var(--vien);
+  color: var(--chu-phu);
+}
+
+.sidebar > h1 { margin: 24px auto 16px; }
+
+.sidebar > h1 a,
+.app-name-link {
+  color: var(--chu);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.sidebar ul li a {
+  color: var(--chu-phu);
+  font-size: 15px;
+  border-radius: var(--bo-nut);
+  transition: color .2s, background-color .2s;
+}
+
+.sidebar ul li a:hover { color: var(--chu); text-decoration: none; }
+
+.sidebar ul li.active > a {
+  color: var(--xanh-dam);
+  font-weight: 600;
+  border-right: 2px solid var(--xanh);
+}
+
+/* nhóm trong sidebar */
+.sidebar-nav > ul > li > p {
+  margin: 1.25em 0 0.25em;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--xanh-dam);
+}
+
+.sidebar-toggle { background-color: transparent; }
+.sidebar-toggle span { background-color: var(--xanh-dam); }
+
+/* ô tìm kiếm (plugin search) */
+.sidebar .search { border-bottom: 1px solid var(--vien); padding: 8px 6px 12px; }
+
+.search .input-wrap { border-radius: var(--bo-the); }
+
+.search input[type="search"] {
+  height: 40px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--chu);
+  background: var(--trang);
+  border: 1px solid var(--vien);
+  border-radius: var(--bo-the);
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.search input[type="search"]:hover { border-color: #C9D3C6; }
+
+.search input[type="search"]:focus {
+  outline: none;
+  border-color: var(--xanh-dam);
+  box-shadow: 0 0 0 3px var(--xanh-nen);
+}
+
+.search .clear-button { right: 8px; }
+.search .matching-post { border-bottom-color: var(--vien); }
+.search .matching-post h2 { color: var(--chu); }
+.search .matching-post p { color: var(--chu-phu); }
+.search p.empty { color: var(--chu-nhat); }
+.search a:hover h2 { color: var(--xanh-dam); }
+
+/* ---------- Nội dung ---------- */
+.progress { background-color: var(--xanh); }
+
+.github-corner svg { fill: var(--xanh); color: var(--trang); }
+
+.markdown-section { max-width: 860px; color: var(--chu); }
+
+.markdown-section h1,
+.markdown-section h2,
+.markdown-section h3,
+.markdown-section h4,
+.markdown-section h5,
+.markdown-section h6 {
+  color: var(--chu);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+.markdown-section h1 { font-size: clamp(32px, 3.33vw, 48px); margin-bottom: 0.6em; }
+.markdown-section h2 {
+  font-size: clamp(26px, 2.25vw, 32px);
+  margin: 1.8em 0 0.6em;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--vien);
+}
+.markdown-section h3 { font-size: clamp(22px, 1.8vw, 26px); margin: 1.5em 0 0.5em; }
+.markdown-section h4 { font-size: 20px; font-weight: 500; }
+.markdown-section h5,
+.markdown-section h6 { font-size: 16px; font-weight: 500; }
+
+/* link neo của tiêu đề giữ màu chữ */
+.markdown-section h1 a, .markdown-section h2 a, .markdown-section h3 a,
+.markdown-section h4 a, .markdown-section h5 a, .markdown-section h6 a,
+.markdown-section .anchor span { color: inherit; }
+
+.markdown-section p,
+.markdown-section ul,
+.markdown-section ol { line-height: 1.6; color: var(--chu); }
+
+.markdown-section strong { color: var(--chu); font-weight: 600; }
+
+.markdown-section a {
+  color: var(--xanh-dam);
+  font-weight: 500;
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+
+.markdown-section a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+
+.markdown-section hr { border-bottom: 1px solid var(--vien); }
+
+/* code trong dòng */
+.markdown-section code,
+.markdown-section pre,
+.markdown-section output::after { font-family: var(--f-ma); }
+
+.markdown-section code {
+  color: var(--xanh-dam);
+  background: var(--xanh-nen);
+  border-radius: 4px;
+  padding: 2px 6px;
+  margin: 0 1px;
+  font-size: 0.85em;
+}
+
+/* code trong tiêu đề dùng màu chữ của tiêu đề, không nổi hộp */
 .markdown-section h1 code,
 .markdown-section h2 code,
 .markdown-section h3 code,
@@ -11,39 +177,98 @@
   margin: 0;
 }
 
+/* khối code */
+.markdown-section pre {
+  background: var(--giay);
+  border: 1px solid var(--vien);
+  border-radius: var(--bo-the);
+  padding: 0 16px;
+}
+
+.markdown-section pre > code {
+  color: var(--chu);
+  background: none;
+  padding: 1.1em 0;
+  font-size: 0.85rem;
+}
+
 /* nút copy thay cho nhãn ngôn ngữ ở góc khối code */
 .markdown-section pre::after { content: none; }
 
 .copy-code {
   position: absolute;
-  top: 0.4em;
-  right: 0.4em;
-  padding: 0.25em 0.7em;
+  top: 0.5em;
+  right: 0.5em;
+  height: 28px;
+  padding: 0 12px;
   font: inherit;
-  font-size: 0.75rem;
-  color: #34495e;
-  background: #fff;
-  border: 1px solid #d0d7de;
-  border-radius: 4px;
+  font-family: var(--f-than);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--xanh-dam);
+  background: var(--trang);
+  border: 1px solid var(--vien);
+  border-radius: var(--bo-nut);
   cursor: pointer;
+  transition: border-color .2s, background-color .2s;
 }
 
 .copy-code:hover,
-.copy-code:focus-visible { border-color: #42b983; }
+.copy-code:focus-visible { border-color: var(--xanh); background: var(--xanh-nen); }
 
-/* nhóm trong sidebar */
-.sidebar-nav > ul > li > p {
-  margin: 1em 0 0.25em;
-  font-weight: 600;
-  color: #34495e;
+/* trích dẫn */
+.markdown-section blockquote {
+  margin: 1.5em 0;
+  padding: 12px 20px;
+  color: var(--chu-phu);
+  background: var(--giay);
+  border-left: 4px solid var(--xanh);
+  border-radius: 0 var(--bo-the) var(--bo-the) 0;
 }
+
+.markdown-section blockquote p { margin: 0.4em 0; color: inherit; }
+
+/* bảng */
+.markdown-section table {
+  display: table;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--vien);
+  border-radius: var(--bo-the);
+  overflow: hidden;
+}
+
+.markdown-section th,
+.markdown-section td { border: 0; border-bottom: 1px solid var(--vien); padding: 10px 14px; }
+
+.markdown-section th { background: var(--giay); color: var(--chu); font-weight: 600; text-align: left; }
+.markdown-section tr:last-child td { border-bottom: 0; }
+.markdown-section tr:nth-child(2n) { background: var(--trang); }
+.markdown-section tbody tr:hover { background: var(--giay); }
+
+/* hộp tip/warn của Docsify */
+.markdown-section p.tip {
+  background: var(--giay);
+  border-left: 4px solid var(--do);
+  border-radius: 0 var(--bo-the) var(--bo-the) 0;
+}
+.markdown-section p.tip::before { background-color: var(--do); }
+.markdown-section p.warn { background: var(--xanh-nen); border-radius: var(--bo-the); }
 
 @media screen and (max-width: 768px) {
   /* góc GitHub che tiêu đề; sidebar đã có link GitHub */
   .github-corner { display: none; }
   .markdown-section { padding: 24px 16px 48px; }
-  .markdown-section h1 { font-size: 1.6rem; }
-  .markdown-section table { font-size: 0.85rem; }
+  .markdown-section h1 { font-size: 1.75rem; }
+  .markdown-section h2 { font-size: 1.4rem; }
+  /* bảng rộng cuộn ngang thay vì tràn trang */
+  .markdown-section table { display: block; overflow-x: auto; font-size: 0.85rem; }
   .markdown-section th,
   .markdown-section td { padding: 6px 8px; }
+  .sidebar-toggle { background-color: rgba(255, 255, 255, .92); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
 }
