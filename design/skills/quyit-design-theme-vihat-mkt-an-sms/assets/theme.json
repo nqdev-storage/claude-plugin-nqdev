@@ -1,0 +1,42 @@
+{
+  "theme": "vihat-mkt-an-sms",
+  "docs": "skill quyit-design-theme-vihat-mkt-an-sms (references/tokens.md)",
+  "kind": "base",
+  "saved": "YYYY-MM-DD",
+  "tokens": {
+    "muc": "#101F38",
+    "muc-2": "#17294A",
+    "vien-toi": "#27395C",
+    "chu-toi": "#EAF0F8",
+    "chu-toi-phu": "#9FB0C8",
+    "trang": "#FFFFFF",
+    "trang-ngan": "#FFF",
+    "giay": "#F6F9FC",
+    "vien": "#E5EDF5",
+    "chu": "#061B31",
+    "chu-phu": "#50617A",
+    "chu-nhat": "#64748D",
+    "vien-hover": "#C9D3C6",
+    "xanh": "#7EB142",
+    "xanh-hover": "#6C9E35",
+    "xanh-dam": "#3C7A1A",
+    "xanh-sang": "#B4E36A",
+    "xanh-nen": "#EEF6E6",
+    "nuoc": "#1FAED3",
+    "do": "#E5484D"
+  },
+  "radii": [
+    4,
+    6,
+    8,
+    10,
+    12,
+    16,
+    999
+  ],
+  "weights": [
+    400,
+    500,
+    600
+  ]
+}

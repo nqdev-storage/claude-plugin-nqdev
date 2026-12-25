@@ -1,13 +1,13 @@
 {
   "name": "nqdev-marketplace",
-  "description": "Marketplace chứa plugin nqdev, vhs và quyit",
+  "description": "Marketplace chứa plugin nqdev, vhs, quyit và design",
   "owner": {
     "name": "Nguyễn Quý",
     "url": "https://blogs.nhquydev.net/"
   },
   "metadata": {
-    "description": "Marketplace chứa plugin nqdev, vhs và quyit",
-    "version": "3.11.0"
+    "description": "Marketplace chứa plugin nqdev, vhs, quyit và design",
+    "version": "3.12.0"
   },
   "plugins": [
     {
@@ -24,6 +24,11 @@
       "name": "quyit",
       "source": "./quyit",
       "description": "Bộ skill của QuyIT: chuyển file Markdown thành PDF A4 gọn, không ngắt trang vô lý, bằng Python stdlib và Edge/Chrome headless; kiểm tra plan trong plans/ rồi in lệnh /goal để chạy plan, hoặc chạy plan ngay trong phiên với --run."
+    },
+    {
+      "name": "design",
+      "source": "./design",
+      "description": "Bộ theme thiết kế của QuyIT cho /nqdev:nqdev-design-to-artifact: design token, quy chuẩn component và mẫu .theme.json để dựng prototype đúng phong cách colorlib-adminator (admin dashboard sáng/tối) và vihat-mkt-an-sms (site marketing)."
     }
   ]
 }

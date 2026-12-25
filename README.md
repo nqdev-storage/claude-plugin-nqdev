@@ -8,7 +8,8 @@ Marketplace Claude Code của nqdev (QuyIT Platform). Mỗi plugin nằm trong m
 |---|---|---|---|
 | `nqdev` | 2.18.1 | Bộ 16 skill và 7 slash command theo flow coding, kèm 4 workflow dựng sẵn (tính năng mới, sửa bug, khởi tạo dự án, release): viết BRD, ước lượng, thiết kế UI, khởi tạo rule cho AI, viết plan, code và sửa bug, sinh test case, viết unit test, review, nghiệm thu code theo BRD, soạn MR và release note; đồng bộ plan, git, Jira, Google Sheet. | [nqdev/README.md](nqdev/README.md) |
 | `vhs` | 1.0.2 | Bộ 2 skill của ViHAT: tinh chỉnh prompt thô theo lĩnh vực, viết tài liệu hướng dẫn sử dụng từ source code. | [vhs/README.md](vhs/README.md) |
-| `quyit` | 1.2.0 | Plugin của QuyIT, hiện có 2 skill (`quyit-md-to-pdf`, `quyit-plan-to-goal`), 0 command, 0 agent. | [quyit/README.md](quyit/README.md) |
+| `quyit` | 1.2.1 | Plugin của QuyIT, hiện có 2 skill (`quyit-md-to-pdf`, `quyit-plan-to-goal`), 0 command, 0 agent. | [quyit/README.md](quyit/README.md) |
+| `design` | 1.0.0 | Plugin theme thiết kế của QuyIT cho `/nqdev:nqdev-design-to-artifact`, hiện có 2 skill (`quyit-design-theme-colorlib-adminator`, `quyit-design-theme-vihat-mkt-an-sms`), 0 command, 0 agent. | [design/README.md](design/README.md) |
 
 ## Cài đặt
 
@@ -20,11 +21,12 @@ claude plugin marketplace add https://github.com/nqdev-storage/claude-plugin-nqd
 claude plugin install nqdev@nqdev-marketplace
 claude plugin install vhs@nqdev-marketplace   # tuỳ chọn
 claude plugin install quyit@nqdev-marketplace # tuỳ chọn
+claude plugin install design@nqdev-marketplace # tuỳ chọn
 ```
 
 Trong phiên Claude Code có thể dùng `/plugin marketplace add ...` và `/plugin install ...`. Cú pháp cài luôn là `<plugin>@nqdev-marketplace`.
 
-Repo `nqdev-storage/claude-plugin-nqdev` là bản phát hành: CI cập nhật branch `dist` của nó từ repo phát triển mỗi khi có tag phát hành `vX.Y.Z`, chỉ chứa `.claude-plugin/`, `nqdev/`, `vhs/`, `quyit/`, `README.md`, `LICENSE`. Đã thêm marketplace theo lệnh cũ (ví dụ có `#main`)? Chạy `claude plugin marketplace remove nqdev-marketplace` rồi add lại bằng lệnh trên.
+Repo `nqdev-storage/claude-plugin-nqdev` là bản phát hành: CI cập nhật branch `dist` của nó từ repo phát triển mỗi khi có tag phát hành `vX.Y.Z`, chỉ chứa `.claude-plugin/`, `nqdev/`, `vhs/`, `quyit/`, `design/`, `README.md`, `LICENSE`. Đã thêm marketplace theo lệnh cũ (ví dụ có `#main`)? Chạy `claude plugin marketplace remove nqdev-marketplace` rồi add lại bằng lệnh trên.
 
 Chi tiết (scope, repo private, cập nhật, xử lý sự cố, dùng skill trên Codex CLI và Gemini CLI): [Hướng dẫn cài đặt và sử dụng](docs/public/huong-dan-cai-dat-va-su-dung.md).
 

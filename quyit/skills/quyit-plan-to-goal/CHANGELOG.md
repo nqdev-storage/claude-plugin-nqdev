@@ -2,6 +2,11 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/), phiên bản theo Semantic Versioning.
 
+## [1.1.1] — 2026-12-25
+
+### Changed
+- `argument-hint` dùng placeholder viết HOA (`[--run] [plans/FILE.md]`); định dạng lại description và danh sách bước, không đổi hành vi.
+
 ## [1.1.0] — 2026-12-24
 
 ### Added

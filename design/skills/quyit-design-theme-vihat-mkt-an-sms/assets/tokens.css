@@ -1,0 +1,24 @@
+/* Theme: vihat-mkt-an-sms (skill quyit-design-theme-vihat-mkt-an-sms) */
+/* [nqdev] Giữ nguyên tên biến của site gốc để truy được nguồn; nghĩa từng biến ở references/tokens.md */
+:root{
+  /* Nền tối (khối tối, thẻ tối, cửa sổ mã) */
+  --muc:#101F38; --muc-2:#17294A; --vien-toi:#27395C; --chu-toi:#EAF0F8; --chu-toi-phu:#9FB0C8;
+  /* Nền sáng + chữ */
+  --trang:#FFFFFF; --giay:#F6F9FC; --vien:#E5EDF5; --chu:#061B31; --chu-phu:#50617A; --chu-nhat:#64748D; --vien-hover:#C9D3C6;
+  /* Màu thương hiệu (xanh lá) */
+  --xanh:#7EB142; --xanh-hover:#6C9E35; --xanh-dam:#3C7A1A; --xanh-sang:#B4E36A; --xanh-nen:#EEF6E6;
+  /* Màu phụ: nhấn + focus, lỗi */
+  --nuoc:#1FAED3; --do:#E5484D;
+  /* Chữ */
+  --f-td:"Be Vietnam Pro", system-ui, sans-serif;
+  --f-than:"Be Vietnam Pro", system-ui, sans-serif;
+  --f-ma-that:"Geist Mono", ui-monospace, Menlo, monospace;
+  --h1:clamp(32px,3.33vw,48px); --h2:clamp(26px,2.25vw,32px); --h-lon:clamp(36px,3.9vw,56px); --h3:clamp(22px,1.8vw,26px); --h4:22px;
+  /* Bố cục */
+  --rong:1232px; --le:33px; --cach-khoi:clamp(64px,7.5vw,112px); --cao-dau:72px;
+  /* Bo góc + bóng */
+  --bo-nut:6px; --bo-the:8px; --bo-tam:16px;
+  --bong:0 8px 24px -8px rgba(6,27,49,.16);
+  /* Chuyển động */
+  --em:cubic-bezier(.2,.7,.2,1);
+}

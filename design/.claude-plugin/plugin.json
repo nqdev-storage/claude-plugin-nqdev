@@ -1,0 +1,14 @@
+{
+  "name": "design",
+  "displayName": "QuyIT Design",
+  "version": "1.0.0",
+  "description": "Bộ theme thiết kế của QuyIT cho /nqdev:nqdev-design-to-artifact: design token, quy chuẩn component và mẫu .theme.json để dựng prototype đúng phong cách colorlib-adminator (admin dashboard sáng/tối) và vihat-mkt-an-sms (site marketing).",
+  "author": {
+    "name": "Nguyễn Quý"
+  },
+  "homepage": "https://github.com/nqdev-storage/claude-plugin-nqdev",
+  "repository": "https://github.com/nqdev-storage/claude-plugin-nqdev",
+  "license": "MIT",
+  "keywords": ["design", "theme", "design-token", "prototype", "vietnamese"],
+  "icon": "./.claude-plugin/icon.png"
+}

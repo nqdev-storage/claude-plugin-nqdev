@@ -15,7 +15,7 @@ Plugin Claude Code của QuyIT, nằm trong marketplace `nqdev-marketplace`. Hi�
 - `scripts/check_pages.py` kiểm tra ngắt trang cần PyMuPDF, là tùy chọn, không tự cài.
 - Chỉ chạy tường minh (`disable-model-invocation: true`) vì ghi file PDF và chạy trình duyệt.
 
-`quyit-plan-to-goal` (1.1.0):
+`quyit-plan-to-goal` (1.1.1):
 - Tham số: đường dẫn plan (tùy chọn); bỏ trống thì liệt kê plan `approved`/`in_progress` trong `plans/` để chọn.
 - `--run`: kiểm tra plan xong thực hiện plan ngay trong phiên hiện tại theo nội dung mẫu. Không gọi `/goal` thật nên không có Stop hook giữ phiên; dừng giữa chừng thì gọi lại với `--run`.
 - Công cụ: chế độ mặc định chỉ đọc; `--run` sửa file theo plan. Mẫu lệnh nằm ở `templates/goal-prompt.md`.
@@ -50,6 +50,7 @@ Sau mỗi lần sửa chạy `/reload-plugins`.
 
 | Ngày | Thay đổi |
 |---|---|
+| 2026-12-25 | Plugin v1.2.1 (marketplace 3.12.0): `quyit-plan-to-goal` 1.1.1, `argument-hint` dùng placeholder viết HOA, định dạng lại SKILL.md. Hiện có 2 skill, 0 command, 0 agent. |
 | 2026-12-24 | Plugin v1.2.0 (marketplace 3.11.0): `quyit-plan-to-goal` 1.1.0 thêm `--run` (kiểm tra plan rồi làm theo mẫu ngay trong phiên, không in lệnh; skill chỉ chạy khi gọi rõ); `quyit-md-to-pdf` 1.0.2, `argument-hint` dùng placeholder viết HOA. Hiện có 2 skill, 0 command, 0 agent. |
 | 2026-12-24 | Plugin v1.1.0 (marketplace 3.9.0): thêm skill `quyit-plan-to-goal` 1.0.0, kiểm tra plan trong `plans/` rồi in lệnh `/goal` theo mẫu cố định để người dùng tự dán; chỉ đọc. Hiện có 2 skill, 0 command, 0 agent. |
 | 2026-12-23 | Plugin v1.0.1 (marketplace 3.8.1): `quyit-md-to-pdf` 1.0.1, viết lại `description` (câu kích hoạt lên đầu, liệt kê tham số). |
