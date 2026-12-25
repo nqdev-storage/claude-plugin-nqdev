@@ -66,6 +66,8 @@ body {
 }
 
 .sidebar-toggle { background-color: transparent; }
+/* chừa chỗ để nút toggle (cố định góc dưới) không đè mục cuối của sidebar */
+.sidebar .sidebar-nav { padding-bottom: 72px; }
 .sidebar-toggle span { background-color: var(--xanh-dam); }
 
 /* ô tìm kiếm (plugin search) */
@@ -219,8 +221,9 @@ body {
 .markdown-section pre .token.number,
 .markdown-section pre .token.boolean,
 .markdown-section pre .token.constant,
-.markdown-section pre .token.symbol,
-.markdown-section pre .token.variable { color: var(--chu-toi); background: none; }
+.markdown-section pre .token.symbol { color: var(--chu-toi); background: none; }
+
+.markdown-section pre .token.variable { color: var(--nuoc); background: none; }
 
 .markdown-section pre .token.keyword,
 .markdown-section pre .token.tag,
