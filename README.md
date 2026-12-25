@@ -9,7 +9,7 @@ Marketplace Claude Code của nqdev (QuyIT Platform). Mỗi plugin nằm trong m
 | `nqdev` | 2.18.1 | Bộ 16 skill và 7 slash command theo flow coding, kèm 4 workflow dựng sẵn (tính năng mới, sửa bug, khởi tạo dự án, release): viết BRD, ước lượng, thiết kế UI, khởi tạo rule cho AI, viết plan, code và sửa bug, sinh test case, viết unit test, review, nghiệm thu code theo BRD, soạn MR và release note; đồng bộ plan, git, Jira, Google Sheet. | [nqdev/README.md](nqdev/README.md) |
 | `vhs` | 1.0.2 | Bộ 2 skill của ViHAT: tinh chỉnh prompt thô theo lĩnh vực, viết tài liệu hướng dẫn sử dụng từ source code. | [vhs/README.md](vhs/README.md) |
 | `quyit` | 1.2.1 | Plugin của QuyIT, hiện có 2 skill (`quyit-md-to-pdf`, `quyit-plan-to-goal`), 0 command, 0 agent. | [quyit/README.md](quyit/README.md) |
-| `design` | 1.0.0 | Plugin theme thiết kế của QuyIT cho `/nqdev:nqdev-design-to-artifact`, hiện có 2 skill (`quyit-design-theme-colorlib-adminator`, `quyit-design-theme-vihat-mkt-an-sms`), 0 command, 0 agent. | [design/README.md](design/README.md) |
+| `design` | 1.1.0 | Plugin theme thiết kế của QuyIT cho `/nqdev:nqdev-design-to-artifact`, hiện có 2 skill (`nqdev-theme-colorlib-adminator`, `nqdev-theme-vihat-mkt-an-sms`), 0 command, 0 agent. | [design/README.md](design/README.md) |
 
 ## Cài đặt
 

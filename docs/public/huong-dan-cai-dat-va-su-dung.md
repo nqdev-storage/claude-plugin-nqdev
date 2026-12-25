@@ -270,8 +270,8 @@ claude plugin install design@nqdev-marketplace
 
 | Skill | Gọi | Dùng khi |
 |---|---|---|
-| `quyit-design-theme-colorlib-adminator` | `/nqdev:nqdev-design-to-artifact --themes=colorlib-adminator` | Dựng prototype theo phong cách admin dashboard colorlib-adminator (sáng/tối) |
-| `quyit-design-theme-vihat-mkt-an-sms` | `/nqdev:nqdev-design-to-artifact --themes=vihat-mkt-an-sms` | Dựng prototype theo phong cách site marketing vihat-mkt-an-sms |
+| `nqdev-theme-colorlib-adminator` | `/nqdev:nqdev-design-to-artifact --themes=colorlib-adminator` | Dựng prototype theo phong cách admin dashboard colorlib-adminator (sáng/tối) |
+| `nqdev-theme-vihat-mkt-an-sms` | `/nqdev:nqdev-design-to-artifact --themes=vihat-mkt-an-sms` | Dựng prototype theo phong cách site marketing vihat-mkt-an-sms |
 
 Chi tiết: [design/README.md](../../design/README.md). Cập nhật và gỡ giống mục 5, thay `nqdev` bằng `design`.
 

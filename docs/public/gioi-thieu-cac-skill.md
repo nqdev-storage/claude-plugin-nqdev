@@ -1,6 +1,6 @@
 # Giới thiệu các skill của plugin `nqdev`, `vhs`, `quyit` và `design`
 
-> Cập nhật: 2026-12-25 · Plugin `nqdev` v2.18.1 (16 skill) · Plugin `vhs` v1.0.2 (2 skill) · Plugin `quyit` v1.2.1 (2 skill) · Plugin `design` v1.0.0 (2 skill)\
+> Cập nhật: 2026-12-25 · Plugin `nqdev` v2.18.1 (16 skill) · Plugin `vhs` v1.0.2 (2 skill) · Plugin `quyit` v1.2.1 (2 skill) · Plugin `design` v1.1.0 (2 skill)\
 > Dành cho người dùng mới cài plugin và muốn biết **nên dùng skill nào, vào lúc nào, nhận lại thứ gì**. Cách cài: [Hướng dẫn cài đặt và sử dụng](huong-dan-cai-dat-va-su-dung.md).
 
 ## 1. Cách đọc trang này
@@ -36,8 +36,8 @@
 | Viết hướng dẫn sử dụng phần mềm cho người dùng cuối | [`trietnm-user-doc-writer`](#trietnm-user-doc-writer) |
 | Xuất một file Markdown ra PDF A4 | [`quyit-md-to-pdf`](#quyit-md-to-pdf) |
 | Giao một plan đã duyệt cho lệnh `/goal` chạy đến hết | [`quyit-plan-to-goal`](#quyit-plan-to-goal) |
-| Dựng prototype theo phong cách admin dashboard colorlib-adminator | [`quyit-design-theme-colorlib-adminator`](#quyit-design-theme-colorlib-adminator) |
-| Dựng prototype theo phong cách site marketing vihat-mkt-an-sms | [`quyit-design-theme-vihat-mkt-an-sms`](#quyit-design-theme-vihat-mkt-an-sms) |
+| Dựng prototype theo phong cách admin dashboard colorlib-adminator | [`nqdev-theme-colorlib-adminator`](#nqdev-theme-colorlib-adminator) |
+| Dựng prototype theo phong cách site marketing vihat-mkt-an-sms | [`nqdev-theme-vihat-mkt-an-sms`](#nqdev-theme-vihat-mkt-an-sms) |
 
 Việc nhỏ một bước (đổi text, thêm log, đổi tên biến): làm trực tiếp, không cần qua skill nào.
 
@@ -341,16 +341,16 @@ Plugin `quyit` (QuyIT) cài độc lập với `nqdev`: `claude plugin install q
 
 Plugin `design` (QuyIT) chứa các theme cho `/nqdev:nqdev-design-to-artifact`, cài độc lập: `claude plugin install design@nqdev-marketplace`. Cần cài thêm plugin `nqdev` để dựng prototype. Chi tiết: [design/README.md](../../design/README.md).
 
-#### `quyit-design-theme-colorlib-adminator`
+#### `nqdev-theme-colorlib-adminator`
 
 - **Dùng khi:** dựng prototype theo phong cách admin dashboard `colorlib-adminator` ("dùng theme colorlib-adminator", "design theo phong cách adminator").
-- **Gọi:** `/nqdev:nqdev-design-to-artifact --themes=colorlib-adminator`, hoặc gọi thẳng `/design:quyit-design-theme-colorlib-adminator` để lưu theme cho bộ prototype.
+- **Gọi:** `/nqdev:nqdev-design-to-artifact --themes=colorlib-adminator`, hoặc gọi thẳng `/design:nqdev-theme-colorlib-adminator` để lưu theme cho bộ prototype.
 - **Ra:** design token cho chế độ sáng và tối (xanh dương #2563eb, nền slate, font Inter + Inter Tight + JetBrains Mono), quy chuẩn component (sidebar, topbar, KPI card, bảng, form, alert, modal) và mẫu `.theme.json`.
 
-#### `quyit-design-theme-vihat-mkt-an-sms`
+#### `nqdev-theme-vihat-mkt-an-sms`
 
 - **Dùng khi:** dựng prototype theo phong cách site marketing `vihat-mkt-an-sms` ("dùng theme vihat-mkt-an-sms", "design theo phong cách vihat-mkt-an-sms").
-- **Gọi:** `/nqdev:nqdev-design-to-artifact --themes=vihat-mkt-an-sms`, hoặc gọi thẳng `/design:quyit-design-theme-vihat-mkt-an-sms`.
+- **Gọi:** `/nqdev:nqdev-design-to-artifact --themes=vihat-mkt-an-sms`, hoặc gọi thẳng `/design:nqdev-theme-vihat-mkt-an-sms`.
 - **Ra:** design token (xanh lá + navy, font Be Vietnam Pro, bo góc, khoảng cách, chuyển động), quy chuẩn component và mẫu `.theme.json` trích từ site gốc.
 
 Lưu ý chung: gọi thẳng skill theme chỉ ghi `docs/prototype/.theme.json` khi dự án đã có `docs/prototype/`, và không ghi đè theme khác đang lưu.
