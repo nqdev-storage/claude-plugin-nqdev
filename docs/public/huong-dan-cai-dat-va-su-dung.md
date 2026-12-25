@@ -1,6 +1,6 @@
 # Hướng dẫn cài đặt và sử dụng plugin `nqdev` từ Git repo
 
-> Cập nhật: 2026-12-24 · Plugin `nqdev` v2.18.1\
+> Cập nhật: 2026-12-25 · Plugin `nqdev` v2.18.1\
 > Repo: <https://github.com/nqdev-storage/claude-plugin-nqdev>\
 > Áp dụng cho **Claude Code** (CLI và extension IDE). Skill cũng dùng được trên Codex CLI và Gemini CLI, xem mục 9. Plugin này chưa hỗ trợ riêng cho Claude Desktop.
 
@@ -49,7 +49,7 @@ Hoặc gõ trực tiếp trong phiên Claude Code:
 
 Sau khi cài, chạy `/reload-plugins` để áp dụng ngay trong phiên đang mở (hoặc khởi động lại Claude Code).
 
-> **Branch `dist` (nhánh mặc định của repo này) chứa gì?** Chỉ các file cần cài: `.claude-plugin/`, `nqdev/`, `vhs/`, `README.md`, `LICENSE` (không có `plans/`, `docs/`, `.claude/`, `CLAUDE.md`).
+> **Branch `dist` (nhánh mặc định của repo này) chứa gì?** Chỉ các file cần cài: `.claude-plugin/`, `nqdev/`, `vhs/`, `quyit/`, `design/`, `README.md`, `LICENSE` (không có `plans/`, `docs/`, `.claude/`, `CLAUDE.md`).
 >
 > CI (`publish-dist.yml`) cập nhật nó từ repo phát triển mỗi khi có tag phát hành `vX.Y.Z`. Cùng tag đó có ở repo này, nên dùng được với `#vX.Y.Z`.
 >
@@ -259,6 +259,21 @@ claude plugin install vhs@nqdev-marketplace
 | `trietnm-user-doc-writer` | `/vhs:trietnm-user-doc-writer help \| plan \| full \| module <tên>` | Viết tài liệu hướng dẫn sử dụng cho người dùng cuối từ source code |
 
 Chi tiết: [vhs/README.md](../../vhs/README.md). Cập nhật và gỡ giống mục 5, thay `nqdev` bằng `vhs`.
+
+### 4.7. Plugin `design` (cài thêm, tuỳ chọn)
+
+Plugin `design` (QuyIT) chứa 2 theme cho `/nqdev:nqdev-design-to-artifact`, cài độc lập (cần `nqdev` để dựng prototype):
+
+```bash
+claude plugin install design@nqdev-marketplace
+```
+
+| Skill | Gọi | Dùng khi |
+|---|---|---|
+| `quyit-design-theme-colorlib-adminator` | `/nqdev:nqdev-design-to-artifact --themes=colorlib-adminator` | Dựng prototype theo phong cách admin dashboard colorlib-adminator (sáng/tối) |
+| `quyit-design-theme-vihat-mkt-an-sms` | `/nqdev:nqdev-design-to-artifact --themes=vihat-mkt-an-sms` | Dựng prototype theo phong cách site marketing vihat-mkt-an-sms |
+
+Chi tiết: [design/README.md](../../design/README.md). Cập nhật và gỡ giống mục 5, thay `nqdev` bằng `design`.
 
 ## 5. Cập nhật, tắt, gỡ
 

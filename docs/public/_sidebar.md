@@ -8,4 +8,5 @@
 
   - [Plugin nqdev](/nqdev/README.md)
   - [Plugin vhs](/vhs/README.md)
+  - [Plugin design](/design/README.md)
   - [GitHub](https://github.com/nqdev-storage/claude-plugin-nqdev)
