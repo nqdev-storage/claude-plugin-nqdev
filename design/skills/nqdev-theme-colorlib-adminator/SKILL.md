@@ -1,21 +1,21 @@
 ---
-name: quyit-design-theme-colorlib-adminator
+name: nqdev-theme-colorlib-adminator
 description: Theme `colorlib-adminator` cho /nqdev:nqdev-design-to-artifact. Cung cấp design token cho cả chế độ sáng và tối (xanh dương #2563eb, nền slate, font Inter + Inter Tight + JetBrains Mono, card bo 14px, 3 mức mật độ, 8 màu nhấn), quy chuẩn component admin dashboard (sidebar, topbar, KPI card, bảng, form, alert, modal) và mẫu .theme.json trích từ template admin gốc, để dựng prototype đúng phong cách đó. Dùng khi chạy `/nqdev:nqdev-design-to-artifact` với `--themes=colorlib-adminator`, hoặc khi người dùng nói "dùng theme colorlib-adminator", "design theo phong cách adminator", "áp theme colorlib-adminator cho prototype".
 license: Proprietary
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: 1.0.0
+version: 1.1.0
 author: QuyIT Platform
 created_date: 2026-12-24
-updated_date: 2026-12-24
+updated_date: 2026-12-25
 allowed-tools: Read Grep Glob Write
 disable-model-invocation: false
 user-invocable: true
 model: inherit
 metadata:
   author: QuyIT Platform
-  version: "1.0.0"
+  version: "1.1.0"
   created_date: "2026-12-24"
-  updated_date: "2026-12-24"
+  updated_date: "2026-12-25"
   audience: developers
 ---
 
@@ -30,7 +30,7 @@ Phần mở rộng theme cho `/nqdev:nqdev-design-to-artifact`. Skill tự chứ
 
 ## Gọi trực tiếp (không truyền tham số)
 
-Khi người dùng gọi thẳng `/quyit-design-theme-colorlib-adminator`. Skill không nhận tham số, theme luôn là `colorlib-adminator`.
+Khi người dùng gọi thẳng `/nqdev-theme-colorlib-adminator`. Skill không nhận tham số, theme luôn là `colorlib-adminator`.
 
 1. Tìm thư mục prototype ở root dự án: `docs/prototype/`.
 2. **Không có** `docs/prototype/`: không tạo file nào. Tóm tắt theme (theo mục "Nét nhận diện" bên dưới) và gợi ý chạy `/nqdev:nqdev-design-to-artifact --themes=colorlib-adminator`.
@@ -52,7 +52,7 @@ Khi người dùng gọi thẳng `/quyit-design-theme-colorlib-adminator`. Skill
 ## Cách áp dụng (trong luồng `/nqdev:nqdev-design-to-artifact`)
 
 1. **Lưu theme**: chép [assets/theme.json](assets/theme.json) thành `docs/prototype/.theme.json`, thay `saved` bằng ngày hôm nay. Không thêm `"approximate": true`, vì token đo từ CSS thật.
-2. **Token**: thay khối `:root` của `_gen/frame.html` bằng toàn bộ [assets/tokens.css](assets/tokens.css), giữ cả khối `[data-theme=dark]` và `[data-density=…]`. Đặt `<html data-theme="light">`. Header file: `<!-- Theme: colorlib-adminator (skill quyit-design-theme-colorlib-adminator) -->`.
+2. **Token**: thay khối `:root` của `_gen/frame.html` bằng toàn bộ [assets/tokens.css](assets/tokens.css), giữ cả khối `[data-theme=dark]` và `[data-density=…]`. Đặt `<html data-theme="light">`. Header file: `<!-- Theme: colorlib-adminator (skill nqdev-theme-colorlib-adminator) -->`.
 3. **Sáng / tối**: mọi màu đi qua biến, không viết hex trong component. Có công tắc đổi chế độ thì chỉ đổi `data-theme` trên `<html>`. Màn System Design phải xem được ở cả hai chế độ.
 4. **Font**: nạp Google Fonts `Inter` 400/500/600/700, `Inter Tight` 500/600/700, `JetBrains Mono` 400/500 bằng `<link>`. Không có mạng thì để rơi về `system-ui`/`monospace`. Không nhúng file font.
 5. **Component**: dựng theo [references/components.md](references/components.md), đúng đệm, bo góc và các trạng thái hover/focus/active/disabled. Tên class tuỳ prototype, nhưng giá trị phải khớp.

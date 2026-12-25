@@ -1,12 +1,12 @@
 ---
-name: quyit-design-theme-vihat-mkt-an-sms
+name: nqdev-theme-vihat-mkt-an-sms
 description: Theme `vihat-mkt-an-sms` cho /nqdev:nqdev-design-to-artifact. Cung cấp design token (màu xanh lá + navy, font Be Vietnam Pro, bo góc, khoảng cách, chuyển động), quy chuẩn component và mẫu .theme.json trích từ site marketing gốc, để dựng prototype đúng phong cách đó. Dùng khi chạy `/nqdev:nqdev-design-to-artifact` với `--themes=vihat-mkt-an-sms`, hoặc khi người dùng nói "dùng theme vihat-mkt-an-sms", "design theo phong cách vihat-mkt-an-sms", "áp theme vihat-mkt-an-sms cho prototype".
 license: Proprietary
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: 1.1.0
+version: 1.2.0
 author: QuyIT Platform
 created_date: 2026-12-24
-updated_date: 2026-12-24
+updated_date: 2026-12-25
 allowed-tools: Read Grep Glob Write
 argument-hint: "[--themes=vihat-mkt-an-sms]"
 disable-model-invocation: false
@@ -14,9 +14,9 @@ user-invocable: true
 model: inherit
 metadata:
   author: QuyIT Platform
-  version: "1.1.0"
+  version: "1.2.0"
   created_date: "2026-12-24"
-  updated_date: "2026-12-24"
+  updated_date: "2026-12-25"
   audience: developers
 ---
 
@@ -31,7 +31,7 @@ Phần mở rộng theme cho `/nqdev:nqdev-design-to-artifact`. Skill này tự 
 
 ## Gọi trực tiếp (không truyền tham số)
 
-Khi người dùng gọi thẳng `/quyit-design-theme-vihat-mkt-an-sms` (skill không nhận tham số, theme luôn là `vihat-mkt-an-sms`):
+Khi người dùng gọi thẳng `/nqdev-theme-vihat-mkt-an-sms` (skill không nhận tham số, theme luôn là `vihat-mkt-an-sms`):
 
 1. Tìm thư mục prototype ở root dự án: `docs/prototype/`.
 2. **Không có** `docs/prototype/` → không tạo file nào. Tóm tắt theme (nét nhận diện bên dưới) và gợi ý chạy `/nqdev:nqdev-design-to-artifact --themes=vihat-mkt-an-sms` để dựng bộ prototype.
@@ -53,7 +53,7 @@ Khi người dùng gọi thẳng `/quyit-design-theme-vihat-mkt-an-sms` (skill k
 ## Cách áp dụng (trong luồng `/nqdev:nqdev-design-to-artifact`)
 
 1. **Lưu theme**: chép [assets/theme.json](assets/theme.json) thành `docs/prototype/.theme.json`, thay `saved` bằng ngày hôm nay. Không thêm `"approximate": true` (token đo từ CSS thật). Theme đã lưu khác tên → làm theo bảng "Resolving the theme" của `/nqdev:nqdev-design-to-artifact` (hỏi người dùng).
-2. **Token**: thay khối `:root` của `_gen/frame.html` bằng [assets/tokens.css](assets/tokens.css). Header file: `<!-- Theme: vihat-mkt-an-sms (skill quyit-design-theme-vihat-mkt-an-sms) -->`.
+2. **Token**: thay khối `:root` của `_gen/frame.html` bằng [assets/tokens.css](assets/tokens.css). Header file: `<!-- Theme: vihat-mkt-an-sms (skill nqdev-theme-vihat-mkt-an-sms) -->`.
 3. **Font**: nạp Google Fonts `Be Vietnam Pro` 400/500/600 (và `Geist Mono` 400/500 nếu có cửa sổ mã) bằng `<link>`; không có mạng thì để rơi về `system-ui`. Không nhúng file font.
 4. **Component**: dựng theo [references/components.md](references/components.md): đúng cao, đệm, bo góc, trạng thái hover/focus, biến thể nền sáng/nền tối. Tên class tuỳ prototype, giá trị phải khớp.
 5. **System Design**: đủ 8 khối theo bảng cuối [references/components.md](references/components.md); phần site gốc không có thì giữ mẫu của `/nqdev:nqdev-design-to-artifact`, tô bằng token, ghi "xấp xỉ".
