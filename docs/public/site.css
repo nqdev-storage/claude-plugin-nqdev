@@ -2,6 +2,7 @@
 
 /* Chép token vào đây vì design/ không nằm trong SITE_PATHS của publish-pages.yml */
 :root {
+  --muc-2: #17294A; --vien-toi: #27395C; --chu-toi: #EAF0F8; --chu-toi-phu: #9FB0C8; --xanh-sang: #B4E36A;
   --trang: #FFFFFF; --giay: #F6F9FC; --vien: #E5EDF5;
   --chu: #061B31; --chu-phu: #50617A; --chu-nhat: #64748D;
   --xanh: #7EB142; --xanh-hover: #6C9E35; --xanh-dam: #3C7A1A; --xanh-nen: #EEF6E6;
@@ -177,44 +178,93 @@ body {
   margin: 0;
 }
 
-/* khối code */
+/* khối code: "cửa sổ mã" nền tối của theme, thanh đầu 42px có 3 chấm */
 .markdown-section pre {
-  background: var(--giay);
-  border: 1px solid var(--vien);
+  background: var(--muc-2);
+  border: 1px solid var(--vien-toi);
   border-radius: var(--bo-the);
-  padding: 0 16px;
+  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, .5);
+  padding: 42px 16px 0;
+}
+
+.markdown-section pre::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 42px;
+  border-bottom: 1px solid var(--vien-toi);
+  background:
+    radial-gradient(circle 5px, rgba(234, 240, 248, .22) 98%, transparent) 16px 50% / 10px 10px no-repeat,
+    radial-gradient(circle 5px, rgba(234, 240, 248, .22) 98%, transparent) 32px 50% / 10px 10px no-repeat,
+    radial-gradient(circle 5px, rgba(234, 240, 248, .22) 98%, transparent) 48px 50% / 10px 10px no-repeat;
 }
 
 .markdown-section pre > code {
-  color: var(--chu);
+  color: var(--chu-toi);
   background: none;
   padding: 1.1em 0;
   font-size: 0.85rem;
 }
 
-/* nút copy thay cho nhãn ngôn ngữ ở góc khối code */
+/* màu cú pháp Prism cho nền tối, chỉ dùng màu của theme */
+.markdown-section pre .token.comment,
+.markdown-section pre .token.prolog,
+.markdown-section pre .token.doctype,
+.markdown-section pre .token.cdata { color: var(--chu-toi-phu); font-style: italic; }
+
+.markdown-section pre .token.punctuation,
+.markdown-section pre .token.operator,
+.markdown-section pre .token.entity,
+.markdown-section pre .token.url,
+.markdown-section pre .token.number,
+.markdown-section pre .token.boolean,
+.markdown-section pre .token.constant,
+.markdown-section pre .token.symbol,
+.markdown-section pre .token.variable { color: var(--chu-toi); background: none; }
+
+.markdown-section pre .token.keyword,
+.markdown-section pre .token.tag,
+.markdown-section pre .token.builtin,
+.markdown-section pre .token.atrule,
+.markdown-section pre .token.selector,
+.markdown-section pre .token.important,
+.markdown-section pre .token.function,
+.markdown-section pre .token.class-name { color: var(--nuoc); }
+
+.markdown-section pre .token.string,
+.markdown-section pre .token.char,
+.markdown-section pre .token.attr-value,
+.markdown-section pre .token.regex,
+.markdown-section pre .token.inserted { color: var(--xanh-sang); }
+
+.markdown-section pre .token.attr-name,
+.markdown-section pre .token.property { color: var(--chu-toi-phu); }
+
+.markdown-section pre .token.deleted { color: var(--do); }
+
+/* nút copy thay cho nhãn ngôn ngữ, nằm trên thanh đầu */
 .markdown-section pre::after { content: none; }
 
 .copy-code {
   position: absolute;
-  top: 0.5em;
-  right: 0.5em;
+  top: 7px;
+  right: 8px;
   height: 28px;
   padding: 0 12px;
   font: inherit;
   font-family: var(--f-than);
   font-size: 13px;
   font-weight: 500;
-  color: var(--xanh-dam);
-  background: var(--trang);
-  border: 1px solid var(--vien);
+  color: var(--chu-toi);
+  background: transparent;
+  border: 1px solid var(--vien-toi);
   border-radius: var(--bo-nut);
   cursor: pointer;
-  transition: border-color .2s, background-color .2s;
+  transition: border-color .2s, color .2s;
 }
 
 .copy-code:hover,
-.copy-code:focus-visible { border-color: var(--xanh); background: var(--xanh-nen); }
+.copy-code:focus-visible { border-color: var(--xanh-sang); color: var(--xanh-sang); }
 
 /* trích dẫn */
 .markdown-section blockquote {
