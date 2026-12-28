@@ -1,12 +1,12 @@
 {
   "name": "nqdev-init-agents",
-  "version": "1.16.0",
+  "version": "1.19.0",
   "displayName": "nqdev-init-agents",
   "description": "Automated AI Agent Guidance Infrastructure - Initialize CLAUDE.md files, agent rules, project-specific rules (.claude/rules/), runtime configuration (.rtk/), OpenCode configuration (.opencode/), and shared permissions settings (.claude/settings.share.json) with explicit CLI control and project guidance in software projects with optional hierarchical scope-specific support",
   "author": "QuyIT Platform",
   "license": "MIT",
   "created_date": "2026-08-10",
-  "updated_date": "2026-12-21",
+  "updated_date": "2026-12-28",
   "status": "Production Ready",
   "category": "Project Setup",
   "tags": [
@@ -38,6 +38,7 @@
     "agents.md routing guide",
     ".claudeignore generation",
     "draft/ and draft/docs/ scratch directories with .gitkeep and matching .gitignore block (v1.8.0)",
+    "plans/ folder with .gitkeep (committed) for /nqdev:nqdev-write-plan plans (v1.19.0)",
     ".claude/.gitignore auto-generation",
     ".rtk/.gitignore auto-generation",
     "CLI customization flags",

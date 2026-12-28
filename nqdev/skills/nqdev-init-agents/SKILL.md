@@ -1,18 +1,18 @@
 ---
 name: nqdev-init-agents
-description: 'Use when the user types /nqdev:nqdev-init-agents [flags] or asks "init agents", "tạo CLAUDE.md", "setup rule cho AI trong repo", "khởi tạo rule/agent cho dự án". Creates CLAUDE.md, .claudeignore, .claude/rules/code-rules.md and draft/, never overwriting existing files. Flags: `--sub-claude`/`--hierarchical-claude` (layered CLAUDE.md), `--no-hierarchical-claude`, `--claude-depth=N` (1-15, default 2), `--claude-dirs=a,b`, `--rtk`/`--no-rtk` (.rtk/), `--opencode` (OpenCode config, .env). Not for a codebase-summary CLAUDE.md (built-in /init) or feature work (nqdev-task-flow).'
+description: 'Use when the user types /nqdev:nqdev-init-agents [flags] or asks "init agents", "tạo CLAUDE.md", "setup rule cho AI trong repo", "khởi tạo rule/agent cho dự án". Creates CLAUDE.md, .claudeignore, .claude/rules/code-rules.md, draft/ and plans/, never overwriting existing files. Flags: `--sub-claude`/`--hierarchical-claude` (layered CLAUDE.md), `--no-hierarchical-claude`, `--claude-depth=N` (1-15, default 2), `--claude-dirs=a,b`, `--rtk`/`--no-rtk` (.rtk/), `--opencode` (OpenCode config, .env). Not for a codebase-summary CLAUDE.md (built-in /init) or feature work (nqdev-task-flow).'
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai (no shell, so print file contents in chat for the user to save)
-version: "1.18.1"
+version: "1.19.0"
 author: QuyIT Platform
 created_date: "2026-08-10"
-updated_date: "2026-12-24"
+updated_date: "2026-12-28"
 argument-hint: "[--sub-claude|--hierarchical-claude|--no-hierarchical-claude] [--claude-depth=N] [--claude-dirs=a,b] [--rtk|--no-rtk] [--opencode]"
 metadata:
   author: QuyIT Platform
-  version: "1.18.1"
+  version: "1.19.0"
   created_date: "2026-08-10"
-  updated_date: "2026-12-24"
+  updated_date: "2026-12-28"
 ---
 
 # nqdev-init-agents
@@ -41,9 +41,9 @@ Order is up to you, except items marked MANDATORY.
 3. Create `.claudeignore` (build artifacts, secrets, vendor).
 4. **MANDATORY, independent of flags:** create `.claude/rules/code-rules.md` by copying `templates/code-rules.md` of this skill (path relative to the skill's root folder (the _Base directory for this skill_ line Claude Code shows when loading the skill)), including the Testing section (default test phone numbers `0909090909`, `0765418062`; no other numbers) and the policies in "Nội dung code-rules.md" below, copied verbatim: Testing, Comment (with dev label), Database Execution Policy, Git Commit Policy, Development Workflow Policy, Task Execution Policy. Create `.claude/.gitignore` with `.env`, `*.share.json`, `dev.local.json`, `dev.local.jsonc`, `assign-tasks/`, `prompts/`; if the file already exists, only append the missing lines.
 5. Add optional parts per flags (hierarchical, `.rtk/`, `.opencode/`, settings).
-6. Create the `draft/` scratch folder (see "Draft folder"), independent of flags.
+6. Create the `draft/` scratch folder (see "Draft folder") and the `plans/` folder (see "Plans folder"), independent of flags.
 7. Add `.vscode/` to the root `.gitignore` unless a `.vscode` or `.vscode/` line is already there (create the file if absent), independent of flags. Leave other lines untouched.
-8. Summarize: files created, files skipped because they exist (including `draft/`).
+8. Summarize: files created, files skipped because they exist (including `draft/` and `plans/`).
 
 ## Hard constraints
 
@@ -53,7 +53,7 @@ Order is up to you, except items marked MANDATORY.
 
 ## Done when
 
-CLAUDE.md and code-rules.md exist, `draft/` and `draft/docs/` have `.gitkeep`, `.gitignore` is correct (including the `draft/*` block and the `.vscode/` line; with `--rtk`, `.rtk/.rtk-usage.md` is not ignored and other files in `.rtk/` are), and the final report lists files created and skipped.
+CLAUDE.md and code-rules.md exist, `draft/`, `draft/docs/` and `plans/` have `.gitkeep`, `.gitignore` is correct (including the `draft/*` block and the `.vscode/` line; with `--rtk`, `.rtk/.rtk-usage.md` is not ignored and other files in `.rtk/` are), and the final report lists files created and skipped.
 
 ## Nội dung code-rules.md (nguyên văn)
 
@@ -97,7 +97,7 @@ NOT run by Claude — cần DBA review
 
 0. Yêu cầu tính năng mới, sửa bug hoặc chuẩn bị release: nếu plugin `nqdev` đã cài, đề xuất chạy `/nqdev:nqdev-task-flow <feature|bugfix|release>` trước khi phân tích hay code; người dùng từ chối thì làm theo các mục dưới.
 1. Trong session trao đổi: chỉ phân tích yêu cầu mới và hỏi làm rõ — KHÔNG viết/sửa code.
-2. Sau khi phân tích xong: viết plan (phạm vi, file sẽ đổi, các bước) rồi dừng lại chờ duyệt. Ưu tiên dùng skill `/nqdev-write-plan` để viết plan (nếu có); không có thì tự viết theo cấu trúc trên.
+2. Sau khi phân tích xong: viết plan (phạm vi, file sẽ đổi, các bước) rồi dừng lại chờ duyệt. Ưu tiên dùng skill `/nqdev:nqdev-write-plan` để viết plan (nếu có), lưu vào `plans/` ở root repo; không có thì tự viết theo cấu trúc trên.
 3. Chỉ bắt đầu code sau khi dev duyệt plan rõ ràng. Im lặng hoặc trả lời mơ hồ = chưa duyệt.
 4. Tuyệt đối không viết code khi đang trao đổi mà chưa có sự cho phép.
 5. Plan thay đổi đáng kể trong lúc làm → dừng lại, cập nhật plan, xin duyệt lại.
@@ -135,6 +135,14 @@ draft/
   Without a `.gitignore`, create one with only this block. `!draft/docs/` and `draft/docs/*` are needed: `draft/*` also ignores the `draft/docs/` folder, and Git does not descend into ignored folders, so `!draft/docs/.gitkeep` alone has no effect.
   Verify with **untracked** probe files: `touch draft/probe.txt draft/docs/probe.txt && git check-ignore -v draft/probe.txt draft/docs/probe.txt`, both must be ignored; then delete the probes. Never verify with `git check-ignore` on `.gitkeep`: tracked files always report "not ignored", giving a misleading result.
 - Write into the root `CLAUDE.md` (in the project's documentation language, default Vietnamese): `draft/` holds unfinalized documents (not committed), `draft/docs/` holds document drafts; session scripts go in `.rtk/script/`, never in `draft/`.
+- Always created by default, no flag to toggle.
+
+## Plans folder
+
+`plans/` holds execution plans and work logs, **committed** with the code (no `.gitignore` entry).
+
+- Create an empty `plans/.gitkeep`. Skip it if it exists, never overwrite.
+- Write into the root `CLAUDE.md` (in the project's documentation language, default Vietnamese), next to the `draft/` line: `plans/` holds execution plans and work logs (committed); plan files are written with the skill `/nqdev:nqdev-write-plan` (`plans/STT-YYYY-MM-DD-slug.md`).
 - Always created by default, no flag to toggle.
 
 ## Session scripts

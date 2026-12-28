@@ -1,9 +1,9 @@
 ---
 name: code-rules
-version: 2.2.2
+version: 2.2.3
 author: QuyIT Platform
 created_date: 2026-09-21
-updated_date: 2026-11-19
+updated_date: 2026-12-28
 ---
 
 # Code Rules - Project-Specific Guidance
@@ -203,7 +203,7 @@ NOT run by Claude — cần DBA review
 
 0. Yêu cầu tính năng mới, sửa bug hoặc chuẩn bị release: nếu plugin `nqdev` đã cài, đề xuất chạy `/nqdev:nqdev-task-flow <feature|bugfix|release>` trước khi phân tích hay code; người dùng từ chối thì làm theo các mục dưới.
 1. Trong session trao đổi: chỉ phân tích yêu cầu mới và hỏi làm rõ — KHÔNG viết/sửa code.
-2. Sau khi phân tích xong: viết plan (phạm vi, file sẽ đổi, các bước) rồi dừng lại chờ duyệt. Ưu tiên dùng skill `/nqdev-write-plan` để viết plan (nếu có); không có thì tự viết theo cấu trúc trên.
+2. Sau khi phân tích xong: viết plan (phạm vi, file sẽ đổi, các bước) rồi dừng lại chờ duyệt. Ưu tiên dùng skill `/nqdev:nqdev-write-plan` để viết plan (nếu có), lưu vào `plans/` ở root repo; không có thì tự viết theo cấu trúc trên.
 3. Chỉ bắt đầu code sau khi dev duyệt plan rõ ràng. Im lặng hoặc trả lời mơ hồ = chưa duyệt.
 4. Tuyệt đối không viết code khi đang trao đổi mà chưa có sự cho phép.
 5. Plan thay đổi đáng kể trong lúc làm → dừng lại, cập nhật plan, xin duyệt lại.
@@ -266,6 +266,7 @@ NOT run by Claude — cần DBA review
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 2.2.3 | 2026-12-28 | Development Workflow Policy rule 2: `/nqdev-write-plan` renamed to `/nqdev:nqdev-write-plan`, plans saved in `plans/` |
 | 2.2.2 | 2026-11-19 | Comment label: examples use the `[<label>]` placeholder instead of a fixed label |
 | 2.2.1 | 2026-11-19 | Development Workflow Policy rule 0: renamed `/nqdev:nqdev-flow` to `/nqdev:nqdev-task-flow` |
 | 2.2.0 | 2026-11-17 | Development Workflow Policy: added rule 0 (suggest `/nqdev:nqdev-flow` for features, bugs, releases) |

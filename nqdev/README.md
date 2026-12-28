@@ -2,7 +2,7 @@
 
 Bộ **skills** và **slash commands** của nqdev (QuyIT Platform) dành cho Claude Code, đóng gói thành một plugin để cài một lần dùng mọi nơi. Các skill xếp theo các giai đoạn của flow coding, từ thu thập yêu cầu tới deploy.
 
-Phiên bản plugin: **2.18.1** (2026-12-24) · 16 skill (gồm skill điều phối `nqdev-task-flow` với 4 workflow dựng sẵn) · 7 slash command.
+Phiên bản plugin: **2.19.0** (2026-12-28) · 16 skill (gồm skill điều phối `nqdev-task-flow` với 4 workflow dựng sẵn) · 7 slash command.
 
 ## Bắt đầu nhanh: workflow dựng sẵn
 
@@ -69,7 +69,7 @@ Giai đoạn Lập kế hoạch và Test đã có skill riêng, nhưng `nqdev-ta
 | `nqdev-brd-prd-writer` | 2.4.2 | Biến ý tưởng, ghi chú họp, yêu cầu khách hàng thành BRD, mỗi module một file trong `docs/brd/`, có mã BR/AC/UC. PRD chỉ viết khi được yêu cầu rõ. Cờ `--erd` sinh thêm tài liệu kiến trúc database `docs/brd/<module>.erd.md` từ BRD đã có. | Thu thập yêu cầu |
 | `nqdev-requirement-estimator` | 7.0.1 | Ước lượng theo giờ, bước 0.5 (dạng khoảng; AI làm, QA Agent kiểm tra, DEV đọc báo cáo) từ mô tả, spec hoặc BRD/PRD; mỗi dòng có đầu việc AI, bước song song, Fix bug và Testing; chia module, phase MVP/sau MVP, rủi ro, câu hỏi cần làm rõ. Tuỳ chọn: mức thấp, đơn vị MD, ghi Google Sheet (sau khi duyệt bản nháp). | Phân tích / Estimate |
 | `nqdev-design-to-artifact` | 3.7.1 | Thiết kế màn hình UI ở local từ `docs/prototype/_gen/`, dựng trang bấm thử được, kèm màn System Design. Chỉ publish khi có `--publish`. | Thiết kế (UI/UX) |
-| `nqdev-init-agents` | 1.18.1 | Tạo `CLAUDE.md`, `.claudeignore`, `.claude/rules/code-rules.md` (quy tắc DB, Git, Workflow, Comment, Testing; có quy tắc đề xuất `nqdev-task-flow`) và thư mục `draft/` cho repo. Không ghi đè file đã có. | Setup môi trường AI |
+| `nqdev-init-agents` | 1.19.0 | Tạo `CLAUDE.md`, `.claudeignore`, `.claude/rules/code-rules.md` (quy tắc DB, Git, Workflow, Comment, Testing; có quy tắc đề xuất `nqdev-task-flow`), thư mục `draft/` và `plans/` cho repo. Không ghi đè file đã có. | Setup môi trường AI |
 | `nqdev-feature-implementer` | 1.2.2 | Code một tính năng theo plan và BRD, tuân thủ quy tắc repo, kèm test và bảng truy vết BR/AC. Không tự commit, push hay chạy lệnh DB. | Code |
 | `nqdev-bug-fixer` | 1.1.2 | Sửa bug theo trình tự: tái hiện, khoanh vùng, nguyên nhân gốc, sửa tối thiểu, test chống tái phát. | Code |
 | `nqdev-write-plan` | 1.13.1 | Viết execution plan (trước khi làm) hoặc nhật ký công việc (sau khi làm) vào `plans/<stt>-<YYYY-MM-DD>-<slug>.md`, có ước lượng, bảng Tiến độ ghi mốc bắt đầu/kết thúc từng task, cập nhật trạng thái khi làm tiếp hoặc xong. Plan lớn có file giao việc `.claude/assign-tasks/*.jsonl` để chạy theo lô. | Lập kế hoạch |
@@ -185,6 +185,7 @@ Cấu trúc của cả repo (marketplace, `docs/`, CI) xem ở [README của rep
 
 | Ngày | Thay đổi |
 |---|---|
+| 2026-12-28 | Plugin v2.19.0 (marketplace 3.14.0): `nqdev-init-agents` 1.19.0 luôn tạo thư mục `plans/` (có `.gitkeep`, được commit) và ghi vào `CLAUDE.md` gốc rằng plan viết theo `/nqdev:nqdev-write-plan`; `code-rules.md` 2.2.3 sửa Development Workflow Policy mục 2 từ `/nqdev-write-plan` thành `/nqdev:nqdev-write-plan`, plan lưu ở `plans/`. Không thêm hay bỏ skill và slash command. |
 | 2026-12-24 | Plugin v2.18.1 (marketplace 3.11.0): skill có tham số đều có `argument-hint` liệt kê đủ tham số, placeholder viết HOA thay cho `<...>` (`nqdev-init-agents` 1.18.1, `nqdev-bug-fixer` 1.1.2, `nqdev-code-review` 1.2.2, `nqdev-feature-implementer` 1.2.2, `nqdev-merge-request-writer` 1.1.2, `nqdev-review-apply` 1.0.2, `nqdev-brd-acceptance-review` 1.1.2, `nqdev-brd-prd-writer` 2.4.2, `nqdev-business-flow-extractor` 1.2.2, `nqdev-task-flow` 1.11.2, `nqdev-test-case-writer` 1.1.2, `nqdev-unit-test-generator` 1.1.2); `nqdev-release-note-writer` 1.1.3 liệt kê thêm `--from`/`--to` trong `description`. Không thêm hay bỏ skill và slash command. |
 | 2026-12-24 | Plugin v2.18.0 (marketplace 3.10.0): `nqdev-init-agents` 1.18.0, mẫu `.claude/dev.local.jsonc` có thêm khối `jira` (`project`, `epic`) để mỗi dev ghi project và epic Jira mặc định. Không thêm hay bỏ skill và slash command. |
 | 2026-12-24 | Plugin v2.17.0 (marketplace 3.9.0): `nqdev-init-agents` 1.17.0, `.claude/.gitignore` do skill tạo có thêm `prompts/` (prompt đã refine lưu ở `.claude/prompts/`, không commit); file đã có thì chỉ nối thêm dòng còn thiếu. Không thêm hay bỏ skill và slash command. |

@@ -4,6 +4,14 @@ Format: `## [version] — date`. Versions follow Semantic Versioning (MAJOR.MINO
 
 ---
 
+## [1.19.0] — 2026-12-28
+
+### Added
+- Tạo thư mục `plans/` (có `plans/.gitkeep`, được commit) không phụ thuộc flag; đã có thì bỏ qua. `CLAUDE.md` gốc ghi `plans/` chứa plan và work log, tạo theo `/nqdev:nqdev-write-plan`.
+
+### Changed
+- `code-rules.md` 2.2.3: Development Workflow Policy mục 2 đổi `/nqdev-write-plan` thành `/nqdev:nqdev-write-plan` và nêu plan lưu ở `plans/`.
+
 ## [1.18.1] — 2026-12-24
 
 ### Added
