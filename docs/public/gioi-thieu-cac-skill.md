@@ -1,6 +1,6 @@
 # Giới thiệu các skill của plugin `nqdev`, `vhs`, `quyit` và `design`
 
-> Cập nhật: 2026-12-28 · Plugin `nqdev` v2.19.0 (16 skill) · Plugin `vhs` v1.0.2 (2 skill) · Plugin `quyit` v1.2.1 (2 skill) · Plugin `design` v1.1.0 (2 skill)\
+> Cập nhật: 2026-12-28 · Plugin `nqdev` v2.20.0 (16 skill) · Plugin `vhs` v1.0.2 (2 skill) · Plugin `quyit` v1.2.1 (2 skill) · Plugin `design` v1.1.0 (2 skill)\
 > Dành cho người dùng mới cài plugin và muốn biết **nên dùng skill nào, vào lúc nào, nhận lại thứ gì**. Cách cài: [Hướng dẫn cài đặt và sử dụng](huong-dan-cai-dat-va-su-dung.md).
 
 ## 1. Cách đọc trang này
@@ -119,7 +119,7 @@ Chuỗi điển hình cho một tính năng mới: BRD → estimate → thiết 
 - **Không dùng khi:** chỉ bàn kế hoạch trong chat, viết BRD/PRD hoặc estimate.
 - **Gọi:** `/nqdev:nqdev-write-plan`, hoặc nói yêu cầu bằng lời.
 - **Vào:** mô tả công việc, sắp làm hoặc vừa làm.
-- **Ra:** file `plans/<stt>-<YYYY-MM-DD>-<slug>.md` có ước lượng giờ và bảng Tiến độ ghi mốc bắt đầu/kết thúc từng bước. Plan lớn có thêm file giao việc `.claude/assign-tasks/<tên plan>.jsonl`.
+- **Ra:** file `plans/<stt>-<YYYY-MM-DD>-<slug>.md` có ước lượng giờ (tách phần AI và phần DEV) và bảng Tiến độ ghi mốc bắt đầu/kết thúc từng bước, kèm thời gian DEV review. Plan lớn có thêm file giao việc `.claude/assign-tasks/<tên plan>.jsonl`.
 - **Lưu ý:**
   - Chỉ ghi file khi bạn đồng ý hoặc quy trình yêu cầu. Không tự commit file plan.
   - Tài liệu riêng: [README](../../nqdev/skills/nqdev-write-plan/README.md).

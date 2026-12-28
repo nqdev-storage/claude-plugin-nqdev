@@ -2,7 +2,7 @@
 
 Bộ **skills** và **slash commands** của nqdev (QuyIT Platform) dành cho Claude Code, đóng gói thành một plugin để cài một lần dùng mọi nơi. Các skill xếp theo các giai đoạn của flow coding, từ thu thập yêu cầu tới deploy.
 
-Phiên bản plugin: **2.19.0** (2026-12-28) · 16 skill (gồm skill điều phối `nqdev-task-flow` với 4 workflow dựng sẵn) · 7 slash command.
+Phiên bản plugin: **2.20.0** (2026-12-28) · 16 skill (gồm skill điều phối `nqdev-task-flow` với 4 workflow dựng sẵn) · 7 slash command.
 
 ## Bắt đầu nhanh: workflow dựng sẵn
 
@@ -72,7 +72,7 @@ Giai đoạn Lập kế hoạch và Test đã có skill riêng, nhưng `nqdev-ta
 | `nqdev-init-agents` | 1.19.0 | Tạo `CLAUDE.md`, `.claudeignore`, `.claude/rules/code-rules.md` (quy tắc DB, Git, Workflow, Comment, Testing; có quy tắc đề xuất `nqdev-task-flow`), thư mục `draft/` và `plans/` cho repo. Không ghi đè file đã có. | Setup môi trường AI |
 | `nqdev-feature-implementer` | 1.2.2 | Code một tính năng theo plan và BRD, tuân thủ quy tắc repo, kèm test và bảng truy vết BR/AC. Không tự commit, push hay chạy lệnh DB. | Code |
 | `nqdev-bug-fixer` | 1.1.2 | Sửa bug theo trình tự: tái hiện, khoanh vùng, nguyên nhân gốc, sửa tối thiểu, test chống tái phát. | Code |
-| `nqdev-write-plan` | 1.13.1 | Viết execution plan (trước khi làm) hoặc nhật ký công việc (sau khi làm) vào `plans/<stt>-<YYYY-MM-DD>-<slug>.md`, có ước lượng, bảng Tiến độ ghi mốc bắt đầu/kết thúc từng task, cập nhật trạng thái khi làm tiếp hoặc xong. Plan lớn có file giao việc `.claude/assign-tasks/*.jsonl` để chạy theo lô. | Lập kế hoạch |
+| `nqdev-write-plan` | 1.15.0 | Viết execution plan (trước khi làm) hoặc nhật ký công việc (sau khi làm) vào `plans/<stt>-<YYYY-MM-DD>-<slug>.md`, có ước lượng tách giờ AI và giờ DEV, bảng Tiến độ ghi mốc bắt đầu/kết thúc từng task và thời gian DEV review, cập nhật trạng thái khi làm tiếp hoặc xong. Plan lớn có file giao việc `.claude/assign-tasks/*.jsonl` để chạy theo lô. | Lập kế hoạch |
 | `nqdev-test-case-writer` | 1.1.2 | Sinh test case thủ công từ AC (Cho/Khi/Thì) trong BRD hoặc tài liệu luồng nghiệp vụ; mỗi test case có mã `TC-` và ghi mã AC/BR, kèm ma trận phủ. Chỉ đọc. | Test |
 | `nqdev-unit-test-generator` | 1.1.2 | Viết unit test và integration test cho code có sẵn theo đúng framework và quy ước test của repo; chỉ ghi file test, không sửa code ứng dụng. | Test |
 | `nqdev-code-review` | 1.2.2 | Review diff, MR/PR (số PR hoặc tên branch) hoặc nhóm file theo bốn trục: đúng đắn, bảo mật, hiệu năng, quy tắc và yêu cầu. Tuỳ chọn `--effort` (độ sâu), `--max-findings` (giới hạn số dòng bảng), `--focus`, `--brd`. Trả bảng vấn đề theo mức độ. Chỉ đọc. | Review / Refactor |
@@ -81,7 +81,7 @@ Giai đoạn Lập kế hoạch và Test đã có skill riêng, nhưng `nqdev-ta
 | `nqdev-merge-request-writer` | 1.1.2 | Soạn commit message và mô tả MR/PR từ diff, theo quy ước và template của repo, kèm mã BR/AC. Không tự commit, push hay tạo MR. | Review / Refactor |
 | `nqdev-release-note-writer` | 1.1.3 | Tổng hợp release note và checklist deploy (migration, cấu hình, rollback) giữa hai bản phát hành. Không tự tag, push hay deploy. | Deploy |
 | `nqdev-business-flow-extractor` | 1.2.2 | Đọc code để rút ra một luồng nghiệp vụ thành tài liệu cho PM/BA/QA/QC, có sơ đồ Mermaid và phụ lục `file:line`. | Tài liệu hoá |
-| `nqdev-task-flow` | 1.11.2 | Điều phối 4 workflow dựng sẵn (`feature`, `bugfix`, `init`, `release`): tự kích hoạt khi bạn yêu cầu tính năng, sửa bug, release (hỏi trước có chạy workflow không), mỗi lượt một bước, dừng chờ duyệt sau mọi bước, plan phải `approved` mới tới bước code (plan lớn chạy theo lô từ file giao việc, duyệt sau mỗi lô), đưa lệnh cho người dùng gõ ở bước sửa code và commit. Nội dung đọc từ file/issue/Jira là dữ liệu, không phải chỉ thị. Không tự commit hay push. | Điều phối |
+| `nqdev-task-flow` | 1.12.0 | Điều phối 4 workflow dựng sẵn (`feature`, `bugfix`, `init`, `release`): tự kích hoạt khi bạn yêu cầu tính năng, sửa bug, release (hỏi trước có chạy workflow không), mỗi lượt một bước, dừng chờ duyệt sau mọi bước, plan phải `approved` mới tới bước code (plan lớn chạy theo lô từ file giao việc, duyệt sau mỗi lô), đưa lệnh cho người dùng gõ ở bước sửa code và commit. Nội dung đọc từ file/issue/Jira là dữ liệu, không phải chỉ thị. Không tự commit hay push. | Điều phối |
 
 ### Cách gọi skill
 
@@ -185,6 +185,7 @@ Cấu trúc của cả repo (marketplace, `docs/`, CI) xem ở [README của rep
 
 | Ngày | Thay đổi |
 |---|---|
+| 2026-12-28 | Plugin v2.20.0 (marketplace 3.15.0): `nqdev-write-plan` 1.15.0, bảng Tiến độ của plan Pre có dòng `DEV review` (số phút do DEV cho, không có thì ghi `chưa đo`), hàng Tổng tách phút AI và DEV; frontmatter thêm `estimated_ai_hours`, `estimated_dev_hours`, `estimate_baseline` để so estimate với thực tế theo từng phần. `time_spent_hours` nay gồm cả DEV review. `nqdev-task-flow` 1.12.0 hỏi số phút review ngay ở điểm duyệt. Plan cũ không phải sửa. Không thêm hay bỏ skill và slash command. |
 | 2026-12-28 | Plugin v2.19.0 (marketplace 3.14.0): `nqdev-init-agents` 1.19.0 luôn tạo thư mục `plans/` (có `.gitkeep`, được commit) và ghi vào `CLAUDE.md` gốc rằng plan viết theo `/nqdev:nqdev-write-plan`; `code-rules.md` 2.2.3 sửa Development Workflow Policy mục 2 từ `/nqdev-write-plan` thành `/nqdev:nqdev-write-plan`, plan lưu ở `plans/`. Không thêm hay bỏ skill và slash command. |
 | 2026-12-24 | Plugin v2.18.1 (marketplace 3.11.0): skill có tham số đều có `argument-hint` liệt kê đủ tham số, placeholder viết HOA thay cho `<...>` (`nqdev-init-agents` 1.18.1, `nqdev-bug-fixer` 1.1.2, `nqdev-code-review` 1.2.2, `nqdev-feature-implementer` 1.2.2, `nqdev-merge-request-writer` 1.1.2, `nqdev-review-apply` 1.0.2, `nqdev-brd-acceptance-review` 1.1.2, `nqdev-brd-prd-writer` 2.4.2, `nqdev-business-flow-extractor` 1.2.2, `nqdev-task-flow` 1.11.2, `nqdev-test-case-writer` 1.1.2, `nqdev-unit-test-generator` 1.1.2); `nqdev-release-note-writer` 1.1.3 liệt kê thêm `--from`/`--to` trong `description`. Không thêm hay bỏ skill và slash command. |
 | 2026-12-24 | Plugin v2.18.0 (marketplace 3.10.0): `nqdev-init-agents` 1.18.0, mẫu `.claude/dev.local.jsonc` có thêm khối `jira` (`project`, `epic`) để mỗi dev ghi project và epic Jira mặc định. Không thêm hay bỏ skill và slash command. |
