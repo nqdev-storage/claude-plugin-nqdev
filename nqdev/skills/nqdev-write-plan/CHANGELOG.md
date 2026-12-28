@@ -2,6 +2,16 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/), phiên bản theo Semantic Versioning.
 
+## [1.16.0] — 2026-12-28
+
+### Changed
+- Ước lượng plan Pre trên 2h: nhân hệ số 0.3 vào giờ AI, giữ nguyên giờ DEV. Lý do: 91 plan đã xong có đo mốc đều không vượt ước lượng, trung vị chỉ dùng khoảng 12%.
+- Giữ hệ số 1 khi AI không tự kiểm tra được, tích hợp thiếu tài liệu, thanh toán/bảo mật hoặc yêu cầu chưa chốt.
+
+### Added
+- Việc lặp cùng khuôn (từ 3 phần): phần đầu tính đủ giờ AI, mỗi phần sau 25%.
+- Hàng Tổng ghi `hệ số AI 0.3` hoặc `hệ số AI 1 (<lý do>)`. Plan cũ không điền ngược.
+
 ## [1.15.0] — 2026-12-28
 
 ### Added

@@ -59,7 +59,7 @@ Log tuần trước có nhiều đợt thử mật khẩu hàng loạt vào `POS
 | 6 | DEV review | dev | đang làm | 2026-01-20 08:50 | 2026-01-20 09:00 | 10 | đọc và duyệt plan; DEV cho 10 phút |
 | 6 | (tiếp) | dev | đang làm | 2026-01-21 13:45 | 2026-01-21 14:00 | 15 | review bước 1–2, chốt tên key config; DEV cho 15 phút |
 | 7 | Bàn giao: commit, push, MR, tracker | claude | chưa làm | | | | |
-| **Tổng** | | | | | | **220** | = 3.75h (0.5 MD) · AI 195 phút · DEV 25 phút · Ước lượng: 6h (0.75 MD) = AI 4.5h + DEV 1.5h · không có baseline |
+| **Tổng** | | | | | | **220** | = 3.75h (0.5 MD) · AI 195 phút · DEV 25 phút · Ước lượng: 6h (0.75 MD) = AI 4.5h + DEV 1.5h · hệ số AI 1 (bảo mật) · không có baseline |
 
 ### Giao việc
 
@@ -183,7 +183,7 @@ Hai script deploy được copy từ nhau rồi sửa tay nên lệch nhau: stag
 - H1 `# Kế hoạch:`; `estimated_hours: 6` rounded to 0.5, the end-to-end total under the AI-works, DEV-reviews model; the Tổng row says "Ước lượng: 6h (0.75 MD)". `time_spent_md: 0.5` because 3.75 ÷ 8 = 0.469, closer to 0.5 than 0.375.
 - Row 0 starts at the timestamp recorded at session start (08:15) and ends when the plan was approved (09:00, same as step 1's start). Row 7 (handover) is last, not done yet.
 - Row 6 (DEV review) sits right before the handover row, 2 rounds with minutes given by the DEV. The first round overlaps step 0, which is allowed because it is the DEV's own effort. Tổng includes the 25 minutes and splits them: AI 195, DEV 25.
-- The 6h estimate is end-to-end, including analysis, DEV review and handover, split into AI 4.5h and DEV 1.5h. `estimate_baseline: []` because no row of `baselines.md` covers login rate limiting, so the Tổng row says `không có baseline`.
+- The 6h estimate is end-to-end, including analysis, DEV review and handover, split into AI 4.5h and DEV 1.5h. `estimate_baseline: []` because no row of `baselines.md` covers login rate limiting, so the Tổng row says `không có baseline`. The work touches login security, so the AI hours are not scaled: `hệ số AI 1 (bảo mật)`.
 - Section 2 separates rejected options from **decisions agreed with the user**, so a later session does not propose account locking again.
 - The Tiến độ table uses all 4 statuses; the `bỏ` step has a reason and a matching line in Nhật ký thay đổi plan, and its 30 minutes still count in Tổng.
 - **Large plan:** only 5 steps and a 6h estimate (below the 10-step, 40h thresholds), but batch 2 runs 3 steps in parallel (condition 3), so `assign_tasks: true` was decided at approval. A smaller plan, e.g. 3 sequential steps with a 2h estimate, gets `assign_tasks: false`: no Giao việc table, no `.jsonl`, work straight from the Tiến độ table.

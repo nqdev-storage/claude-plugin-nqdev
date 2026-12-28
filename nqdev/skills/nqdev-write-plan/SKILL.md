@@ -3,14 +3,14 @@ name: nqdev-write-plan
 description: "Use when the user types /nqdev:nqdev-write-plan or says \"viết execution plan\", \"lên kế hoạch rồi ghi vào plans\", \"ghi lại kế hoạch\", \"cập nhật trạng thái plan\", \"ghi nhận thời gian làm vào plan\", \"log công việc vừa làm\", \"viết nhật ký công việc\", \"lưu lại những gì vừa làm\", \"save work log\", \"record decision\", \"write execution plan\", or when another process (e.g. the Development Workflow Policy of nqdev-init-agents) requires a plan before coding. Writes an execution plan (before the work) or a work log (after the work) as plans/STT-YYYY-MM-DD-slug.md at the repo root, with a mandatory time estimate, start/end timestamps per task and plan status updates. May proactively suggest one after a notable series of changes, but writes the file only with the user's consent. Not for when the user only wants to discuss a plan in chat, writing a BRD/PRD (nqdev-brd-prd-writer) or estimating (nqdev-requirement-estimator)."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: '1.15.0'
+version: '1.16.0'
 author: QuyIT Platform
 created_date: '2026-11-17'
 updated_date: '2026-12-28'
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(git rev-parse:*), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(mkdir:*)
 metadata:
   author: QuyIT Platform
-  version: "1.15.0"
+  version: "1.16.0"
   created_date: "2026-11-17"
   updated_date: "2026-12-28"
   audience: developers
@@ -86,7 +86,7 @@ related_issues: []
 related_prs: []
 estimated_hours:      # Pre: required, filled at planning (e.g. 4, 0.5 steps). Post: optional
 estimated_md:         # = estimated_hours ÷ 8, rounded to 0.125 MD (see Ghi nhận thời gian)
-estimated_ai_hours:   # Pre: required. AI part of estimated_hours, 0.25 steps
+estimated_ai_hours:   # Pre: required. AI part of estimated_hours after the AI factor, 0.25 steps
 estimated_dev_hours:  # Pre: required. DEV review part, 0.25 steps; AI + DEV = estimated_hours
 estimate_baseline: [] # baselines.md rows used, verbatim and quoted, on one line: ["Simple CRUD (1 entity, list/detail/form)"]; [] = none
 time_spent_hours: 0   # total actual time = sum of the Tiến độ Delta column, in hours, rounded to 0.25
@@ -124,6 +124,14 @@ Hours and MD are written as numbers (`4`, `1.5`, `0.625`), never with `~`. Empty
   - With a matching row in `baselines.md`: AI = its computed AI time + Fix bug + planning and handover; DEV = its DEV review. **Testing** (human acceptance) stays out: a plan ends at handover and does not measure it. Copy the row names verbatim into `estimate_baseline`.
   - No matching row (e.g. editing docs or skills), or `baselines.md` cannot be read → estimate from the concrete work, keep `estimate_baseline: []` and write `không có baseline` in Tổng. Never force a loosely related row.
   - Plans created before 1.15.0 and Post logs: these 3 fields may be missing or empty. Never backfill them; a split made after the work is not a forecast.
+- **AI factor (0.3):** past plans used far less AI time than estimated, so a Pre plan scales the AI part before filling the fields. DEV hours are never scaled: they have not been measured enough. In this order:
+  1. Estimate AI and DEV hours as above.
+  2. **Repeated items:** 3 or more items built from one shared pattern, with no new design decision → the first counts its full AI hours, each later one 25%. State the count and the calculation in the plan. Items that differ are not "repeated".
+  3. AI + DEV is now 2h or less → stop, factor 1.
+  4. Otherwise multiply **all** AI hours (work, Fix bug, planning, handover) by 0.3, then round AI up to a 0.25 step so that AI + DEV is a multiple of 0.5 and not below 2h. E.g. AI 14.5 + DEV 5 → AI 4.35 → 4.5, total 9.5h.
+  - **Factor 1 instead of 0.3** when: the AI cannot run or test the result itself; an integration has no docs or test environment; payments or security are involved; or requirements are not settled. Step 2 still applies.
+  - **Trace:** the Tổng row always says `hệ số AI 0.3` or `hệ số AI 1 (<lý do>)`, e.g. `(≤ 2h)`, `(bảo mật)`. Plans created before 1.16.0 have no such note: read them as factor 1, never backfill or re-estimate them.
+  - Only for plans in `plans/`. Never use it for customer quotes or DEV scheduling, and never edit `baselines.md` to match. Changing the factor is the user's decision, not the agent's.
 - **A work session** is one continuous stretch of doing a plan task (analysis, planning, coding, investigating, testing, revising the plan on request, handover). Merely opening the plan to look something up does not count.
 - **Starting a task:** record `Bắt đầu` at the current time (from `date`, the message time or a commit). Without grounds, ask directly.
 - **Ending a work session** (task done, waiting for review, session over):
@@ -147,7 +155,7 @@ Hours and MD are written as numbers (`4`, `1.5`, `0.625`), never with `~`. Empty
 | 3 | <bước 3> | <claude / opencode / tên người> | chưa làm | | | | |
 | 4 | DEV review | dev | đang làm | 2026-01-21 13:45 | 2026-01-21 14:00 | 15 | review bước 2; DEV cho 15 phút |
 | 5 | Bàn giao: commit, push, MR, tracker | claude | chưa làm | | | | |
-| **Tổng** | | | | | | **165** | = 2.75h (0.375 MD) · AI 150 phút · DEV 15 phút · Ước lượng: 4h (0.5 MD) = AI 3h + DEV 1h · Baseline: Simple CRUD (1 entity, list/detail/form) |
+| **Tổng** | | | | | | **165** | = 2.75h (0.375 MD) · AI 150 phút · DEV 15 phút · Ước lượng: 4h (0.5 MD) = AI 3h + DEV 1h · hệ số AI 1 (yêu cầu chưa chốt) · Baseline: Simple CRUD (1 entity, list/detail/form) |
 ```
 
 ## File giao việc (.jsonl)
@@ -233,7 +241,7 @@ Quyết định đã chốt với người dùng (VD "giữ nguyên X", "chọn 
 | 2 | <bước 2> | <claude / opencode / tên người> | chưa làm | | | | |
 | 3 | DEV review | dev | chưa làm | | | | số phút do DEV cho; không có thì ghi `chưa đo` |
 | 4 | Bàn giao: commit, push, MR, tracker | claude | chưa làm | | | | bắt đầu khi chuẩn bị commit |
-| **Tổng** | | | | | | **<phút>** | = <time_spent_hours>h (<time_spent_md> MD) · AI <x> phút · DEV <y> phút · Ước lượng: <estimated_hours>h (<estimated_md> MD) = AI <estimated_ai_hours>h + DEV <estimated_dev_hours>h · <Baseline: tên dòng / không có baseline> |
+| **Tổng** | | | | | | **<phút>** | = <time_spent_hours>h (<time_spent_md> MD) · AI <x> phút · DEV <y> phút · Ước lượng: <estimated_hours>h (<estimated_md> MD) = AI <estimated_ai_hours>h + DEV <estimated_dev_hours>h · hệ số AI <0.3 / 1 (lý do)> · <Baseline: tên dòng / không có baseline> |
 
 Trạng thái: `chưa làm` / `đang làm` / `xong` / `bỏ` (bỏ thì ghi lý do ở cột Ghi chú). Mốc và Delta: xem *Ghi nhận thời gian*. Dòng 0, dòng DEV review và dòng bàn giao luôn có; DEV review đứng ngay trước dòng bàn giao, dòng bàn giao luôn đứng cuối.
 
