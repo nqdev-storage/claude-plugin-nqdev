@@ -1,6 +1,6 @@
 # Giới thiệu các skill của plugin `nqdev`, `vhs`, `quyit` và `design`
 
-> Cập nhật: 2026-12-25 · Plugin `nqdev` v2.18.1 (16 skill) · Plugin `vhs` v1.0.2 (2 skill) · Plugin `quyit` v1.2.1 (2 skill) · Plugin `design` v1.1.0 (2 skill)\
+> Cập nhật: 2026-12-28 · Plugin `nqdev` v2.19.0 (16 skill) · Plugin `vhs` v1.0.2 (2 skill) · Plugin `quyit` v1.2.1 (2 skill) · Plugin `design` v1.1.0 (2 skill)\
 > Dành cho người dùng mới cài plugin và muốn biết **nên dùng skill nào, vào lúc nào, nhận lại thứ gì**. Cách cài: [Hướng dẫn cài đặt và sử dụng](huong-dan-cai-dat-va-su-dung.md).
 
 ## 1. Cách đọc trang này
@@ -105,7 +105,7 @@ Chuỗi điển hình cho một tính năng mới: BRD → estimate → thiết 
 - **Không dùng khi:** chỉ cần một `CLAUDE.md` tóm tắt codebase kiểu lệnh `/init` có sẵn, hoặc đang làm tính năng (dùng `nqdev-task-flow`).
 - **Gọi:** `/nqdev:nqdev-init-agents [--sub-claude|--hierarchical-claude|--no-hierarchical-claude] [--claude-depth=N] [--claude-dirs=a,b] [--rtk|--no-rtk] [--opencode]`
 - **Vào:** dự án đang mở, skill tự phân tích.
-- **Ra:** `CLAUDE.md`, `.claudeignore`, `.claude/rules/code-rules.md` (quy tắc về database, git, workflow, comment, testing), thư mục `draft/`, dòng `.vscode/` trong `.gitignore` gốc. Tuỳ chọn thêm `CLAUDE.md` theo từng lớp (`--claude-depth` 1-15, mặc định 2), `.rtk/` (kèm `.rtk/.rtk-usage.md`), `.opencode/` và `.env`.
+- **Ra:** `CLAUDE.md`, `.claudeignore`, `.claude/rules/code-rules.md` (quy tắc về database, git, workflow, comment, testing), thư mục `draft/` và `plans/` (plan viết theo `/nqdev:nqdev-write-plan`), dòng `.vscode/` trong `.gitignore` gốc. Tuỳ chọn thêm `CLAUDE.md` theo từng lớp (`--claude-depth` 1-15, mặc định 2), `.rtk/` (kèm `.rtk/.rtk-usage.md`), `.opencode/` và `.env`.
 - **Lưu ý:**
   - Không bao giờ ghi đè file đã có.
   - Label comment của dev đọc từ `.claude/dev.local.json` hoặc `.claude/dev.local.jsonc`; chưa có thì skill hỏi một lần rồi lưu vào `.claude/dev.local.jsonc` (không commit).
