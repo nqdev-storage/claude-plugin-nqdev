@@ -3,16 +3,16 @@ name: nqdev-task-flow
 description: "Use when the user types /nqdev:nqdev-task-flow feature|bugfix|init|release [description or file] [flags], or asks to build or add a feature (\"tạo tính năng\", \"làm chức năng\", \"thêm chức năng\", \"phát triển tính năng\"), fix a bug with an error or wrong behavior (\"sửa bug\", \"fix lỗi\"), prepare a release (\"chuẩn bị release\", \"soạn bản phát hành\"), or start a project (\"khởi tạo dự án\"). Orchestrates 4 prebuilt workflows of the nqdev- suite: feature (BRD, estimate, plan, code, test, review, MR), bugfix (bug fix to MR), init (project setup), release (review, release note); one step per turn (the code step can run in batches from a .jsonl assignment file), stops for approval after every step, never edits code itself. Flags: `--from=STEP` (continue from this step), `--no-push` (no push at the closing step). Not for small one-step changes (edit text, add a log, rename) or information questions."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI
-version: '1.11.2'
+version: '1.12.0'
 author: QuyIT Platform
 created_date: '2026-11-17'
-updated_date: '2026-12-24'
+updated_date: '2026-12-28'
 argument-hint: 'feature|bugfix|init|release ["description" | file] [--from=STEP] [--no-push]'
 metadata:
   author: QuyIT Platform
-  version: "1.11.2"
+  version: "1.12.0"
   created_date: "2026-11-17"
-  updated_date: "2026-12-24"
+  updated_date: "2026-12-28"
 ---
 
 # nqdev-task-flow
@@ -84,17 +84,18 @@ The plan is the gate into the code step, so its approval status is written to th
 Used when the plan is `approved`, has `assign_tasks: true` and a file `.claude/assign-tasks/<tên plan>.jsonl`, **and** the tool supports subagents. For small plans (`assign_tasks: false` or empty) or other missing conditions, work straight from the Tiến độ table with handover as before: print the `nqdev-feature-implementer` (or `nqdev-bug-fixer`) command for each step, one step per turn.
 
 1. **Read and reconcile.** Read the `.jsonl` and the plan's Tiến độ table. If they disagree or the file is broken, regenerate the `.jsonl` from the plan (the plan is authoritative) before continuing.
-2. **Pick a batch.** Take `status: todo` rows with the smallest `batch`, and only those whose every `depends_on` is `done` (`skipped` steps do not block). At most 3 steps per batch. **Never pick** step 0 (analysis, recorded at plan approval) or the handover step (last row, see *Step 0 and handover timestamps*). If no row is runnable but `todo` rows remain → stop, report which step blocks.
+2. **Pick a batch.** Take `status: todo` rows with the smallest `batch`, and only those whose every `depends_on` is `done` (`skipped` steps do not block). At most 3 steps per batch. **Never pick** step 0 (analysis, recorded at plan approval) or the handover step (last row, see *Step 0, DEV review and handover timestamps*). If no row is runnable but `todo` rows remain → stop, report which step blocks.
 3. **Assign.** Give each step to exactly the `agent` in its row, with the plan path and `step` number, so the agent does only that step. `agent: main` → the main agent does it, one step at a time. `agent: opencode` → **do not run it yourself**: print the `opencode run "..."` command per the *Giao việc cho OpenCode* section of `nqdev-write-plan` for the user to run by hand; other steps in the batch are assigned as usual. Before assigning: write `started_at`, `status: doing` to the `.jsonl` and the Bắt đầu timestamp to the Tiến độ table.
 4. **Collect results.** When a step finishes, write `ended_at`, `status: done` (or keep `doing` if stopped midway) to the `.jsonl`, write Kết thúc and Delta to the Tiến độ table, update Tổng, `time_spent_hours` and `time_spent_md` per *Ghi nhận thời gian* of `nqdev-write-plan`. A failed step keeps `doing`, with the reason in the Ghi chú column. An `opencode` step is marked `done` only when the user reports it finished; Kết thúc is when the user reports (ask if it finished earlier).
 5. **Stop after the batch.** Report each step of the batch (agent, timestamps, files changed, errors if any) and ask for approval per *Approval point*. List `opencode` steps still `doing` with the printed command, and do not pick a later batch if a step depends on them. On approval go back to step 2 for the next batch. When no `todo` remains (except the handover step), the `code` step is done.
 
 **Only the orchestrator writes** the `.jsonl` and the plan. Subagents only return results and never edit these two files, so parallel agents do not overwrite each other.
 
-## Step 0 and handover timestamps
+## Step 0, DEV review and handover timestamps
 
-A plan per `nqdev-write-plan` has row 0 (analysis and planning) and a last row (handover); only the orchestrator writes these two rows.
+A plan per `nqdev-write-plan` has row 0 (analysis and planning), a `DEV review` row and a last row (handover); only the orchestrator writes these rows.
 - **Step 0:** on the workflow's first turn, run a command to get the system time and keep it. When writing the plan, record it as row 0's Bắt đầu; when the user approves the plan, record Kết thúc (also the moment of `status: approved`).
+- **DEV review:** at plan approval and at each approval point of the `code`, `test` and `review` steps, ask in the same approval question how many minutes the user spent reviewing. Record it per the *DEV review row* rule of `nqdev-write-plan`; no answer → `chưa đo`, never guess, never block the workflow on it. This row is not in the `.jsonl` and is never assigned to an agent. Plans without the row (created before `nqdev-write-plan` 1.14.0): do not ask.
 - **Handover:** record Bắt đầu on entering the commit/MR drafting step (`mr`), or the closing step if there is no `mr`. Record Kết thúc when the user returns after running the closing command and confirms they committed, pushed, created the MR and updated the tracker. A later handover round is a "(tiếp)" row. With a `.jsonl`, update the matching row in the same turn.
 - No real timestamps (the user worked outside the workflow): ask for the duration and record per the inferred-timestamp rule of `nqdev-write-plan`.
 

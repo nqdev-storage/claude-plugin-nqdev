@@ -3,16 +3,16 @@ name: nqdev-write-plan
 description: "Use when the user types /nqdev:nqdev-write-plan or says \"viết execution plan\", \"lên kế hoạch rồi ghi vào plans\", \"ghi lại kế hoạch\", \"cập nhật trạng thái plan\", \"ghi nhận thời gian làm vào plan\", \"log công việc vừa làm\", \"viết nhật ký công việc\", \"lưu lại những gì vừa làm\", \"save work log\", \"record decision\", \"write execution plan\", or when another process (e.g. the Development Workflow Policy of nqdev-init-agents) requires a plan before coding. Writes an execution plan (before the work) or a work log (after the work) as plans/STT-YYYY-MM-DD-slug.md at the repo root, with a mandatory time estimate, start/end timestamps per task and plan status updates. May proactively suggest one after a notable series of changes, but writes the file only with the user's consent. Not for when the user only wants to discuss a plan in chat, writing a BRD/PRD (nqdev-brd-prd-writer) or estimating (nqdev-requirement-estimator)."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: '1.13.1'
+version: '1.15.0'
 author: QuyIT Platform
 created_date: '2026-11-17'
-updated_date: '2026-12-23'
+updated_date: '2026-12-28'
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash(git rev-parse:*), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(mkdir:*)
 metadata:
   author: QuyIT Platform
-  version: "1.13.1"
+  version: "1.15.0"
   created_date: "2026-11-17"
-  updated_date: "2026-12-23"
+  updated_date: "2026-12-28"
   audience: developers
 ---
 
@@ -86,6 +86,9 @@ related_issues: []
 related_prs: []
 estimated_hours:      # Pre: required, filled at planning (e.g. 4, 0.5 steps). Post: optional
 estimated_md:         # = estimated_hours ÷ 8, rounded to 0.125 MD (see Ghi nhận thời gian)
+estimated_ai_hours:   # Pre: required. AI part of estimated_hours, 0.25 steps
+estimated_dev_hours:  # Pre: required. DEV review part, 0.25 steps; AI + DEV = estimated_hours
+estimate_baseline: [] # baselines.md rows used, verbatim and quoted, on one line: ["Simple CRUD (1 entity, list/detail/form)"]; [] = none
 time_spent_hours: 0   # total actual time = sum of the Tiến độ Delta column, in hours, rounded to 0.25
 time_spent_md: 0      # = time_spent_hours ÷ 8, rounded to 0.125 MD
 completed_date:       # YYYY-MM-DD when status = completed
@@ -103,24 +106,35 @@ Hours and MD are written as numbers (`4`, `1.5`, `0.625`), never with `~`. Empty
 - **MD (man-day) conversion:** hours remain the base unit; MD is derived only from **rounded** hours: MD = hours ÷ 8 (1 MD = 8h), rounded to the nearest **0.125 MD** (= 1h), exact halves round up; hours > 0 giving 0 is written 0.125. E.g. 6h → 0.75; 2.5h → 0.3125 → 0.375; 2h → 0.25; 0.25h → 0.125. `estimated_md` follows `estimated_hours` (empty if empty), `time_spent_md` follows `time_spent_hours`; update MD whenever hours change. Old plans without these 2 fields: add them at the first update.
 - **Tasks worked across several sessions** (multiple sessions, waiting for DEV review): each session adds a new row with the same `#`, Bước column "(tiếp)". Waiting time lies outside the timestamp pairs and is not counted. A task's Delta = sum of Deltas of rows with the same `#`.
 - **Task `bỏ`:** keep rows that already have Delta and count them in Tổng, since that time was really spent.
-- **Step 0 and handover:** a Pre plan's *Tiến độ* table always starts with row `0 | Phân tích và lập plan` and ends with row `N | Bàn giao: commit, push, MR, tracker` (N = highest step + 1; renumber the handover row when steps are added midway). These two rows hold the time before the plan and after coding, so `time_spent_hours` matches the real worklog.
+- **Step 0 and handover:** a Pre plan's *Tiến độ* table always starts with row `0 | Phân tích và lập plan` and ends with row `N | Bàn giao: commit, push, MR, tracker` (N = the last number; renumber the DEV review and handover rows when steps are added midway). These two rows hold the time before the plan and after coding, so `time_spent_hours` matches the real worklog.
   - Step 0: Bắt đầu = the timestamp recorded at session start (see *Process*); Kết thúc = the moment the plan is approved or step 1 starts, whichever comes first. If the plan is redone or edited after approval, add row `0 | (tiếp)`.
   - Handover: see *Plan lifecycle*. Post logs: row 0 is "Điều tra/phân tích" (only if any), the handover row is recorded if already committed/pushed.
+- **DEV review row:** a Pre plan's table always has a row `DEV review` (fixed name) right before the handover row. It measures the DEV's own effort: reading the plan and the diff, trying the result, writing feedback. Waiting time is not counted; the AI's fixes after feedback go to the step they belong to, as "(tiếp)".
+  - **Who gives the number:** only the DEV. Ask for it inside the usual confirmation question (see *Ending a work session*), at plan approval and after each review round; an approximate answer is fine. Never derive it from the gap between two messages, which includes waiting. Kết thúc = when the DEV answers, Bắt đầu = Kết thúc − minutes given; note "DEV cho <N> phút". Each round is one row: the first fills the `DEV review` row, later ones are "(tiếp)".
+  - **No number:** leave Bắt đầu, Kết thúc and Delta empty, note `chưa đo`, and add `· chưa gồm DEV review` to the Tổng row. Ask once per round, do not insist. No review at all → `bỏ`.
+  - **Status:** `đang làm` from the first round, `xong` when handover starts.
+  - **Tổng:** includes these minutes, because the estimate is end-to-end too; its Ghi chú splits them: `AI <x> phút · DEV <y> phút` (DEV = the DEV review rows, AI = all other rows). This row may overlap other steps, since it is another person's effort; Tổng is effort, not elapsed time.
 - **Inferred timestamps:** with no real timestamps, ask the user. If the user gives only a duration (e.g. "1h30m"), record Delta from it, computing timestamps backward from the nearest real one. Every inferred timestamp is noted in Ghi chú: "mốc suy ra, chưa xác nhận".
 - **No overlapping:** an inferred timestamp must not overlap another step's real timestamp. If it does, cut Kết thúc at the next step's Bắt đầu, recompute Delta and note it (e.g. "cắt tại 14:22 vì chồng bước 1, thời lượng người dùng cho: 90 phút").
 - **External worklog (Jira...):** the plan is authoritative. When logging work, propose hours from the plan's Delta (per step, or the Tổng row). If the user logs a different number, the plan keeps the real number and the **Tổng** row's Ghi chú adds `· Worklog <hệ thống>: <X>h (chênh <±Y>h: <lý do>)`.
 - **Estimate:** `estimated_hours` is required for Pre plans, filled at planning. Post logs without a prior estimate leave it empty. Model: **AI does the work, DEV reviews and gives feedback**; `estimated_hours` is the end-to-end total (analysis and planning, AI work time, DEV review and fix rounds, handover) until handover is complete. Reference baseline: `nqdev-requirement-estimator` (`references/baselines.md`).
+- **AI/DEV split and baseline:** a Pre plan splits `estimated_hours` along the same line as the actual time in Tổng, so each part can be compared later.
+  - `estimated_dev_hours` = the DEV reading the plan and the diff, trying the result, writing feedback (what the `DEV review` rows measure). `estimated_ai_hours` = everything else: analysis, planning, AI work and self-checks, fixes, handover.
+  - Both use 0.25 steps; their sum equals `estimated_hours`, still a multiple of 0.5.
+  - With a matching row in `baselines.md`: AI = its computed AI time + Fix bug + planning and handover; DEV = its DEV review. **Testing** (human acceptance) stays out: a plan ends at handover and does not measure it. Copy the row names verbatim into `estimate_baseline`.
+  - No matching row (e.g. editing docs or skills), or `baselines.md` cannot be read → estimate from the concrete work, keep `estimate_baseline: []` and write `không có baseline` in Tổng. Never force a loosely related row.
+  - Plans created before 1.15.0 and Post logs: these 3 fields may be missing or empty. Never backfill them; a split made after the work is not a forecast.
 - **A work session** is one continuous stretch of doing a plan task (analysis, planning, coding, investigating, testing, revising the plan on request, handover). Merely opening the plan to look something up does not count.
 - **Starting a task:** record `Bắt đầu` at the current time (from `date`, the message time or a commit). Without grounds, ask directly.
 - **Ending a work session** (task done, waiting for review, session over):
   1. Record `Kết thúc` and compute Delta.
-  2. Ask the user to confirm or correct, e.g. "Bước 2: 14:00–15:30, 90 phút, ghi nhận vậy nhé?"
+  2. Ask the user to confirm or correct, e.g. "Bước 2: 14:00–15:30, 90 phút, ghi nhận vậy nhé?" After a review round, add to the same question: "Bạn review mất khoảng bao nhiêu phút?"
   3. Update the Tổng row (minutes, rounded hours and MD) and set `time_spent_hours`, `time_spent_md` to those numbers.
   - No one to ask (e.g. scheduled session) → record proposed timestamps, Ghi chú "ước lượng, chưa xác nhận".
-- **Over estimate:** only record it, never change `estimated_hours` yourself. If the user wants to re-estimate → change `estimated_hours` and add a line to *Nhật ký thay đổi plan* (old → new, reason).
+- **Over estimate:** only record it, never change `estimated_hours` yourself. If the user wants to re-estimate → change `estimated_hours` together with its AI and DEV parts and add a line to *Nhật ký thay đổi plan* (old → new, reason).
 - **Old plans** (Tiến độ table without time columns, still with a *Nhật ký thời gian* section or a Todo checklist): on the first update, convert to the new Tiến độ table. If `time_spent_hours` already has a value, add row `0 | Trước khi có mốc thời gian | xong | | | <old hours × 60>` so totals still match (this row replaces step 0), then delete the *Nhật ký thời gian* section. Values like `~X` become `X`.
 - **Plans missing the Assign column** (created before 1.11.0): on the first update, add Assign right after Bước; old rows get `claude`, or the Agent column of the Giao việc table if present.
-- **Plans missing row 0 or the handover row** (created before 1.10.0): do not add them on update by yourself; propose in one sentence and add only if the user agrees (inferred timestamps per the rule above).
+- **Plans missing row 0 or the handover row** (created before 1.10.0) **or the DEV review row** (created before 1.14.0): do not add them on update by yourself; propose in one sentence and add only if the user agrees (inferred timestamps per the rule above).
 
 ```markdown
 ## 3. Tiến độ
@@ -131,8 +145,9 @@ Hours and MD are written as numbers (`4`, `1.5`, `0.625`), never with `~`. Empty
 | 2 | <bước 2> | claude | xong | 2026-01-20 10:30 | 2026-01-20 10:40 | 10 | dừng chờ review |
 | 2 | (tiếp) | claude | xong | 2026-01-21 14:00 | 2026-01-21 14:20 | 20 | sửa theo góp ý |
 | 3 | <bước 3> | <claude / opencode / tên người> | chưa làm | | | | |
-| 4 | Bàn giao: commit, push, MR, tracker | claude | chưa làm | | | | |
-| **Tổng** | | | | | | **150** | = 2.5h (0.375 MD) · Ước lượng: 4h (0.5 MD) |
+| 4 | DEV review | dev | đang làm | 2026-01-21 13:45 | 2026-01-21 14:00 | 15 | review bước 2; DEV cho 15 phút |
+| 5 | Bàn giao: commit, push, MR, tracker | claude | chưa làm | | | | |
+| **Tổng** | | | | | | **165** | = 2.75h (0.375 MD) · AI 150 phút · DEV 15 phút · Ước lượng: 4h (0.5 MD) = AI 3h + DEV 1h · Baseline: Simple CRUD (1 entity, list/detail/form) |
 ```
 
 ## File giao việc (.jsonl)
@@ -140,7 +155,7 @@ Hours and MD are written as numbers (`4`, `1.5`, `0.625`), never with `~`. Empty
 Dispatch list to assign each plan step to an agent and run in batches (the batch runner: `nqdev-task-flow`, or the main agent). Generated only for **Pre** plans that are `approved` **and** `assign_tasks: true`. Small work does not need it: work straight from the Tiến độ table, timestamps recorded as usual.
 
 - **Large plan** when **at least one** holds:
-  1. the Tiến độ table has ≥ 10 steps (excluding step 0 and the handover step);
+  1. the Tiến độ table has ≥ 10 steps (excluding step 0, DEV review and the handover step);
   2. `estimated_hours` ≥ 40;
   3. ≥ 2 steps can run in parallel, or a step should go to an agent other than `main`.
 - **Who decides:** at plan approval, check the three conditions and propose in one sentence, e.g. "Plan có 12 bước (điều kiện 1) → đề xuất dùng file giao việc. Đồng ý?" or "Không thoả điều kiện nào → chạy thẳng theo plan." The user decides; record it in `assign_tasks`. Thresholds are only for proposing; the user may choose otherwise.
@@ -149,7 +164,7 @@ Dispatch list to assign each plan step to an agent and run in batches (the batch
 
 - **The plan is authoritative.** Steps, agents, batches and dependencies are recorded in the plan's *Giao việc* table; timestamps in the *Tiến độ* table. The `.jsonl` only copies the dispatch fields, never descriptions, notes or Approach. If the two disagree or the `.jsonl` is lost → regenerate from the plan.
 - **Location:** `<root>/.claude/assign-tasks/<plan file name, .md replaced by .jsonl>`, e.g. `.claude/assign-tasks/012-2026-01-20-login-rate-limit.jsonl`. This folder is **not committed**: on first creation check the repo's `.gitignore`; if missing, propose adding `.claude/assign-tasks/`.
-- **One line per step** (each `#` in the Tiến độ table), one-line JSON, ordered by `step`:
+- **One line per step** (each `#` in the Tiến độ table except the DEV review row, which is never dispatched to an agent), one-line JSON, ordered by `step`:
 
 ```json
 {"plan":"plans/012-2026-01-20-login-rate-limit.md","step":1,"agent":"main","batch":1,"depends_on":[],"status":"done","started_at":"2026-01-20 09:00","ended_at":"2026-01-20 10:00"}
@@ -165,7 +180,7 @@ Dispatch list to assign each plan step to an agent and run in batches (the batch
 | `status` | `todo` / `doing` / `done` / `skipped`, matching `chưa làm` / `đang làm` / `xong` / `bỏ` |
 | `started_at`, `ended_at` | `YYYY-MM-DD HH:mm` or `null`. Multi-session steps: `started_at` of the first session, `ended_at` of the last; individual sessions only in the plan |
 
-- **Step 0 and the handover step** are regular `.jsonl` rows, `agent: main`. Step 0 is usually already `done` when the file is generated (`batch: 1`, nothing depends on it). The handover step has `batch` = largest batch + 1, `depends_on` = all other steps; the batch runner **never** assigns it to an agent: it is recorded when the user commits, pushes, creates the MR and updates the tracker.
+- **Step 0 and the handover step** are regular `.jsonl` rows, `agent: main`. Step 0 is usually already `done` when the file is generated (`batch: 1`, nothing depends on it). The handover step has `batch` = largest batch + 1, `depends_on` = all other steps in the file; the batch runner **never** assigns it to an agent: it is recorded when the user commits, pushes, creates the MR and updates the tracker.
 - **Who writes:** only the orchestrating agent (main thread) writes the `.jsonl` and the plan. Subagents only return results and never edit these two files, to avoid overwrites in parallel runs.
 - **Sync:** whenever a step's status or timestamps change, update both the Tiến độ table (per *Ghi nhận thời gian*) and the matching `.jsonl` row in the same turn.
 - **No filesystem** (e.g. Claude.ai): return the `.jsonl` content in chat with the plan; never claim it was written.
@@ -191,7 +206,7 @@ Applies only to plans with `assign_tasks: true` **and** `assign_opencode: true`.
 
 ### Assign column
 
-Every plan's Tiến độ table (Pre and Post) has an **Assign** column stating who does the step: `claude` (the main agent running the plan), `opencode`, or a person's name. Default `claude`. Plans not using OpenCode use only `claude` or a person's name.
+Every plan's Tiến độ table (Pre and Post) has an **Assign** column stating who does the step: `claude` (the main agent running the plan), `opencode`, or a person's name (`dev` or the name on the DEV review row). Default `claude`. Plans not using OpenCode use only `claude` or a person's name.
 
 ## Template Pre — plan before the work
 
@@ -216,10 +231,11 @@ Quyết định đã chốt với người dùng (VD "giữ nguyên X", "chọn 
 | 0 | Phân tích và lập plan | claude | đang làm | <mốc đầu phiên> | | | kết thúc khi plan được duyệt hoặc bắt đầu bước 1 |
 | 1 | <bước 1> | <claude / opencode / tên người> | chưa làm | | | | |
 | 2 | <bước 2> | <claude / opencode / tên người> | chưa làm | | | | |
-| 3 | Bàn giao: commit, push, MR, tracker | claude | chưa làm | | | | bắt đầu khi chuẩn bị commit |
-| **Tổng** | | | | | | **<phút>** | = <time_spent_hours>h (<time_spent_md> MD) · Ước lượng: <estimated_hours>h (<estimated_md> MD) |
+| 3 | DEV review | dev | chưa làm | | | | số phút do DEV cho; không có thì ghi `chưa đo` |
+| 4 | Bàn giao: commit, push, MR, tracker | claude | chưa làm | | | | bắt đầu khi chuẩn bị commit |
+| **Tổng** | | | | | | **<phút>** | = <time_spent_hours>h (<time_spent_md> MD) · AI <x> phút · DEV <y> phút · Ước lượng: <estimated_hours>h (<estimated_md> MD) = AI <estimated_ai_hours>h + DEV <estimated_dev_hours>h · <Baseline: tên dòng / không có baseline> |
 
-Trạng thái: `chưa làm` / `đang làm` / `xong` / `bỏ` (bỏ thì ghi lý do ở cột Ghi chú). Mốc và Delta: xem *Ghi nhận thời gian*. Dòng 0 và dòng bàn giao luôn có; dòng bàn giao luôn đứng cuối.
+Trạng thái: `chưa làm` / `đang làm` / `xong` / `bỏ` (bỏ thì ghi lý do ở cột Ghi chú). Mốc và Delta: xem *Ghi nhận thời gian*. Dòng 0, dòng DEV review và dòng bàn giao luôn có; DEV review đứng ngay trước dòng bàn giao, dòng bàn giao luôn đứng cuối.
 
 ### Giao việc (chỉ plan lớn, `assign_tasks: true`; điền khi plan được duyệt, nguồn để sinh file giao việc)
 | # | Agent | Lô | Phụ thuộc |
@@ -282,8 +298,9 @@ Trạng thái: `chưa làm` / `đang làm` / `xong` / `bỏ` (bỏ thì ghi lý 
 |---|---|---|---|---|---|---|---|
 | 0 | Điều tra/phân tích (chỉ khi có) | claude | xong | YYYY-MM-DD HH:mm | YYYY-MM-DD HH:mm | <phút> | |
 | 1 | <bước đã làm, khớp mục 2> | <claude / opencode / tên người> | xong | YYYY-MM-DD HH:mm | YYYY-MM-DD HH:mm | <phút> | |
-| 2 | Bàn giao: commit, push, MR, tracker (nếu đã làm) | claude | xong | YYYY-MM-DD HH:mm | YYYY-MM-DD HH:mm | <phút> | |
-| **Tổng** | | | | | | **<tổng phút>** | = <time_spent_hours>h (<time_spent_md> MD) |
+| 2 | DEV review (chỉ khi DEV cho số phút) | dev | xong | YYYY-MM-DD HH:mm | YYYY-MM-DD HH:mm | <phút> | |
+| 3 | Bàn giao: commit, push, MR, tracker (nếu đã làm) | claude | xong | YYYY-MM-DD HH:mm | YYYY-MM-DD HH:mm | <phút> | |
+| **Tổng** | | | | | | **<tổng phút>** | = <time_spent_hours>h (<time_spent_md> MD) · AI <x> phút · DEV <y> phút (khi có dòng DEV review) |
 ```
 
 **Filling rules:**

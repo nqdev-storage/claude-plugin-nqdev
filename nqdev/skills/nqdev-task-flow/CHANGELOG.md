@@ -2,6 +2,11 @@
 
 Các phiên bản trước (khi skill còn tên `nqdev-flow`, tới 1.3.1) chưa có file này; xem mục "Lịch sử thay đổi" trong [nqdev/README.md](../../README.md).
 
+## [1.12.0] — 2026-12-28
+
+### Added
+- Hỏi số phút DEV review ngay trong câu hỏi duyệt (lúc duyệt plan và ở bước `code`, `test`, `review`), ghi vào dòng `DEV review` theo `nqdev-write-plan` 1.14.0. Không trả lời thì ghi `chưa đo`, không chặn workflow.
+
 ## [1.11.2] — 2026-12-24
 
 ### Changed

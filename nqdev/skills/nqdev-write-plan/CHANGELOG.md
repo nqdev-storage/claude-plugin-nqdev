@@ -2,6 +2,22 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/), phiên bản theo Semantic Versioning.
 
+## [1.15.0] — 2026-12-28
+
+### Added
+- Frontmatter plan Pre có thêm `estimated_ai_hours`, `estimated_dev_hours` (cộng lại bằng `estimated_hours`) và `estimate_baseline` (tên dòng `baselines.md` đã dùng, `[]` khi không có dòng khớp). Hàng Tổng ghi kèm phần tách và baseline. Lý do: so được estimate với thực tế theo từng phần trước khi hiệu chỉnh baseline.
+- Fix bug tính vào giờ AI; Testing (người nghiệm thu) nằm ngoài ước lượng của plan. Plan cũ và nhật ký Post không điền ngược.
+
+## [1.14.0] — 2026-12-28
+
+### Added
+- Bảng Tiến độ của plan Pre luôn có dòng `DEV review` ngay trước dòng bàn giao; số phút do DEV cho, hỏi gộp trong câu xác nhận giờ, không có số thì ghi `chưa đo`. Lý do: `estimated_hours` gồm cả DEV review nhưng plan không có chỗ ghi, nên không so được estimate với thực tế.
+- Hàng Tổng tách `AI <x> phút · DEV <y> phút`. `time_spent_hours` gồm cả DEV review, nên khi so với plan lập trước 1.14.0 thì dùng phần AI.
+
+### Changed
+- Dòng DEV review không vào file `.jsonl`, không tính vào ngưỡng 10 bước, được phép chồng mốc với bước khác. Plan cũ không tự thêm dòng.
+- Ví dụ và bản đối chiếu `docs/skills-vi/` cập nhật theo.
+
 ## [1.13.1] — 2026-12-23
 
 ### Changed
