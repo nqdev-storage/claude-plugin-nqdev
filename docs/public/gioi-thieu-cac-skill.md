@@ -1,6 +1,6 @@
 # Giới thiệu các skill của plugin `nqdev`, `vhs`, `quyit` và `design`
 
-> Cập nhật: 2026-12-28 · Plugin `nqdev` v2.20.0 (16 skill) · Plugin `vhs` v1.0.2 (2 skill) · Plugin `quyit` v1.2.1 (2 skill) · Plugin `design` v1.1.0 (2 skill)\
+> Cập nhật: 2026-12-28 · Plugin `nqdev` v2.21.0 (16 skill) · Plugin `vhs` v1.0.2 (2 skill) · Plugin `quyit` v1.2.1 (2 skill) · Plugin `design` v1.1.0 (2 skill)\
 > Dành cho người dùng mới cài plugin và muốn biết **nên dùng skill nào, vào lúc nào, nhận lại thứ gì**. Cách cài: [Hướng dẫn cài đặt và sử dụng](huong-dan-cai-dat-va-su-dung.md).
 
 ## 1. Cách đọc trang này

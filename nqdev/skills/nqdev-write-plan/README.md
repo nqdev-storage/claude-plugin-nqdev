@@ -41,6 +41,7 @@ Không dùng để bàn kế hoạch trong chat, viết BRD/PRD (`nqdev-brd-prd-
 
 - Plan Pre bắt buộc có `estimated_hours` khi lập: giờ, làm tròn 0.5, là tổng end-to-end của mô hình AI làm và DEV review (xem `nqdev-requirement-estimator`), gồm cả phân tích và bàn giao.
 - Plan Pre tách ước lượng thành `estimated_ai_hours` và `estimated_dev_hours` (cộng lại bằng `estimated_hours`), và ghi dòng baseline đã dùng ở `estimate_baseline`; không có dòng khớp thì để `[]`. Nghiệm thu (Testing) nằm ngoài ước lượng của plan.
+- Plan trên 2h nhân **hệ số 0.3** vào giờ AI, giữ nguyên giờ DEV; việc lặp cùng khuôn (từ 3 phần) tính đủ phần đầu, mỗi phần sau 25%. Giữ hệ số 1 khi AI không tự kiểm tra được, tích hợp thiếu tài liệu, thanh toán/bảo mật hoặc yêu cầu chưa chốt. Hệ số ghi ở hàng Tổng; không dùng để báo giá khách hàng hay xếp lịch DEV.
 - Bảng Tiến độ luôn có dòng **0 "Phân tích và lập plan"** (bắt đầu từ mốc ghi ngay đầu phiên, kết thúc lúc plan được duyệt) và dòng cuối **"Bàn giao: commit, push, MR, tracker"**, để thời gian trước khi có plan và sau khi code xong không bị mất.
 - Ngay trước dòng bàn giao luôn có dòng **"DEV review"**: số phút DEV thật sự đọc plan, đọc diff, chạy thử và góp ý, do DEV cho biết (agent không tự đoán; không có số thì ghi `chưa đo`). Số này tính vào Tổng, và hàng Tổng tách `AI <x> phút · DEV <y> phút`.
 - Không có mốc thật thì hỏi người dùng, mốc suy ra được ghi chú rõ và không được chồng lên mốc thật của bước khác. Worklog bên ngoài (Jira) lấy số từ plan; người dùng log số khác thì phần chênh ghi ở hàng Tổng.
