@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Công cụ Claude Code cho team</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Công cụ Claude Code nên cài thử cho dev trong team">
+  <link rel="icon" href="../../nqdev/.claude-plugin/icon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/themes/vue.css"
+        integrity="sha384-jCK82M2ExfkqAO/MYBKMjP1qC4AvZ4/Duf2gVWOy3RPn26uz+KW5I+9S39za1Fqv" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../public/site.css">
+</head>
+<body>
+  <div id="app">Đang tải tài liệu...</div>
+  <script>
+    // Trang này phải được phục vụ từ ROOT repo (mở /docs/team/), không phải từ riêng thư mục docs/team/.
+    // basePath '../../' làm Docsify đọc file md tính từ root repo. Site này CÔNG KHAI.
+    window.$docsify = {
+      name: 'nqdev',
+      repo: 'https://github.com/nqdev-storage/claude-plugin-nqdev',
+      basePath: '../../',
+      homepage: 'docs/team/cong-cu-claude-code-cho-team.md',
+      loadSidebar: 'docs/team/_sidebar.md',
+      // Link trong bài tính từ thư mục của file (như GitHub), nên link sidebar phải bắt đầu bằng '/'.
+      relativePath: true,
+      // Docsify tìm sidebar theo thư mục của trang đang mở; trỏ hết về một file để khỏi 404.
+      alias: { '/.*/docs/team/_sidebar.md': '/docs/team/_sidebar.md' },
+      subMaxLevel: 2,
+      auto2top: true,
+      search: {
+        // Cùng origin với docs/public nên tách chỉ mục tìm kiếm trong localStorage.
+        namespace: 'team',
+        placeholder: 'Tìm kiếm',
+        noData: 'Không có kết quả',
+        depth: 3
+      },
+      plugins: [
+        function copyCode(hook) {
+          hook.doneEach(function () {
+            if (!navigator.clipboard) return;
+            document.querySelectorAll('.markdown-section pre').forEach(function (pre) {
+              var button = document.createElement('button');
+              button.type = 'button';
+              button.className = 'copy-code';
+              button.textContent = 'Copy';
+              button.setAttribute('aria-live', 'polite');
+              button.addEventListener('click', function () {
+                function show(text) {
+                  button.textContent = text;
+                  setTimeout(function () { button.textContent = 'Copy'; }, 1500);
+                }
+                navigator.clipboard.writeText(pre.querySelector('code').textContent)
+                  .then(function () { show('Đã copy'); }, function () { show('Không copy được'); });
+              });
+              pre.appendChild(button);
+            });
+          });
+        }
+      ]
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/docsify.min.js"
+          integrity="sha384-KaHhgnx/OTLoJ4J33SSJsF4x1pk4I7q3s5ZOfIDHJYl6IG7Oyn2vNDsHiWJe46fD" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4.13.1/lib/plugins/search.min.js"
+          integrity="sha384-LthJPBJ4RGco78kBY+EmKz5rmISZ5vrtAu3+l2ALQ2mrZHOe6Wyf6knyKjeC4cL6" crossorigin="anonymous"></script>
+  <!-- Docsify chỉ kèm Prism cho markup/css/js; khối ```bash và ```powershell cần thêm component để tô màu -->
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-bash.min.js"
+          integrity="sha384-9WmlN8ABpoFSSHvBGGjhvB3E/D8UkNB9HpLJjBQFC2VSQsM1odiQDv4NbEo+7l15" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-powershell.min.js"
+          integrity="sha384-xbI9krqyYp4npK9Cn94XyNoSR+TYZKddrk0NUVZ44zZ+OVpKz/LL0U1PB0MjR7Vx" crossorigin="anonymous"></script>
+</body>
+</html>
