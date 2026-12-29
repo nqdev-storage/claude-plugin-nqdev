@@ -176,6 +176,8 @@ main { z-index: auto; } /* theme vue đặt 0, làm sidebar nằm dưới thanh 
 .markdown-section .start { font-size: 16px; border-color: var(--primary); background: var(--primary-soft); }
 .markdown-section .note > :last-child { margin-bottom: 0; }
 
+.markdown-section .author { margin-top: 24px; text-align: center; font-size: 13px; color: var(--t-muted); }
+
 .markdown-section blockquote {
   margin: 0 0 14px; padding: 12px 16px;
   color: var(--t-base); background: var(--bg-muted);

@@ -87,5 +87,13 @@
     });
   }
 
-  window.sitePlugins = [cards, copyCode];
+  // Chạy sau cards(), nếu không chân trang sẽ bị gom vào card cuối.
+  function author(hook) {
+    hook.doneEach(function () {
+      document.querySelector('.markdown-section').insertAdjacentHTML('beforeend',
+        '<footer class="author">Tác giả: Nguyễn Quý · <a href="https://blogs.nhquydev.net/">blogs.nhquydev.net</a></footer>');
+    });
+  }
+
+  window.sitePlugins = [cards, copyCode, author];
 })();
