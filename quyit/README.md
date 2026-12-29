@@ -1,6 +1,6 @@
 # quyit
 
-Plugin Claude Code của QuyIT, nằm trong marketplace `nqdev-marketplace`. Hiện có 2 skill, 0 command, 0 agent.
+Plugin Claude Code của QuyIT, nằm trong marketplace `nqdev-marketplace`. Hiện có 3 skill, 0 command, 0 agent.
 
 ## Skill
 
@@ -8,8 +8,9 @@ Plugin Claude Code của QuyIT, nằm trong marketplace `nqdev-marketplace`. Hi�
 |---|---|---|
 | `quyit-md-to-pdf` | Chuyển một file Markdown thành PDF A4 gọn, không ngắt trang vô lý (đề mục và câu dẫn luôn cùng trang với nội dung ngay sau). Không dùng để sửa nội dung Markdown hay chuyển sang docx/html. | `/quyit-md-to-pdf <file.md> [file.pdf]` |
 | `quyit-plan-to-goal` | Kiểm tra plan trong `plans/` (do `nqdev-write-plan` tạo) rồi in lệnh `/goal` theo mẫu cố định để người dùng tự dán (không tự chạy `/goal`); thêm `--run` thì thực hiện plan ngay trong phiên hiện tại theo nội dung mẫu. Không dùng để viết/cập nhật plan (`nqdev-write-plan`) hay điều phối từng bước có duyệt (`nqdev-task-flow`). | `/quyit-plan-to-goal [plans/<file>.md] [--run]` |
+| `quyit-token-insight` | Đọc log Claude Code của project đang mở, xuất báo cáo Markdown vào `draft/`: hiệu quả token đã dùng; token khi mở session mới và khi đổi tài khoản giữa session. Không dùng để quy đổi USD, gộp nhiều project hay lọc theo ngày. | `/quyit-token-insight` |
 
-`quyit-md-to-pdf` (1.0.1):
+`quyit-md-to-pdf` (1.0.2):
 - Tham số: `.md` bắt buộc; `.pdf` tùy chọn (mặc định cùng thư mục, cùng tên với `.md`).
 - Yêu cầu: Python 3 và một trình duyệt Edge, Chrome hoặc Chromium (chạy headless); không cần pandoc.
 - `scripts/check_pages.py` kiểm tra ngắt trang cần PyMuPDF, là tùy chọn, không tự cài.
@@ -20,6 +21,14 @@ Plugin Claude Code của QuyIT, nằm trong marketplace `nqdev-marketplace`. Hi�
 - `--run`: kiểm tra plan xong thực hiện plan ngay trong phiên hiện tại theo nội dung mẫu. Không gọi `/goal` thật nên không có Stop hook giữ phiên; dừng giữa chừng thì gọi lại với `--run`.
 - Công cụ: chế độ mặc định chỉ đọc; `--run` sửa file theo plan. Mẫu lệnh nằm ở `templates/goal-prompt.md`.
 - Chỉ chạy tường minh (`disable-model-invocation: true`).
+
+`quyit-token-insight` (1.0.0):
+- Không có tham số. Chạy ở thư mục gốc của project cần xem.
+- Yêu cầu: Python 3.8 trở lên và log Claude Code của project trên máy đang dùng (`~/.claude/projects/`, hoặc theo `CLAUDE_CONFIG_DIR`).
+- Script chỉ đọc log và tự tính mọi con số; báo cáo không chứa nội dung hội thoại, email hay ID tài khoản.
+- Báo cáo ghi vào `draft/token-report-YYYY-MM-DD.md`, không ghi đè file đã có.
+- Giới hạn: chỉ tính được phần log còn lại trên máy; phần đổi tài khoản mới kiểm thử bằng dữ liệu giả lập.
+- Chỉ chạy tường minh (`disable-model-invocation: true`) vì ghi file.
 
 ## Cấu trúc
 
@@ -50,6 +59,7 @@ Sau mỗi lần sửa chạy `/reload-plugins`.
 
 | Ngày | Thay đổi |
 |---|---|
+| 2026-12-29 | Plugin v1.3.0 (marketplace 3.17.0): thêm skill `quyit-token-insight` 1.0.0, báo cáo hiệu quả token của project và token tiêu hao khi mở session mới, khi đổi tài khoản giữa session. Hiện có 3 skill, 0 command, 0 agent. |
 | 2026-12-25 | Plugin v1.2.1 (marketplace 3.12.0): `quyit-plan-to-goal` 1.1.1, `argument-hint` dùng placeholder viết HOA, định dạng lại SKILL.md. Hiện có 2 skill, 0 command, 0 agent. |
 | 2026-12-24 | Plugin v1.2.0 (marketplace 3.11.0): `quyit-plan-to-goal` 1.1.0 thêm `--run` (kiểm tra plan rồi làm theo mẫu ngay trong phiên, không in lệnh; skill chỉ chạy khi gọi rõ); `quyit-md-to-pdf` 1.0.2, `argument-hint` dùng placeholder viết HOA. Hiện có 2 skill, 0 command, 0 agent. |
 | 2026-12-24 | Plugin v1.1.0 (marketplace 3.9.0): thêm skill `quyit-plan-to-goal` 1.0.0, kiểm tra plan trong `plans/` rồi in lệnh `/goal` theo mẫu cố định để người dùng tự dán; chỉ đọc. Hiện có 2 skill, 0 command, 0 agent. |
