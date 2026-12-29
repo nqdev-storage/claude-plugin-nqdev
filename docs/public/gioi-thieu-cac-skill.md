@@ -1,6 +1,6 @@
 # Giới thiệu các skill của plugin `nqdev`, `vhs`, `quyit` và `design`
 
-> Cập nhật: 2026-12-29 · Plugin `nqdev` v2.21.0 (16 skill) · Plugin `vhs` v1.0.2 (2 skill) · Plugin `quyit` v1.4.0 (3 skill) · Plugin `design` v1.1.0 (2 skill)\
+> Cập nhật: 2026-12-29 · Plugin `nqdev` v2.21.0 (16 skill) · Plugin `vhs` v1.0.2 (2 skill) · Plugin `quyit` v1.4.1 (3 skill) · Plugin `design` v1.1.0 (2 skill)\
 > Dành cho người dùng mới cài plugin và muốn biết **nên dùng skill nào, vào lúc nào, nhận lại thứ gì**. Cách cài: [Hướng dẫn cài đặt và sử dụng](huong-dan-cai-dat-va-su-dung.md).
 
 ## 1. Cách đọc trang này
@@ -350,7 +350,7 @@ Plugin `quyit` (QuyIT) cài độc lập với `nqdev`: `claude plugin install q
   - Chi phí là quy đổi theo giá API công khai, không phải hoá đơn; model không tìm được giá thì liệt kê riêng.
   - Log chỉ đọc. Báo cáo không chứa nội dung hội thoại, email hay ID tài khoản.
   - Chỉ tính được phần log còn lại trên máy. Token mở session mới gồm cả tin nhắn đầu tiên của bạn.
-  - Phần đổi tài khoản mới kiểm thử bằng dữ liệu giả lập; không thấy lần đổi nào thì báo cáo ghi "Không có dữ liệu".
+  - Phần đổi tài khoản có kèm bảng đối chứng các lần mở lại session mà không đổi tài khoản. Số đo chưa đủ để kết luận đổi tài khoản làm mất cache; không thấy lần đổi nào thì báo cáo ghi "Không có dữ liệu".
 
 ## 7. Skill của plugin `design`
 
