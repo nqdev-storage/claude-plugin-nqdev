@@ -3,7 +3,7 @@
   var root = document.documentElement;
   var saved;
   try { saved = localStorage.getItem('docs-theme'); } catch (e) {}
-  root.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  root.dataset.theme = saved || 'light';
 
   document.addEventListener('DOMContentLoaded', function () {
     var button = document.getElementById('theme-toggle');
