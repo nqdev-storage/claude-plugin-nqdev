@@ -52,7 +52,7 @@ Cài cả bộ qua plugin: `claude plugin install nqdev@nqdev-marketplace`. Ho�
 - Luôn nêu điều người review và người deploy phải biết: thay đổi phá tương thích, migration, cấu hình mới, phụ thuộc mới, việc làm tay.
 - Diff có credential thì cảnh báo trước và không chép giá trị. Không thêm dòng ký tên hay đồng tác giả trừ khi quy ước repo yêu cầu.
 - Không đánh giá chất lượng code, không gọi API GitLab/GitHub.
-- Repo viết commit bằng ngôn ngữ khác thì skill viết theo ngôn ngữ đó dù bạn đang chat bằng tiếng Việt, và nói rõ.
+- Skill luôn trả lời bằng tiếng Việt. Repo viết commit bằng ngôn ngữ khác thì chỉ commit message và tiêu đề MR theo ngôn ngữ đó; thân mô tả MR vẫn tiếng Việt, trừ khi template MR hoặc quy ước của repo yêu cầu khác.
 
 ## Cấu trúc
 

@@ -2,6 +2,11 @@
 
 Các phiên bản trước (tới 1.0.1) chưa có file này; xem mục "Lịch sử thay đổi" trong [nqdev/README.md](../../README.md).
 
+## [1.2.1] — 2026-12-29
+
+### Fixed
+- Luôn trả lời bằng tiếng Việt, kể cả khi repo viết commit bằng tiếng Anh. Commit message và tiêu đề MR vẫn theo ngôn ngữ của lịch sử commit; thân mô tả MR viết tiếng Việt, trừ khi template MR hoặc quy ước của repo yêu cầu ngôn ngữ khác.
+
 ## [1.2.0] — 2026-12-29
 
 ### Added

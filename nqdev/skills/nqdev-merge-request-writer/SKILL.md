@@ -3,14 +3,14 @@ name: nqdev-merge-request-writer
 description: "Use when the user types /nqdev:nqdev-merge-request-writer [flags] or asks to write a commit message, MR/PR description, \"viết mô tả merge request\", \"soạn commit message\", \"tóm tắt thay đổi để tạo PR\". Writes commit messages and MR/PR descriptions from the diff and commit history, following the repo's conventions and templates, with related BR/AC codes and how to test; read-only, never commits, pushes or creates the MR. Flags: `--base=BRANCH` (branch to compare, default detected), `--brd`, `--plan` (sources of BR/AC codes and the reason for the change). Not for code review (nqdev-code-review) or release notes (nqdev-release-note-writer)."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: '1.2.0'
+version: '1.2.1'
 author: QuyIT Platform
 created_date: '2026-11-19'
 updated_date: '2026-12-29'
 argument-hint: '[commit|mr] [--base=BRANCH] [--brd=MODULE] [--plan=FILE]'
 metadata:
   author: QuyIT Platform
-  version: "1.2.0"
+  version: "1.2.1"
   created_date: "2026-11-19"
   updated_date: "2026-12-29"
 ---
@@ -85,7 +85,7 @@ Drop empty sections instead of padding them, unless the repo template requires t
 - **Very large branch**: describe by change group, and suggest splitting the MR if the groups are independent.
 - **Branch contains merge commits from the base**: describe only the branch's own changes.
 - **Docs, config or formatting only**: describe briefly, without all sections.
-- **Repo uses another language for commits** (per history): write in that language even if the user chats in Vietnamese, and say so.
+- **Repo uses another language for commits** (per history): write the commit message and the MR title in that language, and say so. This does not change the MR body: it stays in Vietnamese unless the repo's MR template or a written convention requires another language.
 
 ## Usage examples
 
@@ -99,4 +99,4 @@ Drop empty sections instead of padding them, unless the repo template requires t
 - Does not call the GitLab/GitHub API; the user pastes the text when creating the MR.
 - Cannot write anything without a shell or a pasted diff.
 
-Talk to the user in their language (default Vietnamese); keep technical terms in English.
+Always reply in Vietnamese (everything outside the code block), whatever the language of the commits, the diff or the request; keep technical terms in English.
