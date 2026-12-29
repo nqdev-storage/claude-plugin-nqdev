@@ -6,12 +6,12 @@ Mình đã chọn từ bộ công cụ đang cài trên máy ra 6 cái có ích 
 
 | Bạn đang gặp | Cài |
 |---|---|
-| Muốn có quy trình rõ ràng khi làm tính năng, sửa bug, review | 1. `nqdev` |
-| Viết prompt xong Claude hiểu sai ý | 2. `vhs` |
-| Claude viết quá nhiều code cho một việc nhỏ | 3. `ponytail` |
-| Output của git, test, grep chiếm nhiều token | 4. RTK |
-| Nhận một codebase lạ, cần hiểu nhanh | 5. Graphify |
-| Muốn Claude tự mở trình duyệt kiểm tra giao diện | 6. Playwright MCP |
+| Muốn có quy trình rõ ràng khi làm tính năng, sửa bug, review | [1. `nqdev`](#_1-nqdev-quy-trình-code-từ-yêu-cầu-đến-mr) |
+| Viết prompt xong Claude hiểu sai ý | [2. `vhs`](#_2-vhs-chỉnh-prompt-trước-khi-chạy) |
+| Claude viết quá nhiều code cho một việc nhỏ | [3. `ponytail`](#_3-ponytail-giữ-code-ngắn) |
+| Output của git, test, grep chiếm nhiều token | [4. RTK](#_4-rtk-rút-gọn-output-của-lệnh) |
+| Nhận một codebase lạ, cần hiểu nhanh | [5. Graphify](#_5-graphify-bản-đồ-của-codebase) |
+| Muốn Claude tự mở trình duyệt kiểm tra giao diện | [6. Playwright MCP](#_6-playwright-mcp-để-claude-tự-kiểm-tra-trên-trình-duyệt) |
 
 Lệnh bắt đầu bằng `/` gõ trong phiên Claude Code, các lệnh còn lại gõ trong terminal.
 
