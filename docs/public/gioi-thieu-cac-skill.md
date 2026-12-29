@@ -1,6 +1,6 @@
 # Giới thiệu các skill của plugin `nqdev`, `vhs`, `quyit` và `design`
 
-> Cập nhật: 2026-12-29 · Plugin `nqdev` v2.21.0 (16 skill) · Plugin `vhs` v1.0.2 (2 skill) · Plugin `quyit` v1.3.0 (3 skill) · Plugin `design` v1.1.0 (2 skill)\
+> Cập nhật: 2026-12-29 · Plugin `nqdev` v2.21.0 (16 skill) · Plugin `vhs` v1.0.2 (2 skill) · Plugin `quyit` v1.4.0 (3 skill) · Plugin `design` v1.1.0 (2 skill)\
 > Dành cho người dùng mới cài plugin và muốn biết **nên dùng skill nào, vào lúc nào, nhận lại thứ gì**. Cách cài: [Hướng dẫn cài đặt và sử dụng](huong-dan-cai-dat-va-su-dung.md).
 
 ## 1. Cách đọc trang này
@@ -36,7 +36,7 @@
 | Viết hướng dẫn sử dụng phần mềm cho người dùng cuối | [`trietnm-user-doc-writer`](#trietnm-user-doc-writer) |
 | Xuất một file Markdown ra PDF A4 | [`quyit-md-to-pdf`](#quyit-md-to-pdf) |
 | Giao một plan đã duyệt cho lệnh `/goal` chạy đến hết | [`quyit-plan-to-goal`](#quyit-plan-to-goal) |
-| Xem project đã dùng bao nhiêu token, mở session mới tốn bao nhiêu | [`quyit-token-insight`](#quyit-token-insight) |
+| Xem project đã dùng bao nhiêu token, mở session mới tốn bao nhiêu, ước tính chi phí | [`quyit-token-insight`](#quyit-token-insight) |
 | Dựng prototype theo phong cách admin dashboard colorlib-adminator | [`nqdev-theme-colorlib-adminator`](#nqdev-theme-colorlib-adminator) |
 | Dựng prototype theo phong cách site marketing vihat-mkt-an-sms | [`nqdev-theme-vihat-mkt-an-sms`](#nqdev-theme-vihat-mkt-an-sms) |
 
@@ -341,12 +341,13 @@ Plugin `quyit` (QuyIT) cài độc lập với `nqdev`: `claude plugin install q
 #### `quyit-token-insight`
 
 - **Dùng khi:** muốn biết project đã dùng token hiệu quả đến đâu, mở session mới hoặc đổi tài khoản giữa session tốn bao nhiêu token ("báo cáo token", "token của project này").
-- **Không dùng khi:** cần quy đổi ra USD, gộp nhiều project, hoặc lọc theo ngày.
+- **Không dùng khi:** cần xem hoá đơn thật, gộp nhiều project, hoặc lọc theo ngày.
 - **Gọi:** `/quyit:quyit-token-insight`, đứng ở thư mục gốc của project. Không có tham số. Chỉ chạy khi bạn gọi rõ.
 - **Vào:** log Claude Code của project trên máy bạn.
-- **Ra:** file `draft/token-report-YYYY-MM-DD.md` gồm 2 báo cáo, kèm nhận xét ngắn và tóm tắt trong chat.
+- **Ra:** file `draft/token-report-YYYY-MM-DD.md` gồm báo cáo token và chi phí USD ước tính, kèm nhận xét ngắn và tóm tắt trong chat.
 - **Lưu ý:**
-  - Cần Python 3.8 trở lên.
+  - Cần Python 3.8 trở lên; phần chi phí cần mạng tới models.dev.
+  - Chi phí là quy đổi theo giá API công khai, không phải hoá đơn; model không tìm được giá thì liệt kê riêng.
   - Log chỉ đọc. Báo cáo không chứa nội dung hội thoại, email hay ID tài khoản.
   - Chỉ tính được phần log còn lại trên máy. Token mở session mới gồm cả tin nhắn đầu tiên của bạn.
   - Phần đổi tài khoản mới kiểm thử bằng dữ liệu giả lập; không thấy lần đổi nào thì báo cáo ghi "Không có dữ liệu".
