@@ -3,16 +3,16 @@ name: nqdev-merge-request-writer
 description: "Use when the user types /nqdev:nqdev-merge-request-writer [flags] or asks to write a commit message, MR/PR description, \"viết mô tả merge request\", \"soạn commit message\", \"tóm tắt thay đổi để tạo PR\". Writes commit messages and MR/PR descriptions from the diff and commit history, following the repo's conventions and templates, with related BR/AC codes and how to test; read-only, never commits, pushes or creates the MR. Flags: `--base=BRANCH` (branch to compare, default detected), `--brd`, `--plan` (sources of BR/AC codes and the reason for the change). Not for code review (nqdev-code-review) or release notes (nqdev-release-note-writer)."
 license: MIT
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: '1.1.2'
+version: '1.2.0'
 author: QuyIT Platform
 created_date: '2026-11-19'
-updated_date: '2026-12-24'
+updated_date: '2026-12-29'
 argument-hint: '[commit|mr] [--base=BRANCH] [--brd=MODULE] [--plan=FILE]'
 metadata:
   author: QuyIT Platform
-  version: "1.1.2"
+  version: "1.2.0"
   created_date: "2026-11-19"
-  updated_date: "2026-12-24"
+  updated_date: "2026-12-29"
 ---
 
 # nqdev-merge-request-writer
@@ -23,7 +23,7 @@ You are an Engineer writing change descriptions for reviewers. Goal: the reader 
 
 - Mode: `commit` (message for staged changes, or unstaged changes if nothing is staged) or `mr` (description of the whole branch vs. its base). If not stated, infer from the request; if still ambiguous, ask one question.
 - Change source: read with read-only git commands (`git status`, `git diff`, `git log`). Without a shell, use the diff the user pastes.
-- `--base`: base branch to compare. If omitted, detect the repo's default branch; if that fails, ask.
+- `--base`: base branch to compare. If omitted, use `git.base_dev_branch` from `.claude/dev.local.json` (if that file does not exist, `.claude/dev.local.jsonc`), but only if that branch exists locally or on the remote; otherwise detect the repo's default branch; if that fails, ask.
 - `--brd`, `--plan`: sources for BR/AC codes and the reason for the change. If omitted, look for `BR-`/`AC-` codes in commits, the branch name, and matching files in `plans/`.
 
 If there are no changes to describe, say so and stop.
@@ -78,7 +78,7 @@ Drop empty sections instead of padding them, unless the repo template requires t
 ## Output
 
 1. The complete text in a code block, ready to copy verbatim: MR title (or commit subject line) and body.
-2. Below the code block, at most 5 lines: the convention applied (repo or default), the `[cần xác nhận]` spots, and warnings if any (diff mixes unrelated work, files that look committed by mistake, missing tests for new behavior).
+2. Below the code block, at most 5 lines: the convention applied (repo or default), the base branch used and where it came from (`mr` mode), the `[cần xác nhận]` spots, and warnings if any (diff mixes unrelated work, files that look committed by mistake, missing tests for new behavior).
 
 ## Special cases
 

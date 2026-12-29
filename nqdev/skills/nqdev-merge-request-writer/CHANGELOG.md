@@ -2,6 +2,12 @@
 
 Các phiên bản trước (tới 1.0.1) chưa có file này; xem mục "Lịch sử thay đổi" trong [nqdev/README.md](../../README.md).
 
+## [1.2.0] — 2026-12-29
+
+### Added
+- Không truyền `--base` thì dùng `git.base_dev_branch` trong `.claude/dev.local.json` hoặc `.claude/dev.local.jsonc`, nếu nhánh đó tồn tại; không thì dò nhánh mặc định như trước.
+- Chế độ `mr` nêu nhánh gốc đã dùng và lấy từ đâu.
+
 ## [1.1.2] — 2026-12-24
 
 ### Added
