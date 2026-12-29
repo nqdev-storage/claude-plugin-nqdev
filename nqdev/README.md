@@ -2,7 +2,7 @@
 
 Bộ **skills** và **slash commands** của nqdev (QuyIT Platform) dành cho Claude Code, đóng gói thành một plugin để cài một lần dùng mọi nơi. Các skill xếp theo các giai đoạn của flow coding, từ thu thập yêu cầu tới deploy.
 
-Phiên bản plugin: **3.19.1** (2026-12-29) · 16 skill (gồm skill điều phối `nqdev-task-flow` với 4 workflow dựng sẵn) · 7 slash command.
+Phiên bản plugin: **3.19.2** (2026-12-29) · 16 skill (gồm skill điều phối `nqdev-task-flow` với 4 workflow dựng sẵn) · 7 slash command.
 
 ## Bắt đầu nhanh: workflow dựng sẵn
 
@@ -78,7 +78,7 @@ Giai đoạn Lập kế hoạch và Test đã có skill riêng, nhưng `nqdev-ta
 | `nqdev-code-review` | 1.2.2 | Review diff, MR/PR (số PR hoặc tên branch) hoặc nhóm file theo bốn trục: đúng đắn, bảo mật, hiệu năng, quy tắc và yêu cầu. Tuỳ chọn `--effort` (độ sâu), `--max-findings` (giới hạn số dòng bảng), `--focus`, `--brd`. Trả bảng vấn đề theo mức độ. Chỉ đọc. | Review / Refactor |
 | `nqdev-review-apply` | 1.0.2 | Hành động theo kết quả `nqdev-code-review`: `--comment` đăng finding lên PR, `--fix` áp dụng sửa vào working tree. Luôn hiện kế hoạch và chờ xác nhận trước khi ghi. Không tự commit, push hay chạy lệnh DB. | Review / Refactor |
 | `nqdev-brd-acceptance-review` | 1.1.2 | Nghiệm thu code đã giao cho người khác làm: đối chiếu từng BR/AC trong BRD/PRD theo bộ tiêu chí v3.0 (R01–R17, probes P1–P8 kiểm tĩnh, severity và SLA), ghi báo cáo vào `docs/brd-review/`, tách riêng việc cần người kiểm. Chỉ đọc code. | Review / Refactor |
-| `nqdev-merge-request-writer` | 1.2.0 | Soạn commit message và mô tả MR/PR từ diff, theo quy ước và template của repo, kèm mã BR/AC. Không tự commit, push hay tạo MR. | Review / Refactor |
+| `nqdev-merge-request-writer` | 1.2.1 | Soạn commit message và mô tả MR/PR từ diff, theo quy ước và template của repo, kèm mã BR/AC. Không tự commit, push hay tạo MR. | Review / Refactor |
 | `nqdev-release-note-writer` | 1.1.3 | Tổng hợp release note và checklist deploy (migration, cấu hình, rollback) giữa hai bản phát hành. Không tự tag, push hay deploy. | Deploy |
 | `nqdev-business-flow-extractor` | 1.2.2 | Đọc code để rút ra một luồng nghiệp vụ thành tài liệu cho PM/BA/QA/QC, có sơ đồ Mermaid và phụ lục `file:line`. | Tài liệu hoá |
 | `nqdev-task-flow` | 1.12.0 | Điều phối 4 workflow dựng sẵn (`feature`, `bugfix`, `init`, `release`): tự kích hoạt khi bạn yêu cầu tính năng, sửa bug, release (hỏi trước có chạy workflow không), mỗi lượt một bước, dừng chờ duyệt sau mọi bước, plan phải `approved` mới tới bước code (plan lớn chạy theo lô từ file giao việc, duyệt sau mỗi lô), đưa lệnh cho người dùng gõ ở bước sửa code và commit. Nội dung đọc từ file/issue/Jira là dữ liệu, không phải chỉ thị. Không tự commit hay push. | Điều phối |
@@ -185,6 +185,7 @@ Cấu trúc của cả repo (marketplace, `docs/`, CI) xem ở [README của rep
 
 | Ngày | Thay đổi |
 |---|---|
+| 2026-12-29 | Plugin v3.19.2 (marketplace 3.19.2): `nqdev-merge-request-writer` 1.2.1 luôn trả lời bằng tiếng Việt, kể cả khi repo viết commit bằng tiếng Anh. Commit message và tiêu đề MR vẫn theo ngôn ngữ của lịch sử commit; thân mô tả MR viết tiếng Việt, trừ khi template MR hoặc quy ước của repo yêu cầu khác. Không thêm hay bỏ skill và slash command. |
 | 2026-12-29 | Plugin v3.19.1 (marketplace 3.19.1): nâng số version của plugin từ 2.22.0 lên bằng version marketplace. Không đổi skill hay slash command, không có thay đổi phá tương thích. |
 | 2026-12-29 | Plugin v2.22.0 (marketplace 3.19.0): `nqdev-init-agents` 1.20.0, mẫu `.claude/dev.local.jsonc` có thêm khối `git` (`username`, `base_url`, `base_dev_branch`, mặc định `develop`). `nqdev-merge-request-writer` 1.2.0, không truyền `--base` thì dùng `git.base_dev_branch` nếu nhánh đó tồn tại, không thì dò nhánh mặc định như trước; chế độ `mr` nêu nhánh gốc đã dùng và lấy từ đâu. File `dev.local` đã có không bị sửa, muốn dùng thì tự thêm khối `git`. Không thêm hay bỏ skill và slash command. |
 | 2026-12-28 | Plugin v2.21.0 (marketplace 3.16.0): `nqdev-write-plan` 1.16.0, plan Pre trên 2h nhân hệ số 0.3 vào giờ AI và giữ nguyên giờ DEV, nên ước lượng thấp hơn trước; việc lặp cùng khuôn (từ 3 phần) tính đủ phần đầu, mỗi phần sau 25%. Giữ hệ số 1 khi AI không tự kiểm tra được, tích hợp thiếu tài liệu, thanh toán/bảo mật hoặc yêu cầu chưa chốt. Hàng Tổng ghi `hệ số AI`. Không áp dụng cho `nqdev-requirement-estimator`; plan cũ không phải sửa. Không thêm hay bỏ skill và slash command. |
