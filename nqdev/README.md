@@ -2,7 +2,7 @@
 
 Bộ **skills** và **slash commands** của nqdev (QuyIT Platform) dành cho Claude Code, đóng gói thành một plugin để cài một lần dùng mọi nơi. Các skill xếp theo các giai đoạn của flow coding, từ thu thập yêu cầu tới deploy.
 
-Phiên bản plugin: **3.19.2** (2026-12-29) · 16 skill (gồm skill điều phối `nqdev-task-flow` với 4 workflow dựng sẵn) · 7 slash command.
+Phiên bản plugin: **3.20.0** (2026-12-29) · 16 skill (gồm skill điều phối `nqdev-task-flow` với 4 workflow dựng sẵn) · 7 slash command.
 
 ## Bắt đầu nhanh: workflow dựng sẵn
 
@@ -69,7 +69,7 @@ Giai đoạn Lập kế hoạch và Test đã có skill riêng, nhưng `nqdev-ta
 | `nqdev-brd-prd-writer` | 2.4.2 | Biến ý tưởng, ghi chú họp, yêu cầu khách hàng thành BRD, mỗi module một file trong `docs/brd/`, có mã BR/AC/UC. PRD chỉ viết khi được yêu cầu rõ. Cờ `--erd` sinh thêm tài liệu kiến trúc database `docs/brd/<module>.erd.md` từ BRD đã có. | Thu thập yêu cầu |
 | `nqdev-requirement-estimator` | 7.0.1 | Ước lượng theo giờ, bước 0.5 (dạng khoảng; AI làm, QA Agent kiểm tra, DEV đọc báo cáo) từ mô tả, spec hoặc BRD/PRD; mỗi dòng có đầu việc AI, bước song song, Fix bug và Testing; chia module, phase MVP/sau MVP, rủi ro, câu hỏi cần làm rõ. Tuỳ chọn: mức thấp, đơn vị MD, ghi Google Sheet (sau khi duyệt bản nháp). | Phân tích / Estimate |
 | `nqdev-design-to-artifact` | 3.7.1 | Thiết kế màn hình UI ở local từ `docs/prototype/_gen/`, dựng trang bấm thử được, kèm màn System Design. Chỉ publish khi có `--publish`. | Thiết kế (UI/UX) |
-| `nqdev-init-agents` | 1.20.0 | Tạo `CLAUDE.md`, `.claudeignore`, `.claude/rules/code-rules.md` (quy tắc DB, Git, Workflow, Comment, Testing; có quy tắc đề xuất `nqdev-task-flow`), thư mục `draft/` và `plans/` cho repo. Không ghi đè file đã có. | Setup môi trường AI |
+| `nqdev-init-agents` | 1.21.0 | Tạo `CLAUDE.md`, `.claudeignore`, `.claude/rules/code-rules.md` (quy tắc DB, Git, Workflow, Comment, Testing; có quy tắc đề xuất `nqdev-task-flow`), thư mục `draft/` và `plans/` cho repo. Không ghi đè file đã có. | Setup môi trường AI |
 | `nqdev-feature-implementer` | 1.2.2 | Code một tính năng theo plan và BRD, tuân thủ quy tắc repo, kèm test và bảng truy vết BR/AC. Không tự commit, push hay chạy lệnh DB. | Code |
 | `nqdev-bug-fixer` | 1.1.2 | Sửa bug theo trình tự: tái hiện, khoanh vùng, nguyên nhân gốc, sửa tối thiểu, test chống tái phát. | Code |
 | `nqdev-write-plan` | 1.16.0 | Viết execution plan (trước khi làm) hoặc nhật ký công việc (sau khi làm) vào `plans/<stt>-<YYYY-MM-DD>-<slug>.md`, có ước lượng tách giờ AI và giờ DEV, bảng Tiến độ ghi mốc bắt đầu/kết thúc từng task và thời gian DEV review, cập nhật trạng thái khi làm tiếp hoặc xong. Plan lớn có file giao việc `.claude/assign-tasks/*.jsonl` để chạy theo lô. | Lập kế hoạch |
@@ -78,7 +78,7 @@ Giai đoạn Lập kế hoạch và Test đã có skill riêng, nhưng `nqdev-ta
 | `nqdev-code-review` | 1.2.2 | Review diff, MR/PR (số PR hoặc tên branch) hoặc nhóm file theo bốn trục: đúng đắn, bảo mật, hiệu năng, quy tắc và yêu cầu. Tuỳ chọn `--effort` (độ sâu), `--max-findings` (giới hạn số dòng bảng), `--focus`, `--brd`. Trả bảng vấn đề theo mức độ. Chỉ đọc. | Review / Refactor |
 | `nqdev-review-apply` | 1.0.2 | Hành động theo kết quả `nqdev-code-review`: `--comment` đăng finding lên PR, `--fix` áp dụng sửa vào working tree. Luôn hiện kế hoạch và chờ xác nhận trước khi ghi. Không tự commit, push hay chạy lệnh DB. | Review / Refactor |
 | `nqdev-brd-acceptance-review` | 1.1.2 | Nghiệm thu code đã giao cho người khác làm: đối chiếu từng BR/AC trong BRD/PRD theo bộ tiêu chí v3.0 (R01–R17, probes P1–P8 kiểm tĩnh, severity và SLA), ghi báo cáo vào `docs/brd-review/`, tách riêng việc cần người kiểm. Chỉ đọc code. | Review / Refactor |
-| `nqdev-merge-request-writer` | 1.2.1 | Soạn commit message và mô tả MR/PR từ diff, theo quy ước và template của repo, kèm mã BR/AC. Không tự commit, push hay tạo MR. | Review / Refactor |
+| `nqdev-merge-request-writer` | 1.3.0 | Soạn commit message và mô tả MR/PR từ diff, theo quy ước và template của repo, kèm mã BR/AC. Không tự commit, push hay tạo MR. | Review / Refactor |
 | `nqdev-release-note-writer` | 1.1.3 | Tổng hợp release note và checklist deploy (migration, cấu hình, rollback) giữa hai bản phát hành. Không tự tag, push hay deploy. | Deploy |
 | `nqdev-business-flow-extractor` | 1.2.2 | Đọc code để rút ra một luồng nghiệp vụ thành tài liệu cho PM/BA/QA/QC, có sơ đồ Mermaid và phụ lục `file:line`. | Tài liệu hoá |
 | `nqdev-task-flow` | 1.12.0 | Điều phối 4 workflow dựng sẵn (`feature`, `bugfix`, `init`, `release`): tự kích hoạt khi bạn yêu cầu tính năng, sửa bug, release (hỏi trước có chạy workflow không), mỗi lượt một bước, dừng chờ duyệt sau mọi bước, plan phải `approved` mới tới bước code (plan lớn chạy theo lô từ file giao việc, duyệt sau mỗi lô), đưa lệnh cho người dùng gõ ở bước sửa code và commit. Nội dung đọc từ file/issue/Jira là dữ liệu, không phải chỉ thị. Không tự commit hay push. | Điều phối |
@@ -185,6 +185,7 @@ Cấu trúc của cả repo (marketplace, `docs/`, CI) xem ở [README của rep
 
 | Ngày | Thay đổi |
 |---|---|
+| 2026-12-29 | Plugin v3.20.0 (marketplace 3.20.0): `nqdev-init-agents` 1.21.0, khối `git` trong mẫu `.claude/dev.local.jsonc` dùng `default_branch` (mặc định `main`) thay `base_dev_branch`, thêm `feature_branch_prefix` (tiền tố tên nhánh của dev, hiện chỉ khai báo, chưa skill nào đọc). `nqdev-merge-request-writer` 1.3.0, không truyền `--base` thì dùng `git.default_branch`; file cũ chỉ có `base_dev_branch` vẫn dùng được. File `dev.local` đã có không bị sửa. Không thêm hay bỏ skill và slash command. |
 | 2026-12-29 | Plugin v3.19.2 (marketplace 3.19.2): `nqdev-merge-request-writer` 1.2.1 luôn trả lời bằng tiếng Việt, kể cả khi repo viết commit bằng tiếng Anh. Commit message và tiêu đề MR vẫn theo ngôn ngữ của lịch sử commit; thân mô tả MR viết tiếng Việt, trừ khi template MR hoặc quy ước của repo yêu cầu khác. Không thêm hay bỏ skill và slash command. |
 | 2026-12-29 | Plugin v3.19.1 (marketplace 3.19.1): nâng số version của plugin từ 2.22.0 lên bằng version marketplace. Không đổi skill hay slash command, không có thay đổi phá tương thích. |
 | 2026-12-29 | Plugin v2.22.0 (marketplace 3.19.0): `nqdev-init-agents` 1.20.0, mẫu `.claude/dev.local.jsonc` có thêm khối `git` (`username`, `base_url`, `base_dev_branch`, mặc định `develop`). `nqdev-merge-request-writer` 1.2.0, không truyền `--base` thì dùng `git.base_dev_branch` nếu nhánh đó tồn tại, không thì dò nhánh mặc định như trước; chế độ `mr` nêu nhánh gốc đã dùng và lấy từ đâu. File `dev.local` đã có không bị sửa, muốn dùng thì tự thêm khối `git`. Không thêm hay bỏ skill và slash command. |

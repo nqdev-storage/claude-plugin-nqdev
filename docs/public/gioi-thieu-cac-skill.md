@@ -1,6 +1,6 @@
 # Giới thiệu các skill của plugin `nqdev`, `vhs`, `quyit` và `design`
 
-> Cập nhật: 2026-12-29 · Plugin `nqdev` v3.19.2 (16 skill) · Plugin `vhs` v1.0.2 (2 skill) · Plugin `quyit` v1.4.1 (3 skill) · Plugin `design` v1.1.0 (2 skill)\
+> Cập nhật: 2026-12-29 · Plugin `nqdev` v3.20.0 (16 skill) · Plugin `vhs` v1.0.2 (2 skill) · Plugin `quyit` v1.4.1 (3 skill) · Plugin `design` v1.1.0 (2 skill)\
 > Dành cho người dùng mới cài plugin và muốn biết **nên dùng skill nào, vào lúc nào, nhận lại thứ gì**. Cách cài: [Hướng dẫn cài đặt và sử dụng](huong-dan-cai-dat-va-su-dung.md).
 
 ## 1. Cách đọc trang này
@@ -109,7 +109,7 @@ Chuỗi điển hình cho một tính năng mới: BRD → estimate → thiết 
 - **Ra:** `CLAUDE.md`, `.claudeignore`, `.claude/rules/code-rules.md` (quy tắc về database, git, workflow, comment, testing), thư mục `draft/` và `plans/` (plan viết theo `/nqdev:nqdev-write-plan`), dòng `.vscode/` trong `.gitignore` gốc. Tuỳ chọn thêm `CLAUDE.md` theo từng lớp (`--claude-depth` 1-15, mặc định 2), `.rtk/` (kèm `.rtk/.rtk-usage.md`), `.opencode/` và `.env`.
 - **Lưu ý:**
   - Không bao giờ ghi đè file đã có.
-  - Label comment của dev đọc từ `.claude/dev.local.json` hoặc `.claude/dev.local.jsonc`; chưa có thì skill hỏi một lần rồi lưu vào `.claude/dev.local.jsonc` (không commit). File mới có thêm khối `git` (`username`, `base_url`, `base_dev_branch`) để mỗi dev tự điền; không ghi token vào đây.
+  - Label comment của dev đọc từ `.claude/dev.local.json` hoặc `.claude/dev.local.jsonc`; chưa có thì skill hỏi một lần rồi lưu vào `.claude/dev.local.jsonc` (không commit). File mới có thêm khối `git` (`username`, `base_url`, `default_branch`, `feature_branch_prefix`) để mỗi dev tự điền; không ghi token vào đây.
   - Tài liệu riêng: [README](../../nqdev/skills/nqdev-init-agents/README.md).
 
 ### Lập kế hoạch và điều phối
@@ -248,7 +248,7 @@ Chuỗi điển hình cho một tính năng mới: BRD → estimate → thiết 
 - **Ra:** văn bản trong khối code để chép nguyên văn, theo template và kiểu commit của repo, kèm mã BR/AC và cách kiểm thử.
 - **Lưu ý:**
   - Chỉ soạn văn bản. Commit, push và tạo MR do bạn làm.
-  - Không truyền `--base` thì dùng `git.base_dev_branch` trong `.claude/dev.local.json` hoặc `.claude/dev.local.jsonc` nếu nhánh đó tồn tại, không thì dò nhánh mặc định của repo.
+  - Không truyền `--base` thì dùng `git.default_branch` (file cũ: `git.base_dev_branch`) trong `.claude/dev.local.json` hoặc `.claude/dev.local.jsonc` nếu nhánh đó tồn tại, không thì dò nhánh mặc định của repo.
   - Chỉ mô tả điều có trong diff, không ghi "đã test" khi không có bằng chứng.
   - Tài liệu riêng: [README](../../nqdev/skills/nqdev-merge-request-writer/README.md).
 
