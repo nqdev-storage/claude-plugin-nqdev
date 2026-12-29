@@ -16,7 +16,7 @@ Không dùng để review code (`nqdev-code-review`) hay viết release note (`n
 
 | | |
 |---|---|
-| **Đầu vào** | Chế độ `commit` (thay đổi đang staged, hoặc chưa commit nếu chưa stage gì) hoặc `mr` (toàn bộ nhánh so với nhánh gốc). Skill đọc thay đổi bằng lệnh git chỉ đọc (`git status`, `git diff`, `git log`). Tuỳ chọn: `--base=<nhánh gốc>` (không truyền thì dùng `git.base_dev_branch` trong `.claude/dev.local.json` hoặc `.claude/dev.local.jsonc` nếu nhánh đó tồn tại, không thì dò nhánh mặc định), `--brd`, `--plan` (nguồn lấy mã BR/AC và lý do; không truyền thì tự tìm mã `BR-`/`AC-` trong commit, tên nhánh, `plans/`) |
+| **Đầu vào** | Chế độ `commit` (thay đổi đang staged, hoặc chưa commit nếu chưa stage gì) hoặc `mr` (toàn bộ nhánh so với nhánh gốc). Skill đọc thay đổi bằng lệnh git chỉ đọc (`git status`, `git diff`, `git log`). Tuỳ chọn: `--base=<nhánh gốc>` (không truyền thì dùng `git.default_branch` (file cũ: `git.base_dev_branch`) trong `.claude/dev.local.json` hoặc `.claude/dev.local.jsonc` nếu nhánh đó tồn tại, không thì dò nhánh mặc định), `--brd`, `--plan` (nguồn lấy mã BR/AC và lý do; không truyền thì tự tìm mã `BR-`/`AC-` trong commit, tên nhánh, `plans/`) |
 | **Đầu ra** | Văn bản hoàn chỉnh trong khối code để chép nguyên văn: tiêu đề và thân MR (hoặc commit message), kèm tối đa 5 dòng nêu quy ước đã áp dụng, các chỗ `[cần xác nhận]` và cảnh báo (diff lẫn việc không liên quan, file có vẻ commit nhầm, thiếu test cho hành vi mới) |
 
 Repo có template MR/PR thì skill giữ nguyên các mục và thứ tự của template, và theo kiểu của 10-20 commit gần nhất. Repo không có quy ước thì dùng mẫu mặc định và nói rõ.

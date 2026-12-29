@@ -4,6 +4,11 @@ Format: `## [version] — date`. Versions follow Semantic Versioning (MAJOR.MINO
 
 ---
 
+## [1.21.0] — 2026-12-29
+
+### Changed
+- Khối `git` trong mẫu `.claude/dev.local.jsonc`: `default_branch` (mặc định `main`) thay `base_dev_branch`, thêm `feature_branch_prefix`. `username`, `base_url`, `feature_branch_prefix` để trống cho từng dev tự điền. File đã tồn tại không bị sửa; `nqdev-merge-request-writer` 1.3.0 vẫn đọc `base_dev_branch` của file cũ.
+
 ## [1.20.0] — 2026-12-29
 
 ### Added

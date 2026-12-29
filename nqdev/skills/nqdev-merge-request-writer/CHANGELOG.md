@@ -2,6 +2,11 @@
 
 Các phiên bản trước (tới 1.0.1) chưa có file này; xem mục "Lịch sử thay đổi" trong [nqdev/README.md](../../README.md).
 
+## [1.3.0] — 2026-12-29
+
+### Changed
+- Không truyền `--base` thì dùng `git.default_branch` trong `.claude/dev.local.json` hoặc `.claude/dev.local.jsonc`, theo mẫu mới của `nqdev-init-agents` 1.21.0. File chưa có `default_branch` thì vẫn đọc tên cũ `git.base_dev_branch`.
+
 ## [1.2.1] — 2026-12-29
 
 ### Fixed
