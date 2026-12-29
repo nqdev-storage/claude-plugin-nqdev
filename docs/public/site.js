@@ -16,6 +16,14 @@
     label();
   });
 
+  // Bấm lại link của mục đang có trong URL thì hash không đổi, Docsify không cuộn; tự cuộn.
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('a[href*="?id="]');
+    if (!link || decodeURIComponent(link.hash) !== decodeURIComponent(location.hash)) return;
+    var target = document.getElementById(new URLSearchParams(link.hash.split('?')[1]).get('id'));
+    if (target) target.scrollIntoView();
+  });
+
   function wrap(className, nodes) {
     var box = document.createElement('section');
     box.className = className;
