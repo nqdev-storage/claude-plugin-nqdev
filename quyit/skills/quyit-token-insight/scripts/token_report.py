@@ -1,15 +1,26 @@
 #!/usr/bin/env python3
-"""Báo cáo token từ log JSONL của một project Claude Code (chỉ đọc log)."""
+"""Báo cáo token và chi phí ước tính từ log JSONL của một project Claude Code (chỉ đọc log)."""
 import argparse
 import json
+import math
 import os
 import re
 import statistics
 import sys
-from datetime import datetime
+import urllib.request
+from datetime import date, datetime
 from pathlib import Path
 
 FIELDS = ("input", "output", "read", "create", "w5m", "w1h")
+PRICES_URL = "https://models.dev/api.json"
+# [nqdev] cùng một ID, các provider bán lại để giá khác nhau nên chỉ lấy giá của hãng làm ra model
+VENDORS = {
+    "anthropic": ("claude-",), "openai": ("gpt-", "o1", "o3", "o4", "codex-"),
+    "google": ("gemini-", "gemma-"), "xai": ("grok-",), "deepseek": ("deepseek-",),
+    "mistral": ("mistral-", "ministral-", "magistral-", "codestral-", "devstral-", "pixtral-"),
+    "alibaba": ("qwen",), "moonshotai": ("kimi-",), "zai": ("glm-",), "minimax": ("minimax-",),
+}
+KINDS = ("Input", "Output", "Cache read", "Cache ghi 5 phút", "Cache ghi 1 giờ", "Cache ghi không rõ loại")
 
 
 def fail(message):
@@ -30,6 +41,12 @@ def default_log_dir():
 def clean(text):
     # [nqdev] giá trị lấy từ log không được làm vỡ bảng Markdown
     return re.sub(r"[|`<>\[\]\r\n]", "", str(text))[:60]
+
+
+def label(raw):
+    # [nqdev] ARN của Bedrock chứa AWS account ID (12 chữ số), không được đưa vào báo cáo
+    name = raw.rsplit("/", 1)[-1] if raw.startswith("arn:") else raw
+    return clean(re.sub(r"\d{12}", "***", name) or "không rõ")
 
 
 def num(value):
@@ -89,7 +106,8 @@ def read_file(path, root, stats):
             info["requests"].append({
                 "id": rid, "copy": bool(row.get("forkedFrom")), "account": account,
                 "time": when(row.get("timestamp")),
-                "model": clean(message.get("model") or "không rõ"),
+                "model": label(str(message.get("model") or "")),
+                "raw": str(message.get("model") or ""),
                 "input": num(usage.get("input_tokens")), "output": num(usage.get("output_tokens")),
                 "read": num(usage.get("cache_read_input_tokens")),
                 "create": max(num(usage.get("cache_creation_input_tokens")), w5m + w1h),
@@ -134,13 +152,14 @@ def analyze(log_dir):
         add(kinds, "subagent" if info["sub"] else "session chính", request)
         add(sessions, info["session"], request)
 
-    opened, switches, labels = [], [], {}
+    opened, firsts, switches, labels = [], [], [], {}
     for info in files:
         if info["sub"]:
             continue
         first = info["requests"][:1]
         if first and not info["fork"] and owner[first[0]["id"]][1] is info:
             opened.append((info["session"], context(first[0])))
+            firsts.append(first[0])
         previous = None
         for request in info["requests"]:
             # [nqdev] bản sao trong file fork không phải một lần chạy thật nên cắt chuỗi so sánh
@@ -162,6 +181,7 @@ def analyze(log_dir):
     return {
         "all": everything["all"], "models": models, "kinds": kinds, "sessions": sessions,
         "opened": sorted(opened), "switches": switches, "labels": labels,
+        "requests": [(info["session"], request) for _, info, request in owner.values()], "firsts": firsts,
         "range": (times[0], times[-1]) if times else None, "files": len(files),
         "bad_lines": stats["bad_lines"],
         "skipped": len({k for k in stats["skipped"] if not (isinstance(k, str) and k in owner)}),
@@ -255,6 +275,162 @@ def render(data):
     return "\n".join(out) + "\n"
 
 
+def fetch_prices():
+    """Trả về (bảng giá, None) hoặc (None, lý do ngắn). Chỉ tải về, không gửi gì từ log."""
+    query = urllib.request.Request(PRICES_URL, headers={"User-Agent": "token-report"})
+    try:
+        with urllib.request.urlopen(query, timeout=30) as response:
+            prices = json.load(response)
+    except Exception as error:  # [nqdev] chi phí là phần phụ; chỉ giữ tên lỗi để không lộ proxy/đường dẫn
+        return None, type(error).__name__
+    providers = prices.values() if isinstance(prices, dict) else ()
+    if any(isinstance(p, dict) and isinstance(p.get("models"), dict) for p in providers):
+        return prices, None
+    return None, "dữ liệu sai cấu trúc"
+
+
+def model_id(raw):
+    return re.sub(r"\[[^\]]*\]$", "", raw.rsplit("/", 1)[-1]).lower()
+
+
+def find_cost(prices, name):
+    """Trả về mục cost của model ở provider của hãng, None nếu không xác định được."""
+    vendor = next((v for v, prefixes in VENDORS.items() if name.startswith(prefixes)), None)
+    provider = prices.get(vendor)
+    models = provider.get("models") if isinstance(provider, dict) else None
+    if not isinstance(models, dict):
+        return None
+    for key, model in models.items():
+        if key.lower() == name:
+            return model.get("cost") if isinstance(model, dict) else None
+    return None
+
+
+def price(value):
+    # [nqdev] dữ liệu ngoài: loại bool, số âm, NaN và số lớn đến mức tràn float
+    return value if type(value) in (int, float) and 0 <= value <= 1e9 else None
+
+
+def rates(cost, prompt):
+    """Bảng giá áp dụng cho một độ dài prompt; {} khi cấu trúc lạ."""
+    if not isinstance(cost, dict):
+        return {}
+    tiers = cost.get("tiers", [])
+    if not isinstance(tiers, list):
+        return {}
+    chosen, above = cost, -1
+    for item in tiers:
+        tier = item.get("tier") if isinstance(item, dict) else None
+        if not isinstance(tier, dict):
+            return {}
+        if tier.get("type") != "context":
+            continue
+        size = price(tier.get("size"))
+        if size is None:
+            return {}
+        if prompt > size > above:
+            chosen, above = item, size
+    return chosen
+
+
+def charge(request, cost, claude):
+    """Số token và USD theo từng loại trong KINDS; USD là None khi thiếu giá cho loại có token."""
+    rate = rates(cost, context(request))
+    base, write = price(rate.get("input")), price(rate.get("cache_write"))
+    # [nqdev] models.dev chỉ có giá cache 5 phút; Claude API tính cache 1 giờ bằng 2 lần input
+    hour = (None if base is None else 2 * base) if claude else write
+    tokens = (request["input"], request["output"], request["read"], request["w5m"], request["w1h"],
+              request["create"] - request["w5m"] - request["w1h"])
+    unit = (base, price(rate.get("output")), price(rate.get("cache_read")), write, hour, write)
+    if any(n and u is None for n, u in zip(tokens, unit)):
+        return tokens, None
+    return tokens, [n * u / 1e6 if n else 0.0 for n, u in zip(tokens, unit)]
+
+
+def estimate(data, prices):
+    result = {"total": 0.0, "count": 0, "models": {}, "sessions": {}, "unpriced": {},
+              "tokens": [0] * len(KINDS), "kinds": [0.0] * len(KINDS), "firsts": []}
+    costs = {}
+
+    def bill(request):
+        name = model_id(request["raw"])
+        if name not in costs:
+            costs[name] = find_cost(prices, name)
+        if costs[name] is None:
+            return None, None
+        return charge(request, costs[name], name.startswith("claude-"))
+
+    for session, request in data["requests"]:
+        tokens, usd_ = bill(request)
+        if usd_ is None:
+            add(result["unpriced"], request["model"], request)
+            continue
+        value = sum(usd_)
+        result["total"] += value
+        result["count"] += 1
+        result["tokens"] = [a + b for a, b in zip(result["tokens"], tokens)]
+        result["kinds"] = [a + b for a, b in zip(result["kinds"], usd_)]
+        for group, key in (("models", request["model"]), ("sessions", session)):
+            row = result[group].setdefault(key, [0, 0.0])
+            row[0] += 1
+            row[1] += value
+    for request in data["firsts"]:
+        usd_ = bill(request)[1]
+        if usd_ is not None:
+            result["firsts"].append(sum(usd_))
+    return result
+
+
+def usd(value):
+    if 0 < value < 0.01:
+        return f"${value:.{1 - math.floor(math.log10(value))}f}"
+    return f"${value:,.2f}"
+
+
+def cost_table(label, groups, limit=None):
+    ranked = sorted(groups.items(), key=lambda g: (-g[1][1], g[0]))[:limit]
+    return table([label, "Request", "USD"],
+                 [[clean(name[:8] if limit else name), count, usd(value)] for name, (count, value) in ranked])
+
+
+def render_cost(data, prices, error=None):
+    out = ["## Báo cáo 3: Chi phí ước tính (USD)"]
+    if prices is None:
+        return "\n".join(out + [f"Không lấy được giá từ {PRICES_URL} ({error})."]) + "\n"
+    result = estimate(data, prices)
+    missing = result["unpriced"].values()
+    gap = (f"{sum(r['count'] for r in missing):,} request ({sum(map(total, missing)):,} token) không có giá"
+           if missing else "")
+    if result["count"]:
+        head = f"**Tổng ước tính: {usd(result['total'])}** cho {result['count']:,} request"
+        head += f", **chưa gồm** {gap}." if gap else "."
+    else:
+        head = f"**Không có tổng:** {gap}."
+    out += [head, "",
+            "Đây là quy đổi theo giá API công khai, **không phải hoá đơn**; dùng gói thuê bao thì số tiền "
+            "thật trả khác. Giá hiện tại được áp cho mọi request cũ. Chỉ tính request có usage trong log; "
+            "Claude Code có thể đã dùng nhiều token hơn.",
+            f"Nguồn giá: {PRICES_URL}, lấy ngày {date.today().isoformat()}."]
+    if result["tokens"][-1]:
+        out.append(f"{result['tokens'][-1]:,} token cache ghi không rõ loại tính theo giá cache_write "
+                   "(5 phút); chi phí thật có thể cao hơn.")
+    if result["count"]:
+        values = result["firsts"]
+        out += ["", "### Theo model", cost_table("Model", result["models"]),
+                "", "### Theo loại token",
+                table(["Loại", "Token", "USD"],
+                      [[k, n, usd(v)] for k, n, v in zip(KINDS, result["tokens"], result["kinds"])]),
+                "", "### 10 session tốn tiền nhất (gồm subagent của session)",
+                cost_table("Session", result["sessions"], 10),
+                "", "### Mở session mới",
+                (f"Trung vị chi phí request đầu tiên: {usd(statistics.median(values))} "
+                 f"({len(values)} trên {len(data['firsts'])} session mới có giá)."
+                 if values else "Không có dữ liệu.")]
+    if gap:
+        out += ["", "### Không có giá (không nằm trong tổng)", breakdown("Model", result["unpriced"])]
+    return "\n".join(out) + "\n"
+
+
 def main(argv=None):
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8")
@@ -265,7 +441,8 @@ def main(argv=None):
     log_dir = args.log_dir or default_log_dir()
     if not log_dir.is_dir():
         fail(f"không thấy thư mục log: {log_dir}")
-    report = render(analyze(log_dir))
+    data = analyze(log_dir)
+    report = render(data) + "\n" + render_cost(data, *fetch_prices())
     args.output.parent.mkdir(parents=True, exist_ok=True)
     try:
         with open(args.output, "x", encoding="utf-8", newline="\n") as handle:

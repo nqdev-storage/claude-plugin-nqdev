@@ -1,5 +1,5 @@
 interface:
   display_name: "Token Insight"
-  short_description: "Báo cáo token của project Claude Code từ log trên máy"
+  short_description: "Báo cáo token và chi phí ước tính của project Claude Code"
 policy:
   allow_implicit_invocation: false

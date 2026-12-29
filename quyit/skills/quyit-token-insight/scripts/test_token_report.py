@@ -1,12 +1,15 @@
+import contextlib
 import importlib.util
+import io
 import json
 import os
 import re
-import subprocess
 import sys
 import tempfile
 import unittest
+import urllib.error
 from pathlib import Path
+from unittest import mock
 
 # [nqdev] không để __pycache__ rơi vào thư mục skill
 sys.dont_write_bytecode = True
@@ -14,6 +17,24 @@ SCRIPT = Path(__file__).resolve().parent / "token_report.py"
 spec = importlib.util.spec_from_file_location("token_report", SCRIPT)
 report = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(report)
+FETCH = report.fetch_prices
+M = 1_000_000
+
+
+def book(**providers):
+    return {name: {"models": {key: {"cost": cost} for key, cost in models.items()}}
+            for name, models in providers.items()}
+
+
+BASE = {"input": 4, "output": 20, "cache_read": 0.2, "cache_write": 5}
+TIERED = {"input": 0.1, "output": 0.5, "cache_read": 0.01, "cache_write": 0.125, "tiers": [
+    {"input": 9, "output": 9, "cache_read": 9, "cache_write": 9, "tier": {"type": "context", "size": 500000}},
+    {"input": 0.5, "output": 2.5, "cache_read": 0.05, "cache_write": 0.625,
+     "tier": {"type": "context", "size": 100000}}]}
+PRICES = book(anthropic={"claude-x": BASE, "claude-tier": TIERED},
+              google={"gemini-x": {"input": 2, "output": 8, "cache_read": 0, "cache_write": 3}},
+              openai={"gpt-x": {"input": 2, "output": 8}},
+              reseller={"claude-y": BASE, "gpt-y": BASE, "unknown-x": BASE})
 
 
 def owner(account):
@@ -39,6 +60,10 @@ class TokenReportTest(unittest.TestCase):
         self.root = Path(self.tmp.name)
         self.logs = self.root / "logs"
         self.logs.mkdir()
+        # [nqdev] test không được ra mạng
+        patcher = mock.patch.object(report, "fetch_prices", return_value=(PRICES, None))
+        patcher.start()
+        self.addCleanup(patcher.stop)
 
     def write(self, name, *rows):
         path = self.logs / name
@@ -49,9 +74,21 @@ class TokenReportTest(unittest.TestCase):
     def analyze(self):
         return report.analyze(self.logs)
 
-    def cli(self, *args, **kwargs):
-        return subprocess.run([sys.executable, "-I", str(SCRIPT), *map(str, args)],
-                              capture_output=True, encoding="utf-8", **kwargs)
+    def cli(self, *args):
+        """Chạy main trong tiến trình; trả về (mã lỗi hoặc 0, stdout)."""
+        out = io.TextIOWrapper(io.BytesIO(), encoding="utf-8", newline="\n")
+        code = 0
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+            try:
+                report.main([str(a) for a in args])
+            except SystemExit as error:
+                code = error.code
+        out.flush()
+        return code, out.buffer.getvalue().decode("utf-8")
+
+    def estimate(self, *rows, prices=PRICES):
+        self.write("s.jsonl", *rows)
+        return report.estimate(self.analyze(), prices)
 
     def test_duplicate_lines_count_once_and_subagent_is_separate(self):
         self.write("s-main.jsonl", req("r1"), req("r1"), req("r1"), req("r2"))
@@ -117,6 +154,15 @@ class TokenReportTest(unittest.TestCase):
         self.assertEqual((data["all"]["count"], report.total(data["all"])), (1, 15))
         self.assertEqual((data["bad_lines"], data["skipped"]), (3, 2))
 
+    def test_model_name_hides_aws_account(self):
+        arn = "arn:aws:bedrock:us-east-1:123456789012:"
+        self.write("s.jsonl", req("r1", model=arn + "inference-profile/us.anthropic.claude-x"),
+                   req("r2", model=arn + "custom"), req("r3", model="claude-haiku-4-5-20251001"))
+        data = self.analyze()
+        self.assertEqual(set(data["models"]), {"us.anthropic.claude-x", "arn:aws:bedrock:us-east-1:***:custom",
+                                               "claude-haiku-4-5-20251001"})
+        self.assertNotIn("123456789012", report.render(data) + report.render_cost(data, PRICES))
+
     def test_zero_denominator(self):
         self.write("s.jsonl", req("r1", inp=0, read=0, w5m=0, w1h=0))
         self.assertEqual(report.hit(self.analyze()["all"]), "không có dữ liệu")
@@ -125,40 +171,138 @@ class TokenReportTest(unittest.TestCase):
         self.write("abcdefgh-1234.jsonl", owner("secret-uuid-one"), req("r1"),
                    owner("secret-uuid-two"), req("r2", 1))
         target = self.root / "draft" / "report.md"
-        result = self.cli(target, "--log-dir", self.logs)
-        self.assertEqual(result.returncode, 0, result.stderr)
+        code, out = self.cli(target, "--log-dir", self.logs)
+        self.assertEqual(code, 0, out)
         text = target.read_text(encoding="utf-8")
-        self.assertEqual(result.stdout, text)
+        self.assertEqual(out, text)
         self.assertIn("| Tổng | 30 |", text)
+        self.assertTrue(text.startswith(report.render(self.analyze()) + "\n## Báo cáo 3"))
         for secret in ("secret-uuid", "user@example.com", "noi dung bi mat", "abcdefgh-", self.tmp.name):
             self.assertNotIn(secret, text)
-        again = self.cli(target, "--log-dir", self.logs)
-        self.assertNotEqual(again.returncode, 0)
+        again, _ = self.cli(target, "--log-dir", self.logs)
+        self.assertNotEqual(again, 0)
         self.assertEqual(target.read_text(encoding="utf-8"), text)
 
     def test_cli_errors_write_nothing(self):
         self.write("s.jsonl", "{hỏng")
         target = self.root / "report.md"
         for log_dir in (self.logs, self.root / "missing"):
-            result = self.cli(target, "--log-dir", log_dir)
-            self.assertNotEqual(result.returncode, 0)
-            self.assertIn("Lỗi:", result.stderr)
+            code, _ = self.cli(target, "--log-dir", log_dir)
+            self.assertIn("Lỗi:", code)
             self.assertFalse(target.exists())
 
     def test_default_log_dir_from_cwd_ignores_case(self):
         project = self.root / "My Project"
         project.mkdir()
         config = self.root / "config"
-        env = {**os.environ, "CLAUDE_CONFIG_DIR": str(config)}
-        missing = self.cli("r.md", cwd=project, env=env)
-        self.assertNotEqual(missing.returncode, 0)
-        encoded = re.sub(r"[^A-Za-z0-9]", "-", str(project.resolve())).upper()
-        self.logs = config / "projects" / encoded
-        self.write("s.jsonl", req("r1"))
-        result = self.cli("r.md", cwd=project, env=env)
-        self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertTrue((project / "r.md").is_file())
+        self.addCleanup(os.chdir, os.getcwd())
+        os.chdir(project)
+        with mock.patch.dict(os.environ, {"CLAUDE_CONFIG_DIR": str(config)}):
+            missing, _ = self.cli("r.md")
+            self.assertNotEqual(missing, 0)
+            encoded = re.sub(r"[^A-Za-z0-9]", "-", os.getcwd()).upper()
+            self.logs = config / "projects" / encoded
+            self.write("s.jsonl", req("r1"))
+            code, out = self.cli("r.md")
+            self.assertEqual(code, 0, out)
+            self.assertTrue((project / "r.md").is_file())
 
+    def assert_sums(self, result):
+        for parts in (result["kinds"], [v for _, v in result["models"].values()],
+                      [v for _, v in result["sessions"].values()]):
+            self.assertAlmostEqual(sum(parts), result["total"])
+
+    def test_cost_cache_five_minutes_and_one_hour(self):
+        result = self.estimate(req("r1", inp=M, out=M, read=M, w5m=M, w1h=M, model="anthropic/Claude-X[1m]"))
+        self.assertEqual([round(v, 6) for v in result["kinds"]], [4, 20, 0.2, 5, 8, 0])
+        self.assertAlmostEqual(result["total"], 37.2)
+        self.assertEqual(result["firsts"], [result["total"]])
+        self.assert_sums(result)
+
+    def test_cost_unknown_cache_type_uses_cache_write(self):
+        row = req("r1", inp=0, out=0, read=0, model="claude-x")
+        del row["message"]["usage"]["cache_creation"]
+        row["message"]["usage"]["cache_creation_input_tokens"] = M
+        result = self.estimate(row)
+        self.assertEqual((result["total"], result["tokens"][-1]), (5.0, M))
+        self.assertIn("1,000,000 token cache ghi không rõ loại", report.render_cost(self.analyze(), PRICES))
+
+    def test_cost_tier_per_request_and_strictly_above(self):
+        flat = dict(out=0, w5m=0, w1h=0, read=0, model="claude-tier")
+        for tokens, expected in ((100_000, 0.01), (100_001, 0.0500005), (600_000, 5.4)):
+            self.assertAlmostEqual(self.estimate(req("r1", inp=tokens, **flat))["total"], expected)
+        # [nqdev] hai request dưới ngưỡng cộng lại vượt ngưỡng vẫn tính giá thấp
+        result = self.estimate(req("r1", inp=60_000, **flat), req("r2", inp=60_000, **flat))
+        self.assertAlmostEqual(result["total"], 0.012)
+        # prompt gồm cả cache; giá 1 giờ theo input của bậc đang áp dụng
+        result = self.estimate(req("r1", inp=0, out=0, read=50_000, w5m=0, w1h=60_000, model="claude-tier"))
+        self.assertAlmostEqual(result["total"], 0.0025 + 0.06)
+
+    def test_cost_other_vendor(self):
+        result = self.estimate(req("r1", inp=M, out=M, read=M, w5m=M, w1h=M, model="gemini-x"),
+                               req("r2", inp=M, out=M, read=0, w5m=0, w1h=0, model="gpt-x"))
+        self.assertEqual([round(v, 6) for v in result["kinds"]], [4, 16, 0, 3, 3, 0])
+        self.assertEqual(result["models"], {"gemini-x": [1, 16.0], "gpt-x": [1, 10.0]})
+        self.assertAlmostEqual(result["total"], 26)
+        self.assert_sums(result)
+
+    def test_cost_without_price_is_listed_not_zeroed(self):
+        flat = dict(out=0, w5m=0, w1h=0, read=0, inp=M)
+        self.write("a.jsonl", req("r1", model="claude-y", **flat), req("r2", model="claude-x", **flat))
+        self.write("b.jsonl", req("r3", model="gpt-y", **flat), req("r4", model="unknown-x", **flat),
+                   req("r5", model="gpt-x", inp=1, out=0, read=7, w5m=0, w1h=0))
+        data = self.analyze()
+        result = report.estimate(data, PRICES)
+        self.assertEqual((result["total"], result["count"]), (4.0, 1))
+        self.assertEqual(sorted(result["unpriced"]), ["claude-y", "gpt-x", "gpt-y", "unknown-x"])
+        self.assertEqual(result["firsts"], [])
+        text = report.render_cost(data, PRICES)
+        self.assertIn("**Tổng ước tính: $4.00** cho 1 request, **chưa gồm** 4 request (3,000,008 token)", text)
+        self.assertIn("| gpt-x | 1 | 1 | 0 | 7 | 0 | 8 |", text)
+        self.assertIn("**Không có tổng:** 5 request", report.render_cost(data, {}))
+
+    def test_cost_tier_missing_a_field_does_not_fall_back(self):
+        cost = {**BASE, "tiers": [{"input": 1, "tier": {"type": "context", "size": 10}},
+                                  {"output": 1, "tier": {"type": "other"}}]}
+        result = self.estimate(req("r1", inp=100, model="claude-x"), prices=book(anthropic={"claude-x": cost}))
+        self.assertEqual((result["count"], result["unpriced"]["claude-x"]["count"]), (0, 1))
+
+    def test_cost_bad_price_data(self):
+        row = req("r1", inp=M, out=0, read=0, w5m=0, w1h=0, model="claude-x")
+        free = self.estimate(row, prices=book(anthropic={"claude-x": {"input": 0}}))
+        self.assertEqual((free["total"], free["count"]), (0.0, 1))
+        for cost in (None, [], {"input": True}, {"input": -1}, {"input": float("nan")}, {"input": "4"},
+                     {"input": 10 ** 400}, {**BASE, "tiers": {}}, {**BASE, "tiers": [1]},
+                     {**BASE, "tiers": [{"tier": {"type": "context"}}]}):
+            self.assertEqual(self.estimate(row, prices=book(anthropic={"claude-x": cost}))["count"], 0, cost)
+        for prices in ({"anthropic": []}, {"anthropic": {"models": []}}, {"anthropic": {"models": {"claude-x": 1}}}):
+            self.assertEqual(self.estimate(row, prices=prices)["count"], 0, prices)
+
+    def test_usd_keeps_small_values_visible(self):
+        self.assertEqual([report.usd(v) for v in (1234.5, 0.0123, 0.005, 0.000123, 0)],
+                         ["$1,234.50", "$0.01", "$0.0050", "$0.00012", "$0.00"])
+
+    def test_no_network_still_writes_token_report(self):
+        self.write("s.jsonl", req("r1"))
+        failure = urllib.error.URLError("proxy http://user:pw@proxy.invalid")
+        target = self.root / "r.md"
+        with mock.patch.object(report.urllib.request, "urlopen", side_effect=failure), \
+                mock.patch.object(report, "fetch_prices", FETCH):
+            code, out = self.cli(target, "--log-dir", self.logs)
+        self.assertEqual(code, 0, out)
+        self.assertTrue(out.startswith(report.render(self.analyze()) + "\n"))
+        self.assertIn("Không lấy được giá từ https://models.dev/api.json (URLError).", out)
+        self.assertNotIn("proxy", out)
+
+    def test_fetch_rejects_bad_body(self):
+        for body, reason in ((b"<html>", "JSONDecodeError"), (b"[]", "dữ liệu sai cấu trúc"),
+                             (b"{}", "dữ liệu sai cấu trúc"),
+                             (b'{"error": {"message": "x"}}', "dữ liệu sai cấu trúc")):
+            with mock.patch.object(report.urllib.request, "urlopen", return_value=io.BytesIO(body)):
+                self.assertEqual(FETCH(), (None, reason))
+        good = json.dumps(PRICES).encode()
+        with mock.patch.object(report.urllib.request, "urlopen", return_value=io.BytesIO(good)):
+            self.assertEqual(FETCH(), (PRICES, None))
 
 if __name__ == "__main__":
     unittest.main()
