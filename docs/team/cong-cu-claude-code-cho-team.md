@@ -1,6 +1,6 @@
-# 6 công cụ cho Claude Code nên cài thử
+# 7 công cụ cho Claude Code nên cài thử
 
-Mình đã chọn từ bộ công cụ đang cài trên máy ra 6 cái có ích cho việc code hằng ngày. Bạn không cần cài hết.
+Mình đã chọn từ bộ công cụ đang cài trên máy ra 7 cái có ích cho việc code hằng ngày. Bạn không cần cài hết.
 
 **Nên cài gì trước:** plugin `nqdev`. Cài mất hai lệnh, không cần token, và dùng được ngay cho việc sửa bug, review và viết mô tả MR. Sau đó chọn thêm theo nhu cầu:
 
@@ -12,6 +12,7 @@ Mình đã chọn từ bộ công cụ đang cài trên máy ra 6 cái có ích 
 | Output của git, test, grep chiếm nhiều token | [4. RTK](#_4-rtk-rút-gọn-output-của-lệnh) |
 | Nhận một codebase lạ, cần hiểu nhanh | [5. Graphify](#_5-graphify-bản-đồ-của-codebase) |
 | Muốn Claude tự mở trình duyệt kiểm tra giao diện | [6. Playwright MCP](#_6-playwright-mcp-để-claude-tự-kiểm-tra-trên-trình-duyệt) |
+| Mỗi phiên mới lại phải kể lại việc đã làm | [7. claude-memory-hub](#_7-claude-memory-hub-nhớ-việc-đã-làm-giữa-các-phiên) |
 
 Lệnh bắt đầu bằng `/` gõ trong phiên Claude Code, các lệnh còn lại gõ trong terminal.
 
@@ -135,6 +136,36 @@ Dùng thử:
 
 **Lưu ý:** chỉ dùng với môi trường dev hoặc staging và tài khoản test. Claude thao tác thật trên trang.
 
+## 7. claude-memory-hub: nhớ việc đã làm giữa các phiên
+
+Công cụ lưu lại hội thoại, file đã sửa, lỗi đã gặp và quyết định của từng phiên. Phiên sau, Claude tự nhận phần liên quan hoặc tìm lại khi bạn hỏi, nên bạn không phải kể lại từ đầu.
+
+Cần Bun.
+
+```bash
+# Windows, nếu chưa có Bun
+powershell -c "irm bun.sh/install.ps1 | iex"
+
+bunx claude-memory-hub@latest install
+bunx claude-memory-hub doctor
+```
+
+macOS và Linux cài Bun bằng `curl -fsSL https://bun.sh/install | bash`. Cài xong thì khởi động lại Claude Code.
+
+Dùng thử:
+
+```
+/mem-save Chọn JWT refresh token hết hạn sau 15 phút
+/mem-search lỗi đăng nhập
+/mem-status
+```
+
+**Lưu ý:**
+- Nó lưu toàn bộ prompt và câu trả lời vào `~/.claude-memory-hub/` trên máy bạn. Secret được che theo mẫu có sẵn nên vẫn có thể sót. Đoạn nào không muốn lưu, đặt trong `<private>...</private>`.
+- Cuối phiên, nó có thể gọi Claude (mặc định là Haiku) để tóm tắt từ một phần hội thoại, tức là có dùng quota của bạn. Tắt bằng biến môi trường `CLAUDE_MEMORY_HUB_LLM=disabled`.
+- Nó thêm 7 hook chạy ở mọi dự án. Dự án còn nhỏ và repo chỉ có code đã build, nên thử với dự án cá nhân trước, chưa nên dùng cho code có dữ liệu khách hàng.
+- Gỡ bằng `bunx claude-memory-hub uninstall`. Lệnh này giữ lại dữ liệu; muốn xoá hẳn thì tự xoá thư mục `~/.claude-memory-hub/`.
+
 ## Trước khi cài
 
 - Plugin, hook và MCP chạy với quyền của bạn trên máy. Chỉ cài từ đúng nguồn ghi ở trên.
@@ -148,3 +179,4 @@ Dùng thử:
 - [ponytail](https://github.com/DietrichGebert/ponytail)
 - [RTK](https://github.com/rtk-ai/rtk)
 - [Graphify](https://github.com/Graphify-Labs/graphify)
+- [claude-memory-hub](https://github.com/TranHoaiHung/claude-memory-hub)

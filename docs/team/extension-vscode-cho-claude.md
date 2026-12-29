@@ -1,6 +1,6 @@
-# 6 extension VS Code nên cài khi dùng Claude Code
+# 7 extension VS Code nên cài khi dùng Claude Code
 
-Khi Claude viết phần lớn code, việc của bạn chuyển sang đọc, kiểm tra và quyết định. Sáu extension dưới đây giúp phần đó nhanh hơn. Bạn không cần cài hết.
+Khi Claude viết phần lớn code, việc của bạn chuyển sang đọc, kiểm tra và quyết định. Bảy extension dưới đây giúp phần đó nhanh hơn. Bạn không cần cài hết.
 
 **Nên cài gì trước:** extension Claude Code chính thức, nếu bạn vẫn đang chạy Claude trong terminal. Sau đó chọn thêm theo nhu cầu:
 
@@ -12,6 +12,7 @@ Khi Claude viết phần lớn code, việc của bạn chuyển sang đọc, ki
 | Phải đọc log, HAR, JSON lớn trước khi hỏi Claude | [4. Dev Tools Viewer](#_4-dev-tools-viewer-đọc-log-har-json-dễ-hơn) |
 | Claude viết plan, tài liệu có sơ đồ Mermaid | [5. Offline Markdown Preview](#_5-offline-markdown-preview-xem-plan-và-tài-liệu) |
 | Muốn Claude vẽ và sửa sơ đồ | [6. Draw.io Integration](#_6-drawio-integration-sơ-đồ-claude-sửa-được) |
+| Có cả tài khoản công ty và cá nhân, hay dùng nhầm | [7. AgentPool](#_7-agentpool-tách-tài-khoản-claude-công-ty-và-cá-nhân) |
 
 Lệnh `code` gõ trong terminal. Bạn cũng có thể tìm theo ID trong tab Extensions của VS Code.
 
@@ -110,6 +111,35 @@ Mở file để xem và kéo lại bố cục nếu cần.
 
 **Lưu ý:** dùng `.drawio` thay vì `.drawio.png` để diff đọc được. Sơ đồ nhỏ thì Mermaid ở mục 5 gọn hơn.
 
+## 7. AgentPool: tách tài khoản Claude công ty và cá nhân
+
+AgentPool hiện quota của từng tài khoản Claude Code trên status bar và gán tài khoản theo workspace: dự án công ty chạy bằng tài khoản công ty, dự án riêng chạy bằng tài khoản cá nhân. Nếu bạn chỉ có một tài khoản thì không cần cài.
+
+**Lưu ý:** đọc trước khi cài.
+- Extension lưu đăng nhập của các tài khoản trên máy bạn và tự gia hạn chúng. [Tài liệu của Claude Code](https://code.claude.com/docs/en/legal-and-compliance) không cho ứng dụng bên thứ ba lưu thông tin đăng nhập Claude.ai, nên bạn cần tự cân nhắc rủi ro với tài khoản của mình.
+- Chỉ thêm tài khoản của chính bạn, không dùng chung với người khác. Hỏi người quản lý trước khi thêm tài khoản công ty.
+
+```bash
+code --install-extension tranhoaihung.agent-pool
+```
+
+Cài xong, tắt tính năng tự đổi tài khoản khi gần hết quota (mặc định đang bật). Thêm vào `settings.json` của VS Code:
+
+```json
+"agentPool.autoSwitch.enabled": false
+```
+
+Dùng thử:
+
+1. Mở dự án công ty, chạy lệnh **AgentPool: Account group for this workspace…** và tạo nhóm `Company`.
+2. Chọn tài khoản công ty cho nhóm, rồi reload cửa sổ.
+3. Gõ `/status` trong phiên Claude để kiểm tra đúng tài khoản.
+
+**Lưu ý:**
+- Theo README, extension không có server riêng và chỉ gọi tới Anthropic và OpenAI. Nó đọc quota qua endpoint không chính thức nên có thể hỏng bất cứ lúc nào.
+- Nhóm công ty không nhận `CLAUDE.md`, `settings.json` và hook cá nhân của bạn, nên Claude có thể làm việc khác với bình thường.
+- Trước khi gỡ, xoá các tài khoản bằng **AgentPool: Remove account** và tắt `agentPool.claude.handoff.enabled`. Gỡ xong, kiểm tra thư mục `~/.agent-pool/` và mục `claudeCode.environmentVariables` trong cài đặt VS Code xem còn sót gì không.
+
 ## Trước khi cài
 
 - Extension chạy với quyền của bạn trên máy. Kiểm tra đúng ID như trong bài, vì tên hiển thị có thể trùng.
@@ -124,3 +154,4 @@ Mở file để xem và kéo lại bố cục nếu cần.
 - [Dev Tools Viewer](https://marketplace.visualstudio.com/items?itemName=vihatsoftware.dev-tools-viewer)
 - [Offline Markdown Preview](https://marketplace.visualstudio.com/items?itemName=bowlerr.offline-markdown-preview)
 - [Draw.io Integration](https://marketplace.visualstudio.com/items?itemName=hediet.vscode-drawio)
+- [AgentPool](https://marketplace.visualstudio.com/items?itemName=TranHoaiHung.agent-pool)
