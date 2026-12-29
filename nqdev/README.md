@@ -2,7 +2,7 @@
 
 Bộ **skills** và **slash commands** của nqdev (QuyIT Platform) dành cho Claude Code, đóng gói thành một plugin để cài một lần dùng mọi nơi. Các skill xếp theo các giai đoạn của flow coding, từ thu thập yêu cầu tới deploy.
 
-Phiên bản plugin: **2.22.0** (2026-12-29) · 16 skill (gồm skill điều phối `nqdev-task-flow` với 4 workflow dựng sẵn) · 7 slash command.
+Phiên bản plugin: **3.19.1** (2026-12-29) · 16 skill (gồm skill điều phối `nqdev-task-flow` với 4 workflow dựng sẵn) · 7 slash command.
 
 ## Bắt đầu nhanh: workflow dựng sẵn
 
@@ -185,6 +185,7 @@ Cấu trúc của cả repo (marketplace, `docs/`, CI) xem ở [README của rep
 
 | Ngày | Thay đổi |
 |---|---|
+| 2026-12-29 | Plugin v3.19.1 (marketplace 3.19.1): nâng số version của plugin từ 2.22.0 lên bằng version marketplace. Không đổi skill hay slash command, không có thay đổi phá tương thích. |
 | 2026-12-29 | Plugin v2.22.0 (marketplace 3.19.0): `nqdev-init-agents` 1.20.0, mẫu `.claude/dev.local.jsonc` có thêm khối `git` (`username`, `base_url`, `base_dev_branch`, mặc định `develop`). `nqdev-merge-request-writer` 1.2.0, không truyền `--base` thì dùng `git.base_dev_branch` nếu nhánh đó tồn tại, không thì dò nhánh mặc định như trước; chế độ `mr` nêu nhánh gốc đã dùng và lấy từ đâu. File `dev.local` đã có không bị sửa, muốn dùng thì tự thêm khối `git`. Không thêm hay bỏ skill và slash command. |
 | 2026-12-28 | Plugin v2.21.0 (marketplace 3.16.0): `nqdev-write-plan` 1.16.0, plan Pre trên 2h nhân hệ số 0.3 vào giờ AI và giữ nguyên giờ DEV, nên ước lượng thấp hơn trước; việc lặp cùng khuôn (từ 3 phần) tính đủ phần đầu, mỗi phần sau 25%. Giữ hệ số 1 khi AI không tự kiểm tra được, tích hợp thiếu tài liệu, thanh toán/bảo mật hoặc yêu cầu chưa chốt. Hàng Tổng ghi `hệ số AI`. Không áp dụng cho `nqdev-requirement-estimator`; plan cũ không phải sửa. Không thêm hay bỏ skill và slash command. |
 | 2026-12-28 | Plugin v2.20.0 (marketplace 3.15.0): `nqdev-write-plan` 1.15.0, bảng Tiến độ của plan Pre có dòng `DEV review` (số phút do DEV cho, không có thì ghi `chưa đo`), hàng Tổng tách phút AI và DEV; frontmatter thêm `estimated_ai_hours`, `estimated_dev_hours`, `estimate_baseline` để so estimate với thực tế theo từng phần. `time_spent_hours` nay gồm cả DEV review. `nqdev-task-flow` 1.12.0 hỏi số phút review ngay ở điểm duyệt. Plan cũ không phải sửa. Không thêm hay bỏ skill và slash command. |
