@@ -112,7 +112,44 @@ class TokenReportTest(unittest.TestCase):
         self.assertEqual(data["all"]["count"], 2)
         self.assertEqual(data["sessions"]["b-origin"]["count"], 1)
         self.assertEqual(data["opened"], [("b-origin", 13)])
-        self.assertEqual(data["switches"], [])
+        # tài khoản "trước" lấy từ file gốc dù file fork ghi chủ mới ở đầu
+        self.assertEqual([(s, b["account"], b["id"], a["account"], a["id"]) for s, b, a in data["switches"]],
+                         [("a-fork", "u1", "r1", "u2", "r2")])
+        self.assertEqual(data["reopens"], [])
+        self.assertIn("Không có dữ liệu để so sánh.", report.render(data))
+
+    def test_fork_same_account_is_a_control_not_a_switch(self):
+        self.write("a.jsonl", owner("u1"), req("r1", read=500))
+        self.write("b.jsonl", owner("u1"), req("r1", read=500, fork=True), req("r2", 7, read=20), req("r3", 8))
+        # bảng đối chứng vẫn hiện khi không có lần đổi nào
+        self.assertIn("| b | A → A | 500 → 20 |", report.render(self.analyze()))
+        self.write("c.jsonl", owner("u2"), req("r2", 7, read=20, fork=True), req("r4", 9))
+        data = self.analyze()
+        self.assertEqual([(s, b["id"], a["id"]) for s, b, a in data["reopens"]], [("b", "r1", "r2")])
+        self.assertEqual([(s, b["id"], a["id"]) for s, b, a in data["switches"]], [("c", "r2", "r4")])
+        self.assertIn("(đối chứng)\n| Session | Tài khoản |", report.render(data))
+        self.assertIn("| b | A → A | 500 → 20 | 9 → 9 | 7.0 phút | model-x → model-x | - |", report.render(data))
+
+    def test_nested_fork_counts_each_switch_once(self):
+        self.write("a.jsonl", owner("u1"), req("r1"))
+        self.write("b.jsonl", owner("u2"), req("r1", fork=True), req("r2", 1))
+        self.write("c.jsonl", owner("u3"), req("r1", fork=True), req("r2", 1, fork=True), req("r3", 2), req("r4", 3))
+        data = self.analyze()
+        self.assertEqual([(s, b["id"], a["id"]) for s, b, a in data["switches"]],
+                         [("b", "r1", "r2"), ("c", "r2", "r3")])
+        self.assertEqual(data["reopens"], [])
+
+    def test_fork_with_unknown_origin_account_is_not_guessed(self):
+        self.write("a.jsonl", req("r1"))
+        self.write("b.jsonl", owner("u2"), req("r1", fork=True), req("r2", 1))
+        self.write("c.jsonl", owner("u1"), req("gone", fork=True), owner("u2"), req("r3", 2))
+        # r5 không rõ tài khoản nên r4 và r6 không phải cặp liền nhau
+        self.write("d.jsonl", owner("u1"), req("r4"))
+        self.write("e.jsonl", req("r4", fork=True), req("r5", 1), owner("u2"), req("r6", 2))
+        # dòng chép không có forkedFrom thì không chắc là mở lại session
+        self.write("f.jsonl", owner("u1"), req("r4"), req("r7", 3))
+        data = self.analyze()
+        self.assertEqual((data["switches"], data["reopens"]), ([], []))
 
     def test_fork_with_deleted_origin_keeps_requests(self):
         for name in ("b-fork.jsonl", "a-fork.jsonl"):

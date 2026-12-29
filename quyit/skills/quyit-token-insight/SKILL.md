@@ -3,7 +3,7 @@ name: quyit-token-insight
 description: "Dùng khi người dùng gõ /quyit-token-insight hoặc nói \"báo cáo token\", \"chi phí token của project này\", \"mở session mới tốn bao nhiêu token\". Đọc log Claude Code của project đang mở (toàn bộ thời gian còn lại), xuất báo cáo Markdown vào draft/: hiệu quả token, token khi mở session mới và khi đổi tài khoản giữa session, chi phí USD ước tính theo giá models.dev. Chạy tường minh vì ghi file. Không dùng để xem hoá đơn, gộp nhiều project hay lọc theo ngày."
 license: Apache-2.0
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: 1.1.0
+version: 1.1.1
 author: Nguyễn Quý
 created_date: 2026-12-29
 updated_date: 2026-12-29
@@ -11,7 +11,7 @@ allowed-tools: Read Edit Glob Bash(python:*) Bash(python3:*) Bash(git check-igno
 disable-model-invocation: true
 metadata:
   author: Nguyễn Quý
-  version: "1.1.0"
+  version: "1.1.1"
   created_date: "2026-12-29"
   updated_date: "2026-12-29"
 ---
@@ -37,14 +37,14 @@ Script tính mọi con số; AI chỉ đọc kết quả và viết nhận xét.
 7. Tóm tắt trong chat: đường dẫn file, tổng token, cache hit, tổng chi phí ước tính (kèm phần chưa gồm vì không có giá, hoặc "không lấy được giá"), trung vị khi mở session mới, số lần đổi tài khoản, số dòng bị bỏ qua.
 
 ## Quy tắc nhận xét
-- Không khẳng định "đổi tài khoản làm mất cache". Đó là giả thuyết: không có lần đổi nào thì nói "không có dữ liệu"; có thì chỉ nêu số đo, và bỏ qua dòng "có nguyên nhân khác" khi rút nhận xét.
+- Không khẳng định "đổi tài khoản làm mất cache". Đó là giả thuyết: không có lần đổi nào thì nói "không có dữ liệu"; có thì chỉ nêu số đo kèm số đối chứng (hoặc nói không có đối chứng), và bỏ qua dòng "có nguyên nhân khác" khi rút nhận xét.
 - Chi phí là ước tính theo giá API công khai: không gọi là hoá đơn hay số tiền đã trả.
 
 ## Giới hạn (nêu cho người dùng khi liên quan)
 - "Toàn bộ thời gian" chỉ là phần log còn lại; Claude Code có thể đã xoá log cũ.
 - Định dạng JSONL là nội bộ của Claude Code, có thể đổi theo phiên bản.
 - Token mở session mới gồm cả tin nhắn đầu tiên của người dùng.
-- Phần đổi tài khoản dựa trên bản ghi `session-owner`, mới kiểm bằng dữ liệu giả lập.
+- Phần đổi tài khoản dựa trên bản ghi `session-owner` và dòng chép trong file fork; file log gốc đã bị xoá thì không tính được lần đổi đó. Bảng đối chứng chỉ gồm các lần mở lại tạo file fork, thường có rất ít mẫu.
 - Log không ghi đủ mọi token Claude Code đã dùng: so với bản ghi `cost-state` do Claude Code tự tính, chi phí theo log của vài session đã kiểm thấp hơn khoảng 15 đến 20%. Coi số token là mức tối thiểu.
 - Chi phí áp giá hiện tại trên models.dev cho mọi request cũ; chưa tính hệ số của fast mode, Batch, `inference_geo`, hay phí tool phía server.
 - Model Claude dùng giá provider `anthropic`, model khác dùng giá của hãng làm ra nó; không khớp chính xác ID hoặc thiếu giá cho loại token đã dùng thì request "không có giá", không nằm trong tổng.

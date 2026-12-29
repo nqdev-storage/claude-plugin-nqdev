@@ -152,7 +152,7 @@ def analyze(log_dir):
         add(kinds, "subagent" if info["sub"] else "session chính", request)
         add(sessions, info["session"], request)
 
-    opened, firsts, switches, labels = [], [], [], {}
+    opened, firsts, switches, reopens, labels = [], [], [], [], {}
     for info in files:
         if info["sub"]:
             continue
@@ -160,27 +160,33 @@ def analyze(log_dir):
         if first and not info["fork"] and owner[first[0]["id"]][1] is info:
             opened.append((info["session"], context(first[0])))
             firsts.append(first[0])
-        previous = None
+        previous, reopened = None, False
         for request in info["requests"]:
-            # [nqdev] bản sao trong file fork không phải một lần chạy thật nên cắt chuỗi so sánh
             if request["copy"] or owner[request["id"]][1] is not info:
-                previous = None
+                # [nqdev] file fork có thể ghi chủ mới trước các dòng chép nên tài khoản phải lấy từ dòng gốc
+                origin = owner[request["id"]][2]
+                previous = origin if origin["account"] and not origin["copy"] else None
+                reopened = request["copy"]
                 continue
             if not request["account"]:
+                previous = None
                 continue
             if previous and previous["account"] != request["account"]:
                 switches.append((info["session"], previous, request))
-            previous = request
+            elif previous and reopened:
+                reopens.append((info["session"], previous, request))
+            previous, reopened = request, False
 
     times = sorted(r["time"] for _, _, r in owner.values() if r["time"])
-    switches.sort(key=lambda s: (s[2]["time"].timestamp() if s[2]["time"] else 0, s[0]))
-    for _, before, after in switches:
+    for pairs in (switches, reopens):
+        pairs.sort(key=lambda s: (s[2]["time"].timestamp() if s[2]["time"] else 0, s[0]))
+    for _, before, after in switches + reopens:
         for account in (before["account"], after["account"]):
             labels.setdefault(account, chr(65 + len(labels)) if len(labels) < 26 else f"TK{len(labels) + 1}")
 
     return {
         "all": everything["all"], "models": models, "kinds": kinds, "sessions": sessions,
-        "opened": sorted(opened), "switches": switches, "labels": labels,
+        "opened": sorted(opened), "switches": switches, "reopens": reopens, "labels": labels,
         "requests": [(info["session"], request) for _, info, request in owner.values()], "firsts": firsts,
         "range": (times[0], times[-1]) if times else None, "files": len(files),
         "bad_lines": stats["bad_lines"],
@@ -206,6 +212,24 @@ def breakdown(label, groups, limit=None):
         [label, "Request", "Input", "Output", "Cache read", "Cache creation", "Tổng", "Cache hit"],
         [[clean(name[:8] if limit else name), r["count"], r["input"], r["output"], r["read"],
           r["create"], total(r), hit(r)] for name, r in ranked])
+
+
+def pair_table(pairs, labels):
+    rows = []
+    for session, before, after in pairs:
+        gap = (after["time"] - before["time"]).total_seconds() if before["time"] and after["time"] else None
+        causes = []
+        if gap is not None and gap > 3600:
+            causes.append("cách hơn 1 giờ")
+        if before["model"] != after["model"]:
+            causes.append("đổi model")
+        rows.append([
+            clean(session[:8]), f"{labels[before['account']]} → {labels[after['account']]}",
+            f"{before['read']:,} → {after['read']:,}", f"{before['create']:,} → {after['create']:,}",
+            "không rõ" if gap is None else f"{gap / 60:,.1f} phút",
+            f"{before['model']} → {after['model']}",
+            "có nguyên nhân khác: " + ", ".join(causes) if causes else "-"])
+    return table(["Session", "Tài khoản", "Cache read", "Cache creation", "Khoảng cách", "Model", "Ghi chú"], rows)
 
 
 def render(data):
@@ -247,31 +271,20 @@ def render(data):
                 table(["Session", "Token"], [[clean(s[:8]), v] for s, v in data["opened"]])]
     else:
         out.append("Không có dữ liệu.")
-    out += ["", "### Đổi tài khoản trong cùng session"]
+    out += ["", "### Đổi tài khoản giữa session"]
     if data["switches"]:
-        rows = []
-        for session, before, after in data["switches"]:
-            gap = (after["time"] - before["time"]).total_seconds() if before["time"] and after["time"] else None
-            causes = []
-            if gap is not None and gap > 3600:
-                causes.append("cách hơn 1 giờ")
-            if before["model"] != after["model"]:
-                causes.append("đổi model")
-            rows.append([
-                clean(session[:8]),
-                f"{data['labels'][before['account']]} → {data['labels'][after['account']]}",
-                f"{before['read']:,} → {after['read']:,}", f"{before['create']:,} → {after['create']:,}",
-                "không rõ" if gap is None else f"{gap / 60:,.1f} phút",
-                f"{before['model']} → {after['model']}",
-                "có nguyên nhân khác: " + ", ".join(causes) if causes else "-"])
-        out += [f"{len(rows)} lần đổi. Mỗi ô là request ngay trước → ngay sau.", "",
-                table(["Session", "Tài khoản", "Cache read", "Cache creation", "Khoảng cách", "Model", "Ghi chú"], rows),
+        out += [f"{len(data['switches'])} lần đổi. Mỗi ô là request ngay trước → ngay sau. "
+                "Session là file log chứa request ngay sau.", "",
+                pair_table(data["switches"], data["labels"]),
                 "",
                 "Số đo này chưa đủ để kết luận đổi tài khoản làm mất cache: cache cũng mất khi hết hạn "
-                "(loại 5m chỉ giữ khoảng 5 phút) hoặc khi đổi model."]
+                "(loại 5m chỉ giữ khoảng 5 phút) hoặc khi đổi model. Đổi tài khoản thường đi kèm "
+                "mở lại session, mà bản thân việc mở lại cũng có thể làm mất cache."]
     else:
         out.append("Không có dữ liệu: không thấy lần đổi tài khoản nào trong log."
                    + ("" if data["has_account"] else " Log không ghi thông tin tài khoản."))
+    out += ["", "### Mở lại session, không đổi tài khoản (đối chứng)",
+            pair_table(data["reopens"], data["labels"]) if data["reopens"] else "Không có dữ liệu để so sánh."]
     return "\n".join(out) + "\n"
 
 

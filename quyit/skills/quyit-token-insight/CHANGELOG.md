@@ -2,6 +2,14 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/), phiên bản theo Semantic Versioning.
 
+## [1.1.1] — 2026-12-29
+
+### Fixed
+- Báo cáo 2 bỏ sót lần đổi tài khoản khi Claude Code mở lại session ở file log mới dạng fork (lỗi có từ 1.0.0). Nay so request gốc cuối cùng với request đầu tiên sau khi fork.
+
+### Added
+- Bảng đối chứng "Mở lại session, không đổi tài khoản" và cảnh báo rằng việc mở lại session cũng có thể làm mất cache.
+
 ## [1.1.0] — 2026-12-29
 
 ### Added
