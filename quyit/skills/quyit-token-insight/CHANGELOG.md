@@ -2,6 +2,11 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/), phiên bản theo Semantic Versioning.
 
+## [1.1.2] — 2026-12-30
+
+### Changed
+- Viết lại vài chuỗi nhiều dòng và lệnh import theo cảnh báo Code quality của GitHub. Nội dung báo cáo không đổi.
+
 ## [1.1.1] — 2026-12-29
 
 ### Fixed

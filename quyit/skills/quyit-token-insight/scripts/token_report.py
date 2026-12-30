@@ -260,8 +260,8 @@ def render(data):
         "",
         "## Báo cáo 2: Token tiêu hao",
         "### Mở session mới",
-        "Token ngữ cảnh (input + cache read + cache creation) của request đầu tiên mỗi session chính, "
-        "không tính session fork. **Con số này gồm cả tin nhắn đầu tiên của người dùng.**",
+        ("Token ngữ cảnh (input + cache read + cache creation) của request đầu tiên mỗi session chính, "
+         "không tính session fork. **Con số này gồm cả tin nhắn đầu tiên của người dùng.**"),
         "",
     ]
     values = [value for _, value in data["opened"]]
@@ -277,9 +277,9 @@ def render(data):
                 "Session là file log chứa request ngay sau.", "",
                 pair_table(data["switches"], data["labels"]),
                 "",
-                "Số đo này chưa đủ để kết luận đổi tài khoản làm mất cache: cache cũng mất khi hết hạn "
-                "(loại 5m chỉ giữ khoảng 5 phút) hoặc khi đổi model. Đổi tài khoản thường đi kèm "
-                "mở lại session, mà bản thân việc mở lại cũng có thể làm mất cache."]
+                ("Số đo này chưa đủ để kết luận đổi tài khoản làm mất cache: cache cũng mất khi hết hạn "
+                 "(loại 5m chỉ giữ khoảng 5 phút) hoặc khi đổi model. Đổi tài khoản thường đi kèm "
+                 "mở lại session, mà bản thân việc mở lại cũng có thể làm mất cache.")]
     else:
         out.append("Không có dữ liệu: không thấy lần đổi tài khoản nào trong log."
                    + ("" if data["has_account"] else " Log không ghi thông tin tài khoản."))
@@ -420,9 +420,9 @@ def render_cost(data, prices, error=None):
     else:
         head = f"**Không có tổng:** {gap}."
     out += [head, "",
-            "Đây là quy đổi theo giá API công khai, **không phải hoá đơn**; dùng gói thuê bao thì số tiền "
-            "thật trả khác. Giá hiện tại được áp cho mọi request cũ. Chỉ tính request có usage trong log; "
-            "Claude Code có thể đã dùng nhiều token hơn.",
+            ("Đây là quy đổi theo giá API công khai, **không phải hoá đơn**; dùng gói thuê bao thì số tiền "
+             "thật trả khác. Giá hiện tại được áp cho mọi request cũ. Chỉ tính request có usage trong log; "
+             "Claude Code có thể đã dùng nhiều token hơn."),
             f"Nguồn giá: {PRICES_URL}, lấy ngày {date.today().isoformat()}."]
     if result["tokens"][-1]:
         out.append(f"{result['tokens'][-1]:,} token cache ghi không rõ loại tính theo giá cache_write "

@@ -6,10 +6,9 @@ import os
 import re
 import sys
 import tempfile
-import unittest
 import urllib.error
 from pathlib import Path
-from unittest import mock
+from unittest import TestCase, main, mock
 
 # [nqdev] không để __pycache__ rơi vào thư mục skill
 sys.dont_write_bytecode = True
@@ -53,7 +52,7 @@ def req(rid, minute=0, inp=1, out=2, read=3, w5m=4, w1h=5, model="model-x", fork
     return row
 
 
-class TokenReportTest(unittest.TestCase):
+class TokenReportTest(TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
@@ -342,4 +341,4 @@ class TokenReportTest(unittest.TestCase):
             self.assertEqual(FETCH(), (PRICES, None))
 
 if __name__ == "__main__":
-    unittest.main()
+    main()

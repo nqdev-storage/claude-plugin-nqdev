@@ -3,17 +3,17 @@ name: quyit-token-insight
 description: "Dùng khi người dùng gõ /quyit-token-insight hoặc nói \"báo cáo token\", \"chi phí token của project này\", \"mở session mới tốn bao nhiêu token\". Đọc log Claude Code của project đang mở (toàn bộ thời gian còn lại), xuất báo cáo Markdown vào draft/: hiệu quả token, token khi mở session mới và khi đổi tài khoản giữa session, chi phí USD ước tính theo giá models.dev. Chạy tường minh vì ghi file. Không dùng để xem hoá đơn, gộp nhiều project hay lọc theo ngày."
 license: Apache-2.0
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: 1.1.1
+version: 1.1.2
 author: Nguyễn Quý
 created_date: 2026-12-29
-updated_date: 2026-12-29
+updated_date: 2026-12-30
 allowed-tools: Read Edit Glob Bash(python:*) Bash(python3:*) Bash(git check-ignore:*)
 disable-model-invocation: true
 metadata:
   author: Nguyễn Quý
-  version: "1.1.1"
+  version: "1.1.2"
   created_date: "2026-12-29"
-  updated_date: "2026-12-29"
+  updated_date: "2026-12-30"
 ---
 
 # quyit-token-insight
