@@ -22,7 +22,7 @@ Plugin Claude Code của QuyIT, nằm trong marketplace `nqdev-marketplace`. Hi�
 - Công cụ: chế độ mặc định chỉ đọc; `--run` sửa file theo plan. Mẫu lệnh nằm ở `templates/goal-prompt.md`.
 - Chỉ chạy tường minh (`disable-model-invocation: true`).
 
-`quyit-token-insight` (1.1.1):
+`quyit-token-insight` (1.1.2):
 - Không có tham số. Chạy ở thư mục gốc của project cần xem.
 - Yêu cầu: Python 3.8 trở lên và log Claude Code của project trên máy đang dùng (`~/.claude/projects/`, hoặc theo `CLAUDE_CONFIG_DIR`).
 - Chi phí USD ước tính theo giá công khai ở [models.dev](https://models.dev/) (model Claude dùng giá Claude API), cần mạng; không có mạng thì vẫn có báo cáo token. Đây không phải hoá đơn.
@@ -60,6 +60,7 @@ Sau mỗi lần sửa chạy `/reload-plugins`.
 
 | Ngày | Thay đổi |
 |---|---|
+| 2026-12-30 | Plugin v1.4.2 (marketplace 3.20.1): `quyit-token-insight` 1.1.2, viết lại vài chuỗi nhiều dòng và lệnh import theo cảnh báo Code quality của GitHub, nội dung báo cáo không đổi. Hiện có 3 skill, 0 command, 0 agent. |
 | 2026-12-29 | Plugin v1.4.1 (marketplace 3.18.1): `quyit-token-insight` 1.1.1 sửa lỗi báo cáo bỏ sót lần đổi tài khoản khi Claude Code mở lại session ở file log mới, thêm bảng đối chứng các lần mở lại không đổi tài khoản. Hiện có 3 skill, 0 command, 0 agent. |
 | 2026-12-29 | Plugin v1.4.0 (marketplace 3.18.0): `quyit-token-insight` 1.1.0 thêm báo cáo chi phí USD ước tính theo giá models.dev (cần mạng; mất mạng vẫn có báo cáo token), và không đưa AWS account ID vào báo cáo. Hiện có 3 skill, 0 command, 0 agent. |
 | 2026-12-29 | Plugin v1.3.0 (marketplace 3.17.0): thêm skill `quyit-token-insight` 1.0.0, báo cáo hiệu quả token của project và token tiêu hao khi mở session mới, khi đổi tài khoản giữa session. Hiện có 3 skill, 0 command, 0 agent. |
