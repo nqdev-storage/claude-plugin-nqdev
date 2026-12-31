@@ -3,7 +3,7 @@ name: quyit-plan-to-goal
 description: 'Dùng khi người dùng gõ /quyit-plan-to-goal [file plan] [--run] hoặc nói "giao plan cho goal", "chạy plan bằng /goal", "tạo lệnh goal cho plan", "đưa plan vào goal". Kiểm tra plan trong plans/ (do nqdev-write-plan tạo) rồi dựng lệnh /goal theo mẫu cố định. Mặc định chỉ in lệnh để người dùng tự dán, không ghi file. Tham số: đường dẫn plan (tùy chọn, bỏ trống thì liệt kê plan approved/in_progress để chọn); --run: sau khi kiểm tra plan thì làm theo nội dung mẫu ngay trong phiên hiện tại (sửa file theo plan, cập nhật bảng Tiến độ), không in lệnh. Không dùng để viết hoặc cập nhật plan (nqdev-write-plan) hay điều phối từng bước có duyệt (nqdev-task-flow).'
 license: Apache-2.0
 compatibility: Claude Code, OpenCode, Gemini CLI, Codex CLI, Claude.ai
-version: 1.2.0
+version: 1.2.1
 author: Nguyễn Quý
 created_date: 2026-12-24
 updated_date: 2026-12-31
@@ -12,7 +12,7 @@ argument-hint: "[--run] [plans/FILE.md]"
 disable-model-invocation: true
 metadata:
   author: Nguyễn Quý
-  version: "1.2.0"
+  version: "1.2.1"
   created_date: "2026-12-24"
   updated_date: "2026-12-31"
 ---
@@ -58,6 +58,7 @@ Khi goal đang chạy, terminal hiện `◎ /goal active` kèm thời gian; số
 
 ## Nguyên tắc
 
+- Luôn trả lời bằng tiếng Việt (lời dẫn, câu hỏi, lý do dừng, ghi chú), kể cả khi plan hoặc phiên dùng ngôn ngữ khác; giữ nguyên thuật ngữ kỹ thuật, lệnh và đường dẫn.
 - Chế độ mặc định chỉ đọc: không sửa plan, không ghi file, không cài công cụ bên thứ ba.
 - `--run` được sửa file theo plan và cập nhật bảng Tiến độ; mọi thao tác ghi vẫn phải xin quyền như thường.
 - Không đổi câu chữ của mẫu ngoài đường dẫn plan.

@@ -2,6 +2,11 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/), phiên bản theo Semantic Versioning.
 
+## [1.2.1] — 2026-12-31
+
+### Changed
+- Luôn trả lời bằng tiếng Việt, kể cả khi plan hoặc phiên dùng ngôn ngữ khác.
+
 ## [1.2.0] — 2026-12-31
 
 ### Added
