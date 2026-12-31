@@ -16,7 +16,7 @@ Plugin Claude Code của QuyIT, nằm trong marketplace `nqdev-marketplace`. Hi�
 - `scripts/check_pages.py` kiểm tra ngắt trang cần PyMuPDF, là tùy chọn, không tự cài.
 - Chỉ chạy tường minh (`disable-model-invocation: true`) vì ghi file PDF và chạy trình duyệt.
 
-`quyit-plan-to-goal` (1.2.0):
+`quyit-plan-to-goal` (1.2.1):
 - Tham số: đường dẫn plan (tùy chọn); bỏ trống thì liệt kê plan `approved`/`in_progress` trong `plans/` để chọn.
 - `--run`: kiểm tra plan xong thực hiện plan ngay trong phiên hiện tại theo nội dung mẫu. Không gọi `/goal` thật nên không có Stop hook giữ phiên; dừng giữa chừng thì gọi lại với `--run`.
 - Công cụ: chế độ mặc định chỉ đọc; `--run` sửa file theo plan. Mẫu lệnh nằm ở `templates/goal-prompt.md`.
@@ -61,6 +61,7 @@ Sau mỗi lần sửa chạy `/reload-plugins`.
 
 | Ngày | Thay đổi |
 |---|---|
+| 2026-12-31 | Plugin v1.5.1 (marketplace 3.21.1): `quyit-plan-to-goal` 1.2.1 luôn trả lời bằng tiếng Việt, kể cả khi plan hoặc phiên dùng ngôn ngữ khác. Hiện có 3 skill, 0 command, 0 agent. |
 | 2026-12-31 | Plugin v1.5.0 (marketplace 3.21.0): `quyit-plan-to-goal` 1.2.0, chế độ mặc định in thêm hướng dẫn xem (`/goal`) và hủy (`/goal clear`) goal sau khối lệnh. Hiện có 3 skill, 0 command, 0 agent. |
 | 2026-12-30 | Plugin v1.4.2 (marketplace 3.20.1): `quyit-token-insight` 1.1.2, viết lại vài chuỗi nhiều dòng và lệnh import theo cảnh báo Code quality của GitHub, nội dung báo cáo không đổi. Hiện có 3 skill, 0 command, 0 agent. |
 | 2026-12-29 | Plugin v1.4.1 (marketplace 3.18.1): `quyit-token-insight` 1.1.1 sửa lỗi báo cáo bỏ sót lần đổi tài khoản khi Claude Code mở lại session ở file log mới, thêm bảng đối chứng các lần mở lại không đổi tài khoản. Hiện có 3 skill, 0 command, 0 agent. |

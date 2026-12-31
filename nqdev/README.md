@@ -2,7 +2,7 @@
 
 Bộ **skills** và **slash commands** của nqdev (QuyIT Platform) dành cho Claude Code, đóng gói thành một plugin để cài một lần dùng mọi nơi. Các skill xếp theo các giai đoạn của flow coding, từ thu thập yêu cầu tới deploy.
 
-Phiên bản plugin: **3.21.0** (2026-12-31) · 16 skill (gồm skill điều phối `nqdev-task-flow` với 4 workflow dựng sẵn) · 7 slash command.
+Phiên bản plugin: **3.21.1** (2026-12-31) · 16 skill (gồm skill điều phối `nqdev-task-flow` với 4 workflow dựng sẵn) · 7 slash command.
 
 ## Bắt đầu nhanh: workflow dựng sẵn
 
@@ -185,6 +185,7 @@ Cấu trúc của cả repo (marketplace, `docs/`, CI) xem ở [README của rep
 
 | Ngày | Thay đổi |
 |---|---|
+| 2026-12-31 | Plugin v3.21.1 (marketplace 3.21.1): chỉ nâng số version cho khớp marketplace, nội dung plugin không đổi. Lần phát hành này đổi plugin `quyit` (1.5.1). |
 | 2026-12-31 | Plugin v3.21.0 (marketplace 3.21.0): chỉ nâng số version cho khớp marketplace, nội dung plugin không đổi. Lần phát hành này đổi plugin `quyit` (1.5.0). |
 | 2026-12-30 | Plugin v3.20.1 (marketplace 3.20.1): chỉ nâng số version cho khớp marketplace, nội dung plugin không đổi. Lần phát hành này đổi plugin `quyit` (1.4.2). |
 | 2026-12-29 | Plugin v3.20.0 (marketplace 3.20.0): `nqdev-init-agents` 1.21.0, khối `git` trong mẫu `.claude/dev.local.jsonc` dùng `default_branch` (mặc định `main`) thay `base_dev_branch`, thêm `feature_branch_prefix` (tiền tố tên nhánh của dev, hiện chỉ khai báo, chưa skill nào đọc). `nqdev-merge-request-writer` 1.3.0, không truyền `--base` thì dùng `git.default_branch`; file cũ chỉ có `base_dev_branch` vẫn dùng được. File `dev.local` đã có không bị sửa. Không thêm hay bỏ skill và slash command. |
