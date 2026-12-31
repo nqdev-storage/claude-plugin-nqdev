@@ -2,6 +2,11 @@
 
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/), phiên bản theo Semantic Versioning.
 
+## [1.2.0] — 2026-12-31
+
+### Added
+- Chế độ mặc định in thêm mục "Theo dõi goal" sau khối lệnh: cách đặt, xem (`/goal`) và hủy (`/goal clear`) goal. Chế độ `--run` không in. Đối chiếu với https://code.claude.com/docs/en/goal ngày 2026-12-31.
+
 ## [1.1.1] — 2026-12-25
 
 ### Changed
