@@ -1,6 +1,6 @@
 # Giới thiệu các skill của plugin `nqdev`, `vhs`, `quyit` và `design`
 
-> Cập nhật: 2026-12-30 · Plugin `nqdev` v3.20.1 (16 skill) · Plugin `vhs` v1.0.2 (2 skill) · Plugin `quyit` v1.4.2 (3 skill) · Plugin `design` v1.1.0 (2 skill)\
+> Cập nhật: 2026-12-31 · Plugin `nqdev` v3.21.0 (16 skill) · Plugin `vhs` v1.0.2 (2 skill) · Plugin `quyit` v1.5.0 (3 skill) · Plugin `design` v1.1.0 (2 skill)\
 > Dành cho người dùng mới cài plugin và muốn biết **nên dùng skill nào, vào lúc nào, nhận lại thứ gì**. Cách cài: [Hướng dẫn cài đặt và sử dụng](huong-dan-cai-dat-va-su-dung.md).
 
 ## 1. Cách đọc trang này
@@ -338,6 +338,7 @@ Plugin `quyit` (QuyIT) cài độc lập với `nqdev`: `claude plugin install q
   - `--run` sửa file theo plan. Không gọi `/goal` thật nên không có Stop hook giữ phiên; dừng giữa chừng thì gọi lại với `--run`.
   - Plan `planning` thì hỏi bạn đã duyệt chưa; `completed`, `blocked`, `paused` thì dừng và báo lý do.
   - Cần công cụ đang dùng có sẵn lệnh `/goal`.
+  - Sau khi dán lệnh: gõ `/goal` để xem điều kiện, thời gian, số lượt, số token và lý do goal chưa đạt; gõ `/goal clear` để hủy.
 
 #### `quyit-token-insight`
 
